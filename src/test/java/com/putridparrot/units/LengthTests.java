@@ -127,6 +127,34 @@ public class LengthTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromCentimetresToMicrometresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Centimetres.toMicrometres(value);
+		final double convertBack = Length.Micrometres.toCentimetres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "64.0,640000.0","12.0,120000.0","55.55,555500.0" })
+	public void testConvertKnownCentimetresToMicrometres(double input, double expectation) {
+		final double result = Length.Centimetres.toMicrometres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromCentimetresToNanometresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Centimetres.toNanometres(value);
+		final double convertBack = Length.Nanometres.toCentimetres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.011,110000.0","0.0789,789000.0","0.042195,421950.0" })
+	public void testConvertKnownCentimetresToNanometres(double input, double expectation) {
+		final double result = Length.Centimetres.toNanometres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromFeetToMillimetresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Length.Feet.toMillimetres(value);
 		final double convertBack = Length.Millimetres.toFeet(convertTo);
@@ -235,6 +263,34 @@ public class LengthTests {
 	@CsvSource({ "8765.0,1.442533","19000.0,3.1269978","1000.0,0.164579" })
 	public void testConvertKnownFeetToNauticalMiles(double input, double expectation) {
 		final double result = Length.Feet.toNauticalMiles(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromFeetToMicrometresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Feet.toMicrometres(value);
+		final double convertBack = Length.Micrometres.toFeet(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.713,217322.4","2.5,762000.0","0.42195,128610.36" })
+	public void testConvertKnownFeetToMicrometres(double input, double expectation) {
+		final double result = Length.Feet.toMicrometres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromFeetToNanometresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Feet.toNanometres(value);
+		final double convertBack = Length.Nanometres.toFeet(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0009876,301020.48","0.00067,204216.0","0.0005555,169316.4" })
+	public void testConvertKnownFeetToNanometres(double input, double expectation) {
+		final double result = Length.Feet.toNanometres(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -351,6 +407,34 @@ public class LengthTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromInchesToMicrometresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Inches.toMicrometres(value);
+		final double convertBack = Length.Micrometres.toInches(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9.09,230886.0","4.2195,107175.3","17.0,431800.0" })
+	public void testConvertKnownInchesToMicrometres(double input, double expectation) {
+		final double result = Length.Inches.toMicrometres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromInchesToNanometresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Inches.toNanometres(value);
+		final double convertBack = Length.Nanometres.toInches(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00909,230886.0","0.0081,205740.0","0.0042195,107175.3" })
+	public void testConvertKnownInchesToNanometres(double input, double expectation) {
+		final double result = Length.Inches.toNanometres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromKilometresToMillimetresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Length.Kilometres.toMillimetres(value);
 		final double convertBack = Length.Millimetres.toKilometres(convertTo);
@@ -459,6 +543,34 @@ public class LengthTests {
 	@CsvSource({ "1.2,0.647948","0.2,0.107991","99.9,53.94168" })
 	public void testConvertKnownKilometresToNauticalMiles(double input, double expectation) {
 		final double result = Length.Kilometres.toNauticalMiles(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilometresToMicrometresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Kilometres.toMicrometres(value);
+		final double convertBack = Length.Micrometres.toKilometres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00045,450000.0","0.000909,909000.0","0.0008125,812500.0" })
+	public void testConvertKnownKilometresToMicrometres(double input, double expectation) {
+		final double result = Length.Kilometres.toMicrometres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilometresToNanometresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Kilometres.toNanometres(value);
+		final double convertBack = Length.Nanometres.toKilometres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.1e-7,110000.0","3.3e-7,330000.0","3.66e-7,366000.0" })
+	public void testConvertKnownKilometresToNanometres(double input, double expectation) {
+		final double result = Length.Kilometres.toNanometres(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -575,6 +687,174 @@ public class LengthTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromMetresToMicrometresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Metres.toMicrometres(value);
+		final double convertBack = Length.Micrometres.toMetres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.64,640000.0","0.5555,555500.0","0.909,909000.0" })
+	public void testConvertKnownMetresToMicrometres(double input, double expectation) {
+		final double result = Length.Metres.toMicrometres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMetresToNanometresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Metres.toNanometres(value);
+		final double convertBack = Length.Nanometres.toMetres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00017,170000.0","0.00033,330000.0","0.00015,150000.0" })
+	public void testConvertKnownMetresToNanometres(double input, double expectation) {
+		final double result = Length.Metres.toNanometres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMicrometresToMillimetresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Micrometres.toMillimetres(value);
+		final double convertBack = Length.Millimetres.toMicrometres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1200.0,1.2","1100.0,1.1","4500.0,4.5" })
+	public void testConvertKnownMicrometresToMillimetres(double input, double expectation) {
+		final double result = Length.Micrometres.toMillimetres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMicrometresToCentimetresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Micrometres.toCentimetres(value);
+		final double convertBack = Length.Centimetres.toMicrometres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "70000.0,7.0","12000.0,1.2","98760.0,9.876" })
+	public void testConvertKnownMicrometresToCentimetres(double input, double expectation) {
+		final double result = Length.Micrometres.toCentimetres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMicrometresToMetresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Micrometres.toMetres(value);
+		final double convertBack = Length.Metres.toMicrometres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.0e+6,7.0","1.234e+6,1.234","6.7e+6,6.7" })
+	public void testConvertKnownMicrometresToMetres(double input, double expectation) {
+		final double result = Length.Micrometres.toMetres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMicrometresToKilometresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Micrometres.toKilometres(value);
+		final double convertBack = Length.Kilometres.toMicrometres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9.09e+9,9.09","7.89e+9,7.89","7.13e+9,7.13" })
+	public void testConvertKnownMicrometresToKilometres(double input, double expectation) {
+		final double result = Length.Micrometres.toKilometres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMicrometresToInchesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Micrometres.toInches(value);
+		final double convertBack = Length.Inches.toMicrometres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "55550.0,2.187007874016","170000.0,6.692913385827","36600.0,1.44094488189" })
+	public void testConvertKnownMicrometresToInches(double input, double expectation) {
+		final double result = Length.Micrometres.toInches(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMicrometresToFeetAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Micrometres.toFeet(value);
+		final double convertBack = Length.Feet.toMicrometres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "421950.0,1.384350393701","713000.0,2.339238845144","987600.0,3.240157480315" })
+	public void testConvertKnownMicrometresToFeet(double input, double expectation) {
+		final double result = Length.Micrometres.toFeet(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMicrometresToYardsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Micrometres.toYards(value);
+		final double convertBack = Length.Yards.toMicrometres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.13e+6,7.797462817148","8.125e+6,8.885608048994","6.4e+6,6.999125109361" })
+	public void testConvertKnownMicrometresToYards(double input, double expectation) {
+		final double result = Length.Micrometres.toYards(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMicrometresToMilesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Micrometres.toMiles(value);
+		final double convertBack = Length.Miles.toMicrometres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.3e+9,2.050524934383","1.7e+9,1.056331026803","4219500000.0,2.621875745645" })
+	public void testConvertKnownMicrometresToMiles(double input, double expectation) {
+		final double result = Length.Micrometres.toMiles(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMicrometresToNauticalMilesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Micrometres.toNauticalMiles(value);
+		final double convertBack = Length.NauticalMiles.toMicrometres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5e+9,1.349892008639","6.4e+9,3.455723542117","8.125e+9,4.387149028078" })
+	public void testConvertKnownMicrometresToNauticalMiles(double input, double expectation) {
+		final double result = Length.Micrometres.toNauticalMiles(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMicrometresToNanometresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Micrometres.toNanometres(value);
+		final double convertBack = Length.Nanometres.toMicrometres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.1,8100.0","7.89,7890.0","6.7,6700.0" })
+	public void testConvertKnownMicrometresToNanometres(double input, double expectation) {
+		final double result = Length.Micrometres.toNanometres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromMilesToMillimetresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Length.Miles.toMillimetres(value);
 		final double convertBack = Length.Millimetres.toMiles(convertTo);
@@ -683,6 +963,34 @@ public class LengthTests {
 	@CsvSource({ "8.1,7.03871","0.8,0.695181","1.2,1.04277" })
 	public void testConvertKnownMilesToNauticalMiles(double input, double expectation) {
 		final double result = Length.Miles.toNauticalMiles(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMilesToMicrometresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Miles.toMicrometres(value);
+		final double convertBack = Length.Micrometres.toMiles(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00008125,130759.2","0.0000713,114746.2272","0.00012,193121.28" })
+	public void testConvertKnownMilesToMicrometres(double input, double expectation) {
+		final double result = Length.Miles.toMicrometres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMilesToNanometresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Miles.toNanometres(value);
+		final double convertBack = Length.Nanometres.toMiles(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.234e-7,198593.0496","7.0e-8,112654.08","5.08e-7,817546.752" })
+	public void testConvertKnownMilesToNanometres(double input, double expectation) {
+		final double result = Length.Miles.toNanometres(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -799,6 +1107,174 @@ public class LengthTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromMillimetresToMicrometresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Millimetres.toMicrometres(value);
+		final double convertBack = Length.Micrometres.toMillimetres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7,6700.0","90.9,90900.0","12.0,12000.0" })
+	public void testConvertKnownMillimetresToMicrometres(double input, double expectation) {
+		final double result = Length.Millimetres.toMicrometres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMillimetresToNanometresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Millimetres.toNanometres(value);
+		final double convertBack = Length.Nanometres.toMillimetres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.713,713000.0","0.33,330000.0","0.64,640000.0" })
+	public void testConvertKnownMillimetresToNanometres(double input, double expectation) {
+		final double result = Length.Millimetres.toNanometres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromNanometresToMillimetresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Nanometres.toMillimetres(value);
+		final double convertBack = Length.Millimetres.toNanometres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.4e+6,6.4","9.09e+6,9.09","3.66e+6,3.66" })
+	public void testConvertKnownNanometresToMillimetres(double input, double expectation) {
+		final double result = Length.Nanometres.toMillimetres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromNanometresToCentimetresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Nanometres.toCentimetres(value);
+		final double convertBack = Length.Centimetres.toNanometres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.1e+7,8.1","1.7e+7,1.7","9.876e+7,9.876" })
+	public void testConvertKnownNanometresToCentimetres(double input, double expectation) {
+		final double result = Length.Nanometres.toCentimetres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromNanometresToMetresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Nanometres.toMetres(value);
+		final double convertBack = Length.Metres.toNanometres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.89e+9,7.89","5.08e+9,5.08","8.1e+9,8.1" })
+	public void testConvertKnownNanometresToMetres(double input, double expectation) {
+		final double result = Length.Nanometres.toMetres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromNanometresToKilometresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Nanometres.toKilometres(value);
+		final double convertBack = Length.Kilometres.toNanometres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.555e+12,5.555","1.2e+12,1.2","4219500000000.0,4.2195" })
+	public void testConvertKnownNanometresToKilometres(double input, double expectation) {
+		final double result = Length.Nanometres.toKilometres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromNanometresToInchesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Nanometres.toInches(value);
+		final double convertBack = Length.Inches.toNanometres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.234e+8,4.858267716535","1.7e+8,6.692913385827","6.7e+7,2.637795275591" })
+	public void testConvertKnownNanometresToInches(double input, double expectation) {
+		final double result = Length.Nanometres.toInches(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromNanometresToFeetAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Nanometres.toFeet(value);
+		final double convertBack = Length.Feet.toNanometres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.2e+9,3.937007874016","5.555e+8,1.82250656168","2.5e+9,8.202099737533" })
+	public void testConvertKnownNanometresToFeet(double input, double expectation) {
+		final double result = Length.Nanometres.toFeet(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromNanometresToYardsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Nanometres.toYards(value);
+		final double convertBack = Length.Yards.toNanometres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.1e+9,1.202974628171","4219500000.0,4.614501312336","3.3e+9,3.608923884514" })
+	public void testConvertKnownNanometresToYards(double input, double expectation) {
+		final double result = Length.Nanometres.toYards(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromNanometresToMilesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Nanometres.toMiles(value);
+		final double convertBack = Length.Miles.toNanometres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9.09e+12,5.648264137437","9.876e+12,6.136661894536","8.1e+12,5.033106657122" })
+	public void testConvertKnownNanometresToMiles(double input, double expectation) {
+		final double result = Length.Nanometres.toMiles(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromNanometresToNauticalMilesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Nanometres.toNauticalMiles(value);
+		final double convertBack = Length.NauticalMiles.toNanometres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.08e+12,2.742980561555","7.0e+12,3.77969762419","9.876e+12,5.332613390929" })
+	public void testConvertKnownNanometresToNauticalMiles(double input, double expectation) {
+		final double result = Length.Nanometres.toNauticalMiles(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromNanometresToMicrometresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Nanometres.toMicrometres(value);
+		final double convertBack = Length.Micrometres.toNanometres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8100.0,8.1","7890.0,7.89","5555.0,5.555" })
+	public void testConvertKnownNanometresToMicrometres(double input, double expectation) {
+		final double result = Length.Nanometres.toMicrometres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromNauticalMilesToMillimetresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Length.NauticalMiles.toMillimetres(value);
 		final double convertBack = Length.Millimetres.toNauticalMiles(convertTo);
@@ -911,6 +1387,34 @@ public class LengthTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromNauticalMilesToMicrometresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.NauticalMiles.toMicrometres(value);
+		final double convertBack = Length.Micrometres.toNauticalMiles(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00025,463000.0","0.0001234,228536.8","0.00012,222240.0" })
+	public void testConvertKnownNauticalMilesToMicrometres(double input, double expectation) {
+		final double result = Length.NauticalMiles.toMicrometres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromNauticalMilesToNanometresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.NauticalMiles.toNanometres(value);
+		final double convertBack = Length.Nanometres.toNauticalMiles(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.5e-7,277800.0","3.3e-7,611160.0","8.125e-8,150475.0" })
+	public void testConvertKnownNauticalMilesToNanometres(double input, double expectation) {
+		final double result = Length.NauticalMiles.toNanometres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromYardsToMillimetresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Length.Yards.toMillimetres(value);
 		final double convertBack = Length.Millimetres.toYards(convertTo);
@@ -1019,6 +1523,34 @@ public class LengthTests {
 	@CsvSource({ "1000.0,0.493737","202020.0,99.7446479","71928.0,35.513479" })
 	public void testConvertKnownYardsToNauticalMiles(double input, double expectation) {
 		final double result = Length.Yards.toNauticalMiles(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromYardsToMicrometresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Yards.toMicrometres(value);
+		final double convertBack = Length.Micrometres.toYards(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.7,640080.0","0.713,651967.2","0.789,721461.6" })
+	public void testConvertKnownYardsToMicrometres(double input, double expectation) {
+		final double result = Length.Yards.toMicrometres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromYardsToNanometresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Length.Yards.toNanometres(value);
+		final double convertBack = Length.Nanometres.toYards(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00017,155448.0","0.00025,228600.0","0.000909,831189.6" })
+	public void testConvertKnownYardsToNanometres(double input, double expectation) {
+		final double result = Length.Yards.toNanometres(input);
 		assertEquals(expectation, result, 0.01);
 	}
 

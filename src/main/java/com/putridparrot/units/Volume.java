@@ -140,7 +140,7 @@ public final class Volume {
 		 * @return The value in US Cups
 		 */
 		public static double toUSCups(double value) {
-			return value * 117.987;
+			return value * 119.68831168831169;
 		}
 		/**
 		 * Converts the supplied Cubic Feet value to Cubic Metres
@@ -297,7 +297,7 @@ public final class Volume {
 		 * @return The value in US Cups
 		 */
 		public static double toUSCups(double value) {
-			return value / 14.6457;
+			return value / 14.4375;
 		}
 		/**
 		 * Converts the supplied Cubic Inches value to Cubic Metres
@@ -454,7 +454,7 @@ public final class Volume {
 		 * @return The value in US Cups
 		 */
 		public static double toUSCups(double value) {
-			return value * 4166.67;
+			return value / 0.0002365882365;
 		}
 		/**
 		 * Converts the supplied Cubic Metres value to Cubic Feet
@@ -1396,7 +1396,7 @@ public final class Volume {
 		 * @return The value in US Cups
 		 */
 		public static double toUSCups(double value) {
-			return value * 662.447;
+			return value * 672.0;
 		}
 		/**
 		 * Converts the supplied Oil Barrels value to Cubic Metres
@@ -2181,7 +2181,7 @@ public final class Volume {
 		 * @return The value in Cubic Metres
 		 */
 		public static double toCubicMetres(double value) {
-			return value / 4166.67;
+			return value * 0.0002365882365;
 		}
 		/**
 		 * Converts the supplied US Cups value to Cubic Feet
@@ -2189,7 +2189,7 @@ public final class Volume {
 		 * @return The value in Cubic Feet
 		 */
 		public static double toCubicFeet(double value) {
-			return value / 117.987;
+			return value / 119.68831168831169;
 		}
 		/**
 		 * Converts the supplied US Cups value to Cubic Inches
@@ -2197,7 +2197,7 @@ public final class Volume {
 		 * @return The value in Cubic Inches
 		 */
 		public static double toCubicInches(double value) {
-			return value * 14.6457;
+			return value * 14.4375;
 		}
 		/**
 		 * Converts the supplied US Cups value to Oil Barrels
@@ -2205,7 +2205,7 @@ public final class Volume {
 		 * @return The value in Oil Barrels
 		 */
 		public static double toOilBarrels(double value) {
-			return value / 662.447;
+			return value / 672.0;
 		}
 	}
 	/**

@@ -20,7 +20,7 @@ public final class Frequency {
 		 * @return The value in Hertz
 		 */
 		public static double toHertz(double value) {
-			return value * 1e+9;
+			return value * 1.0e+9;
 		}
 		/**
 		 * Converts the supplied Gigahertz value to Kilohertz
@@ -28,7 +28,7 @@ public final class Frequency {
 		 * @return The value in Kilohertz
 		 */
 		public static double toKilohertz(double value) {
-			return value * 1e+6;
+			return value * 1.0e+6;
 		}
 		/**
 		 * Converts the supplied Gigahertz value to Megahertz
@@ -57,7 +57,7 @@ public final class Frequency {
 		 * @return The value in Megahertz
 		 */
 		public static double toMegahertz(double value) {
-			return value / 1e+6;
+			return value / 1.0e+6;
 		}
 		/**
 		 * Converts the supplied Hertz value to Gigahertz
@@ -65,7 +65,7 @@ public final class Frequency {
 		 * @return The value in Gigahertz
 		 */
 		public static double toGigahertz(double value) {
-			return value / 1e+9;
+			return value / 1.0e+9;
 		}
 	}
 	/**
@@ -94,7 +94,7 @@ public final class Frequency {
 		 * @return The value in Gigahertz
 		 */
 		public static double toGigahertz(double value) {
-			return value / 1e+6;
+			return value / 1.0e+6;
 		}
 	}
 	/**
@@ -107,7 +107,7 @@ public final class Frequency {
 		 * @return The value in Hertz
 		 */
 		public static double toHertz(double value) {
-			return value * 1e+6;
+			return value * 1.0e+6;
 		}
 		/**
 		 * Converts the supplied Megahertz value to Kilohertz

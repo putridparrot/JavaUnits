@@ -57,6 +57,34 @@ public class ForceTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromDynesToPoundsForceAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Force.Dynes.toPoundsForce(value);
+		final double convertBack = Force.PoundsForce.toDynes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "812500.0,1.826572662685","4219500.0,9.485813354092","1.1e+6,2.472898374097" })
+	public void testConvertKnownDynesToPoundsForce(double input, double expectation) {
+		final double result = Force.Dynes.toPoundsForce(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromDynesToKilonewtonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Force.Dynes.toKilonewtons(value);
+		final double convertBack = Force.Kilonewtons.toDynes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7e+8,6.7","1.234e+8,1.234","3.66e+8,3.66" })
+	public void testConvertKnownDynesToKilonewtons(double input, double expectation) {
+		final double result = Force.Dynes.toKilonewtons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromKilogramforceToNewtonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Force.Kilogramforce.toNewtons(value);
 		final double convertBack = Force.Newtons.toKilogramforce(convertTo);
@@ -95,6 +123,104 @@ public class ForceTests {
 	@CsvSource({ "2.0,141.863","8.4,595.826","0.9,63.8385" })
 	public void testConvertKnownKilogramforceToPoundals(double input, double expectation) {
 		final double result = Force.Kilogramforce.toPoundals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilogramforceToPoundsForceAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Force.Kilogramforce.toPoundsForce(value);
+		final double convertBack = Force.PoundsForce.toKilogramforce(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "150.0,330.6933932773","3.3,7.275254652101","71.3,157.1895929378" })
+	public void testConvertKnownKilogramforceToPoundsForce(double input, double expectation) {
+		final double result = Force.Kilogramforce.toPoundsForce(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilogramforceToKilonewtonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Force.Kilogramforce.toKilonewtons(value);
+		final double convertBack = Force.Kilonewtons.toKilogramforce(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "366.0,3.5892339","987.6,9.68504754","713.0,6.99214145" })
+	public void testConvertKnownKilogramforceToKilonewtons(double input, double expectation) {
+		final double result = Force.Kilogramforce.toKilonewtons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilonewtonsToNewtonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Force.Kilonewtons.toNewtons(value);
+		final double convertBack = Force.Newtons.toKilonewtons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "25.0,25000.0","12.0,12000.0","150.0,150000.0" })
+	public void testConvertKnownKilonewtonsToNewtons(double input, double expectation) {
+		final double result = Force.Kilonewtons.toNewtons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilonewtonsToDynesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Force.Kilonewtons.toDynes(value);
+		final double convertBack = Force.Dynes.toKilonewtons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.001234,123400.0","0.00713,713000.0","0.0025,250000.0" })
+	public void testConvertKnownKilonewtonsToDynes(double input, double expectation) {
+		final double result = Force.Kilonewtons.toDynes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilonewtonsToPoundalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Force.Kilonewtons.toPoundals(value);
+		final double convertBack = Force.Poundals.toKilonewtons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.1,7956.315236331","123.4,892553.9092393","7.89,57068.47928605" })
+	public void testConvertKnownKilonewtonsToPoundals(double input, double expectation) {
+		final double result = Force.Kilonewtons.toPoundals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilonewtonsToKilogramforceAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Force.Kilonewtons.toKilogramforce(value);
+		final double convertBack = Force.Kilogramforce.toKilonewtons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7,683.2098626952","64.0,6526.183763059","4.5,458.8722958401" })
+	public void testConvertKnownKilonewtonsToKilogramforce(double input, double expectation) {
+		final double result = Force.Kilonewtons.toKilogramforce(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilonewtonsToPoundsForceAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Force.Kilonewtons.toPoundsForce(value);
+		final double convertBack = Force.PoundsForce.toKilonewtons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "55.55,12488.13678919","2.5,562.0223577493","123.4,27741.4235785" })
+	public void testConvertKnownKilonewtonsToPoundsForce(double input, double expectation) {
+		final double result = Force.Kilonewtons.toPoundsForce(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -141,6 +267,34 @@ public class ForceTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromNewtonsToPoundsForceAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Force.Newtons.toPoundsForce(value);
+		final double convertBack = Force.PoundsForce.toNewtons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "17.0,3.821752032695","8.1,1.820952439108","33.0,7.41869512229" })
+	public void testConvertKnownNewtonsToPoundsForce(double input, double expectation) {
+		final double result = Force.Newtons.toPoundsForce(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromNewtonsToKilonewtonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Force.Newtons.toKilonewtons(value);
+		final double convertBack = Force.Kilonewtons.toNewtons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1200.0,1.2","4219.5,4.2195","5080.0,5.08" })
+	public void testConvertKnownNewtonsToKilonewtons(double input, double expectation) {
+		final double result = Force.Newtons.toKilonewtons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromPoundalsToNewtonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Force.Poundals.toNewtons(value);
 		final double convertBack = Force.Newtons.toPoundals(convertTo);
@@ -179,6 +333,104 @@ public class ForceTests {
 	@CsvSource({ "34.0,0.479335","101.1,1.4253161","9.5,0.133932" })
 	public void testConvertKnownPoundalsToKilogramforce(double input, double expectation) {
 		final double result = Force.Poundals.toKilogramforce(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPoundalsToPoundsForceAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Force.Poundals.toPoundsForce(value);
+		final double convertBack = Force.PoundsForce.toPoundals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "36.6,1.137562776279","110.0,3.418904518872","45.0,1.398642757721" })
+	public void testConvertKnownPoundalsToPoundsForce(double input, double expectation) {
+		final double result = Force.Poundals.toPoundsForce(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPoundalsToKilonewtonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Force.Poundals.toKilonewtons(value);
+		final double convertBack = Force.Kilonewtons.toPoundals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "11000.0,1.520804498136","50800.0,7.023351682301","64000.0,8.848317080064" })
+	public void testConvertKnownPoundalsToKilonewtons(double input, double expectation) {
+		final double result = Force.Poundals.toKilonewtons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPoundsForceToNewtonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Force.PoundsForce.toNewtons(value);
+		final double convertBack = Force.Newtons.toPoundsForce(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "42.195,187.6927110559","6.7,29.80308482225","90.9,404.3433448272" })
+	public void testConvertKnownPoundsForceToNewtons(double input, double expectation) {
+		final double result = Force.PoundsForce.toNewtons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPoundsForceToDynesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Force.PoundsForce.toDynes(value);
+		final double convertBack = Force.Dynes.toPoundsForce(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.45,200169.9726867","0.9876,439306.3667231","1.7,756197.6745943" })
+	public void testConvertKnownPoundsForceToDynes(double input, double expectation) {
+		final double result = Force.PoundsForce.toDynes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPoundsForceToPoundalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Force.PoundsForce.toPoundals(value);
+		final double convertBack = Force.Poundals.toPoundsForce(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "333.0,10713.95816929","42.195,1357.583978839","36.6,1177.570177165" })
+	public void testConvertKnownPoundsForceToPoundals(double input, double expectation) {
+		final double result = Force.PoundsForce.toPoundals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPoundsForceToKilogramforceAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Force.PoundsForce.toKilogramforce(value);
+		final double convertBack = Force.Kilogramforce.toPoundsForce(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.3,1.496854821","36.6,16.601480742","7.89,3.5788437993" })
+	public void testConvertKnownPoundsForceToKilogramforce(double input, double expectation) {
+		final double result = Force.PoundsForce.toKilogramforce(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPoundsForceToKilonewtonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Force.PoundsForce.toKilonewtons(value);
+		final double convertBack = Force.Kilonewtons.toPoundsForce(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "713.0,3.171582011681","1200.0,5.337865938313","812.5,3.614180062399" })
+	public void testConvertKnownPoundsForceToKilonewtons(double input, double expectation) {
+		final double result = Force.PoundsForce.toKilonewtons(input);
 		assertEquals(expectation, result, 0.01);
 	}
 

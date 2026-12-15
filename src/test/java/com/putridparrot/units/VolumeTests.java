@@ -232,7 +232,7 @@ public class VolumeTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "77.0,9084.99","8.0,943.895","4.79714,566.0" })
+	@CsvSource({ "12.0,1436.25974026","1.1,131.6571428571","64.0,7660.051948052" })
 	public void testConvertKnownCubicFeetToUSCups(double input, double expectation) {
 		final double result = Volume.CubicFeet.toUSCups(input);
 		assertEquals(expectation, result, 0.01);
@@ -498,7 +498,7 @@ public class VolumeTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "7.0,0.477956","77.0,5.25752","123.0,8.39837" })
+	@CsvSource({ "25.0,1.731601731602","110.0,7.619047619048","333.0,23.06493506494" })
 	public void testConvertKnownCubicInchesToUSCups(double input, double expectation) {
 		final double result = Volume.CubicInches.toUSCups(input);
 		assertEquals(expectation, result, 0.01);
@@ -764,7 +764,7 @@ public class VolumeTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "7.0,29166.7","11.0,45833.37","66.0,275000.22" })
+	@CsvSource({ "5.08,21471.90441567","98.76,417434.1102543","71.3,301367.4773302" })
 	public void testConvertKnownCubicMetresToUSCups(double input, double expectation) {
 		final double result = Volume.CubicMetres.toUSCups(input);
 		assertEquals(expectation, result, 0.01);
@@ -2360,7 +2360,7 @@ public class VolumeTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "55.0,36434.5849","0.686847,455.0","9.2,6094.51" })
+	@CsvSource({ "6.7,4502.4","64.0,43008.0","333.0,223776.0" })
 	public void testConvertKnownOilBarrelsToUSCups(double input, double expectation) {
 		final double result = Volume.OilBarrels.toUSCups(input);
 		assertEquals(expectation, result, 0.01);
@@ -3690,7 +3690,7 @@ public class VolumeTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "4555.0,1.0932","100900.0,24.216","7800.0,1.872" })
+	@CsvSource({ "9876.0,2.336545423674","33300.0,7.87838827545","25000.0,5.9147059125" })
 	public void testConvertKnownUSCupsToCubicMetres(double input, double expectation) {
 		final double result = Volume.USCups.toCubicMetres(input);
 		assertEquals(expectation, result, 0.01);
@@ -3704,7 +3704,7 @@ public class VolumeTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "88.0,0.745846","471.947,4.0","123.0,1.04249" })
+	@CsvSource({ "670.0,5.597873263889","700.0,5.848524305556","333.0,2.7822265625" })
 	public void testConvertKnownUSCupsToCubicFeet(double input, double expectation) {
 		final double result = Volume.USCups.toCubicFeet(input);
 		assertEquals(expectation, result, 0.01);
@@ -3718,7 +3718,7 @@ public class VolumeTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "6.0,87.8742","2.3,33.6851","0.9,13.1811" })
+	@CsvSource({ "1.1,15.88125","333.0,4807.6875","64.0,924.0" })
 	public void testConvertKnownUSCupsToCubicInches(double input, double expectation) {
 		final double result = Volume.USCups.toCubicInches(input);
 		assertEquals(expectation, result, 0.01);
@@ -3732,7 +3732,7 @@ public class VolumeTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "43721.5,66.0","1111.0,1.677115","3312.24,5.0" })
+	@CsvSource({ "3660.0,5.446428571429","1999.0,2.974702380952","3330.0,4.955357142857" })
 	public void testConvertKnownUSCupsToOilBarrels(double input, double expectation) {
 		final double result = Volume.USCups.toOilBarrels(input);
 		assertEquals(expectation, result, 0.01);

@@ -20,7 +20,7 @@ public final class Time {
 		 * @return The value in Nanoseconds
 		 */
 		public static double toNanoseconds(double value) {
-			return value * 3.154e+18;
+			return value * 3.1536e+18;
 		}
 		/**
 		 * Converts the supplied Centuries value to Microseconds
@@ -28,7 +28,7 @@ public final class Time {
 		 * @return The value in Microseconds
 		 */
 		public static double toMicroseconds(double value) {
-			return value * 3.154e+15;
+			return value * 3153600000000000.0;
 		}
 		/**
 		 * Converts the supplied Centuries value to Milliseconds
@@ -36,7 +36,7 @@ public final class Time {
 		 * @return The value in Milliseconds
 		 */
 		public static double toMilliseconds(double value) {
-			return value * 3.154e+12;
+			return value * 3153600000000.0;
 		}
 		/**
 		 * Converts the supplied Centuries value to Seconds
@@ -44,7 +44,7 @@ public final class Time {
 		 * @return The value in Seconds
 		 */
 		public static double toSeconds(double value) {
-			return value * 3.154e+9;
+			return value * 3153600000.0;
 		}
 		/**
 		 * Converts the supplied Centuries value to Minutes
@@ -76,7 +76,7 @@ public final class Time {
 		 * @return The value in Weeks
 		 */
 		public static double toWeeks(double value) {
-			return value * 5214.29;
+			return value * 5214.2857142857143;
 		}
 		/**
 		 * Converts the supplied Centuries value to Months
@@ -169,7 +169,7 @@ public final class Time {
 		 * @return The value in Months
 		 */
 		public static double toMonths(double value) {
-			return value / 30.4167;
+			return value / 30.416666666666667;
 		}
 		/**
 		 * Converts the supplied Days value to Years
@@ -206,7 +206,7 @@ public final class Time {
 		 * @return The value in Nanoseconds
 		 */
 		public static double toNanoseconds(double value) {
-			return value * 3.154e+17;
+			return value * 315360000000000000.0;
 		}
 		/**
 		 * Converts the supplied Decades value to Microseconds
@@ -214,7 +214,7 @@ public final class Time {
 		 * @return The value in Microseconds
 		 */
 		public static double toMicroseconds(double value) {
-			return value * 3.154e+14;
+			return value * 315360000000000.0;
 		}
 		/**
 		 * Converts the supplied Decades value to Milliseconds
@@ -222,7 +222,7 @@ public final class Time {
 		 * @return The value in Milliseconds
 		 */
 		public static double toMilliseconds(double value) {
-			return value * 3.154e+11;
+			return value * 315360000000.0;
 		}
 		/**
 		 * Converts the supplied Decades value to Seconds
@@ -230,7 +230,7 @@ public final class Time {
 		 * @return The value in Seconds
 		 */
 		public static double toSeconds(double value) {
-			return value * 3.154e+8;
+			return value * 315360000.0;
 		}
 		/**
 		 * Converts the supplied Decades value to Minutes
@@ -262,7 +262,7 @@ public final class Time {
 		 * @return The value in Weeks
 		 */
 		public static double toWeeks(double value) {
-			return value * 521.429;
+			return value * 521.42857142857143;
 		}
 		/**
 		 * Converts the supplied Decades value to Months
@@ -355,7 +355,7 @@ public final class Time {
 		 * @return The value in Months
 		 */
 		public static double toMonths(double value) {
-			return value / 730.001;
+			return value / 730.0;
 		}
 		/**
 		 * Converts the supplied Hours value to Years
@@ -408,7 +408,7 @@ public final class Time {
 		 * @return The value in Seconds
 		 */
 		public static double toSeconds(double value) {
-			return value / 1e+6;
+			return value / 1.0e+6;
 		}
 		/**
 		 * Converts the supplied Microseconds value to Minutes
@@ -416,7 +416,7 @@ public final class Time {
 		 * @return The value in Minutes
 		 */
 		public static double toMinutes(double value) {
-			return value / 6e+7;
+			return value / 6.0e+7;
 		}
 		/**
 		 * Converts the supplied Microseconds value to Hours
@@ -448,7 +448,7 @@ public final class Time {
 		 * @return The value in Months
 		 */
 		public static double toMonths(double value) {
-			return value / 2629746000000.0;
+			return value / 2.628e+12;
 		}
 		/**
 		 * Converts the supplied Microseconds value to Years
@@ -456,7 +456,7 @@ public final class Time {
 		 * @return The value in Years
 		 */
 		public static double toYears(double value) {
-			return value / 3.154e+13;
+			return value / 31536000000000.0;
 		}
 		/**
 		 * Converts the supplied Microseconds value to Decades
@@ -464,7 +464,7 @@ public final class Time {
 		 * @return The value in Decades
 		 */
 		public static double toDecades(double value) {
-			return value / 3.154e+14;
+			return value / 315360000000000.0;
 		}
 		/**
 		 * Converts the supplied Microseconds value to Centuries
@@ -472,7 +472,7 @@ public final class Time {
 		 * @return The value in Centuries
 		 */
 		public static double toCenturies(double value) {
-			return value / 3.154e+15;
+			return value / 3153600000000000.0;
 		}
 	}
 	/**
@@ -485,7 +485,7 @@ public final class Time {
 		 * @return The value in Nanoseconds
 		 */
 		public static double toNanoseconds(double value) {
-			return value * 1e+6;
+			return value * 1.0e+6;
 		}
 		/**
 		 * Converts the supplied Milliseconds value to Microseconds
@@ -541,7 +541,7 @@ public final class Time {
 		 * @return The value in Months
 		 */
 		public static double toMonths(double value) {
-			return value / 2629746000.0;
+			return value / 2.628e+9;
 		}
 		/**
 		 * Converts the supplied Milliseconds value to Years
@@ -549,7 +549,7 @@ public final class Time {
 		 * @return The value in Years
 		 */
 		public static double toYears(double value) {
-			return value / 31556952000.0;
+			return value / 31536000000.0;
 		}
 		/**
 		 * Converts the supplied Milliseconds value to Decades
@@ -557,7 +557,7 @@ public final class Time {
 		 * @return The value in Decades
 		 */
 		public static double toDecades(double value) {
-			return value / 3.154e+11;
+			return value / 315360000000.0;
 		}
 		/**
 		 * Converts the supplied Milliseconds value to Centuries
@@ -565,7 +565,7 @@ public final class Time {
 		 * @return The value in Centuries
 		 */
 		public static double toCenturies(double value) {
-			return value / 3.154e+12;
+			return value / 3153600000000.0;
 		}
 	}
 	/**
@@ -578,7 +578,7 @@ public final class Time {
 		 * @return The value in Nanoseconds
 		 */
 		public static double toNanoseconds(double value) {
-			return value * 6e+10;
+			return value * 6.0e+10;
 		}
 		/**
 		 * Converts the supplied Minutes value to Microseconds
@@ -586,7 +586,7 @@ public final class Time {
 		 * @return The value in Microseconds
 		 */
 		public static double toMicroseconds(double value) {
-			return value * 6e+7;
+			return value * 6.0e+7;
 		}
 		/**
 		 * Converts the supplied Minutes value to Milliseconds
@@ -671,7 +671,7 @@ public final class Time {
 		 * @return The value in Nanoseconds
 		 */
 		public static double toNanoseconds(double value) {
-			return value * 2629746000000000.0;
+			return value * 2.628e+15;
 		}
 		/**
 		 * Converts the supplied Months value to Microseconds
@@ -679,7 +679,7 @@ public final class Time {
 		 * @return The value in Microseconds
 		 */
 		public static double toMicroseconds(double value) {
-			return value * 2629746000000.0;
+			return value * 2.628e+12;
 		}
 		/**
 		 * Converts the supplied Months value to Milliseconds
@@ -687,7 +687,7 @@ public final class Time {
 		 * @return The value in Milliseconds
 		 */
 		public static double toMilliseconds(double value) {
-			return value * 2629746000.0;
+			return value * 2.628e+9;
 		}
 		/**
 		 * Converts the supplied Months value to Seconds
@@ -711,7 +711,7 @@ public final class Time {
 		 * @return The value in Hours
 		 */
 		public static double toHours(double value) {
-			return value * 730.001;
+			return value * 730.0;
 		}
 		/**
 		 * Converts the supplied Months value to Days
@@ -719,7 +719,7 @@ public final class Time {
 		 * @return The value in Days
 		 */
 		public static double toDays(double value) {
-			return value * 30.4167;
+			return value * 30.416666666666667;
 		}
 		/**
 		 * Converts the supplied Months value to Weeks
@@ -727,7 +727,7 @@ public final class Time {
 		 * @return The value in Weeks
 		 */
 		public static double toWeeks(double value) {
-			return value * 4.34524;
+			return value * 4.3452380952380952;
 		}
 		/**
 		 * Converts the supplied Months value to Years
@@ -772,7 +772,7 @@ public final class Time {
 		 * @return The value in Milliseconds
 		 */
 		public static double toMilliseconds(double value) {
-			return value / 1e+6;
+			return value / 1.0e+6;
 		}
 		/**
 		 * Converts the supplied Nanoseconds value to Seconds
@@ -780,7 +780,7 @@ public final class Time {
 		 * @return The value in Seconds
 		 */
 		public static double toSeconds(double value) {
-			return value / 1e+9;
+			return value / 1.0e+9;
 		}
 		/**
 		 * Converts the supplied Nanoseconds value to Minutes
@@ -788,7 +788,7 @@ public final class Time {
 		 * @return The value in Minutes
 		 */
 		public static double toMinutes(double value) {
-			return value / 6e+10;
+			return value / 6.0e+10;
 		}
 		/**
 		 * Converts the supplied Nanoseconds value to Hours
@@ -820,7 +820,7 @@ public final class Time {
 		 * @return The value in Months
 		 */
 		public static double toMonths(double value) {
-			return value / 2629746000000000.0;
+			return value / 2.628e+15;
 		}
 		/**
 		 * Converts the supplied Nanoseconds value to Years
@@ -828,7 +828,7 @@ public final class Time {
 		 * @return The value in Years
 		 */
 		public static double toYears(double value) {
-			return value / 3.154e+16;
+			return value / 31536000000000000.0;
 		}
 		/**
 		 * Converts the supplied Nanoseconds value to Decades
@@ -836,7 +836,7 @@ public final class Time {
 		 * @return The value in Decades
 		 */
 		public static double toDecades(double value) {
-			return value / 3.154e+17;
+			return value / 315360000000000000.0;
 		}
 		/**
 		 * Converts the supplied Nanoseconds value to Centuries
@@ -844,7 +844,7 @@ public final class Time {
 		 * @return The value in Centuries
 		 */
 		public static double toCenturies(double value) {
-			return value / 3.154e+18;
+			return value / 3.1536e+18;
 		}
 	}
 	/**
@@ -857,7 +857,7 @@ public final class Time {
 		 * @return The value in Nanoseconds
 		 */
 		public static double toNanoseconds(double value) {
-			return value * 1e+9;
+			return value * 1.0e+9;
 		}
 		/**
 		 * Converts the supplied Seconds value to Microseconds
@@ -865,7 +865,7 @@ public final class Time {
 		 * @return The value in Microseconds
 		 */
 		public static double toMicroseconds(double value) {
-			return value * 1e+6;
+			return value * 1.0e+6;
 		}
 		/**
 		 * Converts the supplied Seconds value to Milliseconds
@@ -929,7 +929,7 @@ public final class Time {
 		 * @return The value in Decades
 		 */
 		public static double toDecades(double value) {
-			return value / 3.154e+8;
+			return value / 315360000.0;
 		}
 		/**
 		 * Converts the supplied Seconds value to Centuries
@@ -937,7 +937,7 @@ public final class Time {
 		 * @return The value in Centuries
 		 */
 		public static double toCenturies(double value) {
-			return value / 3.154e+9;
+			return value / 3153600000.0;
 		}
 	}
 	/**
@@ -1006,7 +1006,7 @@ public final class Time {
 		 * @return The value in Months
 		 */
 		public static double toMonths(double value) {
-			return value / 4.34524;
+			return value / 4.3452380952380952;
 		}
 		/**
 		 * Converts the supplied Weeks value to Years
@@ -1014,7 +1014,7 @@ public final class Time {
 		 * @return The value in Years
 		 */
 		public static double toYears(double value) {
-			return value / 52.143;
+			return value / 52.142857142857143;
 		}
 		/**
 		 * Converts the supplied Weeks value to Decades
@@ -1022,7 +1022,7 @@ public final class Time {
 		 * @return The value in Decades
 		 */
 		public static double toDecades(double value) {
-			return value / 521.429;
+			return value / 521.42857142857143;
 		}
 		/**
 		 * Converts the supplied Weeks value to Centuries
@@ -1030,7 +1030,7 @@ public final class Time {
 		 * @return The value in Centuries
 		 */
 		public static double toCenturies(double value) {
-			return value / 5214.29;
+			return value / 5214.2857142857143;
 		}
 	}
 	/**
@@ -1043,7 +1043,7 @@ public final class Time {
 		 * @return The value in Nanoseconds
 		 */
 		public static double toNanoseconds(double value) {
-			return value * 3.154e+16;
+			return value * 31536000000000000.0;
 		}
 		/**
 		 * Converts the supplied Years value to Microseconds
@@ -1051,7 +1051,7 @@ public final class Time {
 		 * @return The value in Microseconds
 		 */
 		public static double toMicroseconds(double value) {
-			return value * 3.154e+13;
+			return value * 31536000000000.0;
 		}
 		/**
 		 * Converts the supplied Years value to Milliseconds
@@ -1059,7 +1059,7 @@ public final class Time {
 		 * @return The value in Milliseconds
 		 */
 		public static double toMilliseconds(double value) {
-			return value * 31556952000.0;
+			return value * 31536000000.0;
 		}
 		/**
 		 * Converts the supplied Years value to Seconds
@@ -1099,7 +1099,7 @@ public final class Time {
 		 * @return The value in Weeks
 		 */
 		public static double toWeeks(double value) {
-			return value * 52.143;
+			return value * 52.142857142857143;
 		}
 		/**
 		 * Converts the supplied Years value to Months

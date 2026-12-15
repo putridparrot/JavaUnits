@@ -21,11 +21,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "5.555e-14,175182.48","3.33e-14,105014.88","5.08e-14,160202.88" })
+	public void testConvertKnownCenturiesToNanoseconds(double input, double expectation) {
+		final double result = Time.Centuries.toNanoseconds(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromCenturiesToMicrosecondsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Centuries.toMicroseconds(value);
 		final double convertBack = Time.Microseconds.toCenturies(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7e-11,211291.2","1.7e-10,536112.0","6.4e-11,201830.4" })
+	public void testConvertKnownCenturiesToMicroseconds(double input, double expectation) {
+		final double result = Time.Centuries.toMicroseconds(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -35,11 +49,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "3.66e-8,115421.76","1.7e-7,536112.0","2.5e-7,788400.0" })
+	public void testConvertKnownCenturiesToMilliseconds(double input, double expectation) {
+		final double result = Time.Centuries.toMilliseconds(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromCenturiesToSecondsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Centuries.toSeconds(value);
 		final double convertBack = Time.Seconds.toCenturies(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00017,536112.0","0.00025,788400.0","0.0000713,224851.68" })
+	public void testConvertKnownCenturiesToSeconds(double input, double expectation) {
+		final double result = Time.Centuries.toSeconds(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -49,11 +77,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "0.017,893520.0","0.00789,414698.4","0.01234,648590.4" })
+	public void testConvertKnownCenturiesToMinutes(double input, double expectation) {
+		final double result = Time.Centuries.toMinutes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromCenturiesToHoursAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Centuries.toHours(value);
 		final double convertBack = Time.Hours.toCenturies(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.9876,865137.6","0.25,219000.0","0.7,613200.0" })
+	public void testConvertKnownCenturiesToHours(double input, double expectation) {
+		final double result = Time.Centuries.toHours(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -63,11 +105,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "9.876,360474.0","12.0,438000.0","9.09,331785.0" })
+	public void testConvertKnownCenturiesToDays(double input, double expectation) {
+		final double result = Time.Centuries.toDays(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromCenturiesToWeeksAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Centuries.toWeeks(value);
 		final double convertBack = Time.Weeks.toCenturies(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7,34935.71428571","71.3,371778.5714286","98.76,514962.8571429" })
+	public void testConvertKnownCenturiesToWeeks(double input, double expectation) {
+		final double result = Time.Centuries.toWeeks(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -77,11 +133,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "19.99,23988.0","36.6,43920.0","7.89,9468.0" })
+	public void testConvertKnownCenturiesToMonths(double input, double expectation) {
+		final double result = Time.Centuries.toMonths(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromCenturiesToYearsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Centuries.toYears(value);
 		final double convertBack = Time.Years.toCenturies(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "25.0,2500.0","55.55,5555.0","36.6,3660.0" })
+	public void testConvertKnownCenturiesToYears(double input, double expectation) {
+		final double result = Time.Centuries.toYears(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -91,6 +161,13 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "6.7,67.0","333.0,3330.0","2.5,25.0" })
+	public void testConvertKnownCenturiesToDecades(double input, double expectation) {
+		final double result = Time.Centuries.toDecades(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromDaysToNanosecondsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Days.toNanoseconds(value);
@@ -98,11 +175,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "6.4e-9,552960.0","4.5e-9,388800.0","4.2195e-9,364564.8" })
+	public void testConvertKnownDaysToNanoseconds(double input, double expectation) {
+		final double result = Time.Days.toNanoseconds(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromDaysToMicrosecondsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Days.toMicroseconds(value);
 		final double convertBack = Time.Microseconds.toDays(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.000001999,172713.6","0.0000015,129600.0","0.000005555,479952.0" })
+	public void testConvertKnownDaysToMicroseconds(double input, double expectation) {
+		final double result = Time.Days.toMicroseconds(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -210,11 +301,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "5555.0,1.521917808219","4500.0,1.232876712329","25000.0,6.849315068493" })
+	public void testConvertKnownDaysToDecades(double input, double expectation) {
+		final double result = Time.Days.toDecades(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromDaysToCenturiesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Days.toCenturies(value);
 		final double convertBack = Time.Centuries.toDays(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "78900.0,2.161643835616","333000.0,9.123287671233","250000.0,6.849315068493" })
+	public void testConvertKnownDaysToCenturies(double input, double expectation) {
+		final double result = Time.Days.toCenturies(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -224,11 +329,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "6.4e-13,201830.4","3.3e-13,104068.8","2.5e-12,788400.0" })
+	public void testConvertKnownDecadesToNanoseconds(double input, double expectation) {
+		final double result = Time.Decades.toNanoseconds(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromDecadesToMicrosecondsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Decades.toMicroseconds(value);
 		final double convertBack = Time.Microseconds.toDecades(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.0e-10,220752.0","9.876e-10,311449.536","3.66e-10,115421.76" })
+	public void testConvertKnownDecadesToMicroseconds(double input, double expectation) {
+		final double result = Time.Decades.toMicroseconds(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -238,11 +357,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "9.876e-7,311449.536","9.09e-7,286662.24","0.0000012,378432.0" })
+	public void testConvertKnownDecadesToMilliseconds(double input, double expectation) {
+		final double result = Time.Decades.toMilliseconds(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromDecadesToSecondsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Decades.toSeconds(value);
 		final double convertBack = Time.Seconds.toDecades(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.000789,248819.04","0.000366,115421.76","0.0009876,311449.536" })
+	public void testConvertKnownDecadesToSeconds(double input, double expectation) {
+		final double result = Time.Decades.toSeconds(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -252,11 +385,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "0.1234,648590.4","0.08125,427050.0","0.064,336384.0" })
+	public void testConvertKnownDecadesToMinutes(double input, double expectation) {
+		final double result = Time.Decades.toMinutes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromDecadesToHoursAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Decades.toHours(value);
 		final double convertBack = Time.Hours.toDecades(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4.5,394200.0","9.876,865137.6","0.7,61320.0" })
+	public void testConvertKnownDecadesToHours(double input, double expectation) {
+		final double result = Time.Decades.toHours(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -266,11 +413,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "5.08,18542.0","19.99,72963.5","0.7,2555.0" })
+	public void testConvertKnownDecadesToDays(double input, double expectation) {
+		final double result = Time.Decades.toDays(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromDecadesToWeeksAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Decades.toWeeks(value);
 		final double convertBack = Time.Weeks.toDecades(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.08,2648.857142857","90.9,47397.85714286","6.7,3493.571428571" })
+	public void testConvertKnownDecadesToWeeks(double input, double expectation) {
+		final double result = Time.Decades.toWeeks(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -280,11 +441,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "123.4,14808.0","12.0,1440.0","19.99,2398.8" })
+	public void testConvertKnownDecadesToMonths(double input, double expectation) {
+		final double result = Time.Decades.toMonths(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromDecadesToYearsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Decades.toYears(value);
 		final double convertBack = Time.Years.toDecades(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5,25.0","12.0,120.0","7.89,78.9" })
+	public void testConvertKnownDecadesToYears(double input, double expectation) {
+		final double result = Time.Decades.toYears(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -294,6 +469,13 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "333.0,33.3","12.0,1.2","19.99,1.999" })
+	public void testConvertKnownDecadesToCenturies(double input, double expectation) {
+		final double result = Time.Decades.toCenturies(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromHoursToNanosecondsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Hours.toNanoseconds(value);
@@ -301,11 +483,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "7.13e-8,256680.0","9.876e-8,355536.0","6.4e-8,230400.0" })
+	public void testConvertKnownHoursToNanoseconds(double input, double expectation) {
+		final double result = Time.Hours.toNanoseconds(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromHoursToMicrosecondsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Hours.toMicroseconds(value);
 		final double convertBack = Time.Microseconds.toHours(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00015,540000.0","0.00008125,292500.0","0.0000713,256680.0" })
+	public void testConvertKnownHoursToMicroseconds(double input, double expectation) {
+		final double result = Time.Hours.toMicroseconds(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -413,11 +609,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "810000.0,9.246575342466","450000.0,5.13698630137","640000.0,7.305936073059" })
+	public void testConvertKnownHoursToDecades(double input, double expectation) {
+		final double result = Time.Hours.toDecades(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromHoursToCenturiesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Hours.toCenturies(value);
 		final double convertBack = Time.Centuries.toHours(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.555e+6,6.341324200913","8.1e+6,9.246575342466","1.2e+6,1.369863013699" })
+	public void testConvertKnownHoursToCenturies(double input, double expectation) {
+		final double result = Time.Hours.toCenturies(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -427,11 +637,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "8.1,8100.0","2.5,2500.0","6.7,6700.0" })
+	public void testConvertKnownMicrosecondsToNanoseconds(double input, double expectation) {
+		final double result = Time.Microseconds.toNanoseconds(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromMicrosecondsToMillisecondsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Microseconds.toMilliseconds(value);
 		final double convertBack = Time.Milliseconds.toMicroseconds(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5555.0,5.555","3330.0,3.33","9876.0,9.876" })
+	public void testConvertKnownMicrosecondsToMilliseconds(double input, double expectation) {
+		final double result = Time.Microseconds.toMilliseconds(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -441,11 +665,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "3.66e+6,3.66","6.7e+6,6.7","1.1e+6,1.1" })
+	public void testConvertKnownMicrosecondsToSeconds(double input, double expectation) {
+		final double result = Time.Microseconds.toSeconds(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromMicrosecondsToMinutesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Microseconds.toMinutes(value);
 		final double convertBack = Time.Minutes.toMicroseconds(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.7e+8,2.833333333333","1.5e+8,2.5","1.1e+8,1.833333333333" })
+	public void testConvertKnownMicrosecondsToMinutes(double input, double expectation) {
+		final double result = Time.Microseconds.toMinutes(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -455,11 +693,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "2.5e+10,6.944444444444","6.4e+9,1.777777777778","4.5e+9,1.25" })
+	public void testConvertKnownMicrosecondsToHours(double input, double expectation) {
+		final double result = Time.Microseconds.toHours(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromMicrosecondsToDaysAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Microseconds.toDays(value);
 		final double convertBack = Time.Days.toMicroseconds(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.5e+11,1.736111111111","7.0e+11,8.101851851852","1.234e+11,1.428240740741" })
+	public void testConvertKnownMicrosecondsToDays(double input, double expectation) {
+		final double result = Time.Microseconds.toDays(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -469,11 +721,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "1.999e+12,3.305224867725","8.125e+11,1.343419312169","7.13e+11,1.178902116402" })
+	public void testConvertKnownMicrosecondsToWeeks(double input, double expectation) {
+		final double result = Time.Microseconds.toWeeks(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromMicrosecondsToMonthsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Microseconds.toMonths(value);
 		final double convertBack = Time.Months.toMicroseconds(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5e+13,9.512937595129","5.555e+12,2.113774733638","3.66e+12,1.392694063927" })
+	public void testConvertKnownMicrosecondsToMonths(double input, double expectation) {
+		final double result = Time.Microseconds.toMonths(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -483,11 +749,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "3.66e+13,1.160578386606","3.33e+13,1.055936073059","4.5e+13,1.426940639269" })
+	public void testConvertKnownMicrosecondsToYears(double input, double expectation) {
+		final double result = Time.Microseconds.toYears(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromMicrosecondsToDecadesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Microseconds.toDecades(value);
 		final double convertBack = Time.Decades.toMicroseconds(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9.09e+14,2.882420091324","5.555e+14,1.761478944698","3.33e+14,1.055936073059" })
+	public void testConvertKnownMicrosecondsToDecades(double input, double expectation) {
+		final double result = Time.Microseconds.toDecades(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -497,6 +777,13 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "7.0e+15,2.219685438864","1.234e+16,3.912988330797","1.5e+16,4.756468797565" })
+	public void testConvertKnownMicrosecondsToCenturies(double input, double expectation) {
+		final double result = Time.Microseconds.toCenturies(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromMillisecondsToNanosecondsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Milliseconds.toNanoseconds(value);
@@ -504,11 +791,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "0.789,789000.0","0.45,450000.0","0.67,670000.0" })
+	public void testConvertKnownMillisecondsToNanoseconds(double input, double expectation) {
+		final double result = Time.Milliseconds.toNanoseconds(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromMillisecondsToMicrosecondsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Milliseconds.toMicroseconds(value);
 		final double convertBack = Time.Microseconds.toMilliseconds(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4.5,4500.0","25.0,25000.0","812.5,812500.0" })
+	public void testConvertKnownMillisecondsToMicroseconds(double input, double expectation) {
+		final double result = Time.Milliseconds.toMicroseconds(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -589,7 +890,7 @@ public class TimeTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "100200300400.0,38.102653412154631","90001000.0,0.034246918329","8888888888.0,3.382374104552" })
+	@CsvSource({ "90001000.0,0.034246918329","8888888888.0,3.382374104552","5.555e+9,2.113774733638" })
 	public void testConvertKnownMillisecondsToMonths(double input, double expectation) {
 		final double result = Time.Milliseconds.toMonths(input);
 		assertEquals(expectation, result, 0.01);
@@ -603,7 +904,7 @@ public class TimeTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "8888888888.0,0.28167767558793383","123456789123.0,3.9121899074093087","900080007000.0,28.522399977032002" })
+	@CsvSource({ "1.1e+11,3.488077118214","3.66e+10,1.160578386606","2.5e+11,7.927447995941" })
 	public void testConvertKnownMillisecondsToYears(double input, double expectation) {
 		final double result = Time.Milliseconds.toYears(input);
 		assertEquals(expectation, result, 0.01);
@@ -616,11 +917,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "2.5e+12,7.927447995941","7.89e+11,2.501902587519","1.2e+12,3.805175038052" })
+	public void testConvertKnownMillisecondsToDecades(double input, double expectation) {
+		final double result = Time.Milliseconds.toDecades(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromMillisecondsToCenturiesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Milliseconds.toCenturies(value);
 		final double convertBack = Time.Centuries.toMilliseconds(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.999e+13,6.338787417555","1.2e+13,3.805175038052","9.09e+12,2.882420091324" })
+	public void testConvertKnownMillisecondsToCenturies(double input, double expectation) {
+		final double result = Time.Milliseconds.toCenturies(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -630,11 +945,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "0.0000064,384000.0","0.0000025,150000.0","0.000009876,592560.0" })
+	public void testConvertKnownMinutesToNanoseconds(double input, double expectation) {
+		final double result = Time.Minutes.toNanoseconds(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromMinutesToMicrosecondsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Minutes.toMicroseconds(value);
 		final double convertBack = Time.Microseconds.toMinutes(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00333,199800.0","0.00789,473400.0","0.008125,487500.0" })
+	public void testConvertKnownMinutesToMicroseconds(double input, double expectation) {
+		final double result = Time.Minutes.toMicroseconds(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -742,11 +1071,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "1.234e+7,2.347792998478","1.7e+7,3.234398782344","5.08e+7,9.665144596651" })
+	public void testConvertKnownMinutesToDecades(double input, double expectation) {
+		final double result = Time.Minutes.toDecades(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromMinutesToCenturiesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Minutes.toCenturies(value);
 		final double convertBack = Time.Centuries.toMinutes(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.7e+8,3.234398782344","3.66e+8,6.963470319635","7.89e+7,1.501141552511" })
+	public void testConvertKnownMinutesToCenturies(double input, double expectation) {
+		final double result = Time.Minutes.toCenturies(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -756,11 +1099,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "6.4e-11,168192.0","9.09e-11,238885.2","4.2195e-11,110888.46" })
+	public void testConvertKnownMonthsToNanoseconds(double input, double expectation) {
+		final double result = Time.Months.toNanoseconds(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromMonthsToMicrosecondsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Months.toMicroseconds(value);
 		final double convertBack = Time.Microseconds.toMonths(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.234e-7,324295.2","7.89e-8,207349.2","6.4e-8,168192.0" })
+	public void testConvertKnownMonthsToMicroseconds(double input, double expectation) {
+		final double result = Time.Months.toMicroseconds(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -771,7 +1128,7 @@ public class TimeTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.00034,894113.64","0.001,2629746.0","0.006,15778476.0" })
+	@CsvSource({ "0.0000713,187376.4","0.00017,446760.0","0.00025,657000.0" })
 	public void testConvertKnownMonthsToMilliseconds(double input, double expectation) {
 		final double result = Time.Months.toMilliseconds(input);
 		assertEquals(expectation, result, 0.01);
@@ -799,7 +1156,7 @@ public class TimeTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.7,30660.0","1.4,61319.99","5.0,219000.0" })
+	@CsvSource({ "0.7,30660.0","5.0,219000.0","9.876,432568.8" })
 	public void testConvertKnownMonthsToMinutes(double input, double expectation) {
 		final double result = Time.Months.toMinutes(input);
 		assertEquals(expectation, result, 0.01);
@@ -868,11 +1225,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "199.9,1.665833333333","1100.0,9.166666666667","713.0,5.941666666667" })
+	public void testConvertKnownMonthsToDecades(double input, double expectation) {
+		final double result = Time.Months.toDecades(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromMonthsToCenturiesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Months.toCenturies(value);
 		final double convertBack = Time.Centuries.toMonths(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2500.0,2.083333333333","1200.0,1.0","3660.0,3.05" })
+	public void testConvertKnownMonthsToCenturies(double input, double expectation) {
+		final double result = Time.Months.toCenturies(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -952,11 +1323,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "1.234e+14,1.428240740741","3.66e+14,4.236111111111","5.08e+14,5.87962962963" })
+	public void testConvertKnownNanosecondsToDays(double input, double expectation) {
+		final double result = Time.Nanoseconds.toDays(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromNanosecondsToWeeksAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Nanoseconds.toWeeks(value);
 		final double convertBack = Time.Weeks.toNanoseconds(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4.5e+15,7.440476190476","2.5e+15,4.133597883598","9.09e+14,1.502976190476" })
+	public void testConvertKnownNanosecondsToWeeks(double input, double expectation) {
+		final double result = Time.Nanoseconds.toWeeks(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -966,11 +1351,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "3.66e+15,1.392694063927","2.5e+16,9.512937595129","9.876e+15,3.75799086758" })
+	public void testConvertKnownNanosecondsToMonths(double input, double expectation) {
+		final double result = Time.Nanoseconds.toMonths(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromNanosecondsToYearsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Nanoseconds.toYears(value);
 		final double convertBack = Time.Years.toNanoseconds(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.7e+17,5.39066463724","5.555e+16,1.761478944698","9.876e+16,3.131659056317" })
+	public void testConvertKnownNanosecondsToYears(double input, double expectation) {
+		final double result = Time.Nanoseconds.toYears(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -980,11 +1379,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "1.7e+18,5.39066463724","5.555e+17,1.761478944698","421950000000000000.0,1.337994672755" })
+	public void testConvertKnownNanosecondsToDecades(double input, double expectation) {
+		final double result = Time.Nanoseconds.toDecades(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromNanosecondsToCenturiesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Nanoseconds.toCenturies(value);
 		final double convertBack = Time.Centuries.toNanoseconds(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.33e+18,1.055936073059","4.5e+18,1.426940639269","3.3e+18,1.046423135464" })
+	public void testConvertKnownNanosecondsToCenturies(double input, double expectation) {
+		final double result = Time.Nanoseconds.toCenturies(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -994,11 +1407,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "0.0009876,987600.0","0.000366,366000.0","0.0001999,199900.0" })
+	public void testConvertKnownSecondsToNanoseconds(double input, double expectation) {
+		final double result = Time.Seconds.toNanoseconds(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromSecondsToMicrosecondsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Seconds.toMicroseconds(value);
 		final double convertBack = Time.Microseconds.toSeconds(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.45,450000.0","0.67,670000.0","0.333,333000.0" })
+	public void testConvertKnownSecondsToMicroseconds(double input, double expectation) {
+		final double result = Time.Seconds.toMicroseconds(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -1106,11 +1533,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "1.999e+9,6.338787417555","4.5e+8,1.426940639269","1.234e+9,3.912988330797" })
+	public void testConvertKnownSecondsToDecades(double input, double expectation) {
+		final double result = Time.Seconds.toDecades(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromSecondsToCenturiesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Seconds.toCenturies(value);
 		final double convertBack = Time.Centuries.toSeconds(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.33e+9,1.055936073059","1.7e+10,5.39066463724","7.89e+9,2.501902587519" })
+	public void testConvertKnownSecondsToCenturies(double input, double expectation) {
+		final double result = Time.Seconds.toCenturies(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -1120,11 +1561,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "6.4e-10,387072.0","8.1e-10,489888.0","1.2e-9,725760.0" })
+	public void testConvertKnownWeeksToNanoseconds(double input, double expectation) {
+		final double result = Time.Weeks.toNanoseconds(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromWeeksToMicrosecondsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Weeks.toMicroseconds(value);
 		final double convertBack = Time.Microseconds.toWeeks(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.7e-7,102816.0","5.08e-7,307238.4","1.999e-7,120899.52" })
+	public void testConvertKnownWeeksToMicroseconds(double input, double expectation) {
+		final double result = Time.Weeks.toMicroseconds(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -1232,11 +1687,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "1700.0,3.260273972603","1234.0,2.366575342466","4219.5,8.092191780822" })
+	public void testConvertKnownWeeksToDecades(double input, double expectation) {
+		final double result = Time.Weeks.toDecades(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromWeeksToCenturiesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Weeks.toCenturies(value);
 		final double convertBack = Time.Centuries.toWeeks(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "15000.0,2.876712328767","36600.0,7.019178082192","25000.0,4.794520547945" })
+	public void testConvertKnownWeeksToCenturies(double input, double expectation) {
+		final double result = Time.Weeks.toCenturies(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -1246,11 +1715,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "3.3e-12,104068.8","4.2195e-12,133066.152","2.5e-11,788400.0" })
+	public void testConvertKnownYearsToNanoseconds(double input, double expectation) {
+		final double result = Time.Years.toNanoseconds(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromYearsToMicrosecondsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Years.toMicroseconds(value);
 		final double convertBack = Time.Microseconds.toYears(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.3e-9,104068.8","5.555e-9,175182.48","9.09e-9,286662.24" })
+	public void testConvertKnownYearsToMicroseconds(double input, double expectation) {
+		final double result = Time.Years.toMicroseconds(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
@@ -1261,7 +1744,7 @@ public class TimeTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.001,31556952.0","0.0009,28401256.8","0.00034,10729363.680000002" })
+	@CsvSource({ "0.00001234,389154.24","0.0000033,104068.8","0.000025,788400.0" })
 	public void testConvertKnownYearsToMilliseconds(double input, double expectation) {
 		final double result = Time.Years.toMilliseconds(input);
 		assertEquals(expectation, result, 0.01);
@@ -1331,7 +1814,7 @@ public class TimeTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "7.0,365.0","1.3,67.7857","88.0,4588.5839" })
+	@CsvSource({ "7.0,365.0","1.3,67.7857","8.1,422.3571428571" })
 	public void testConvertKnownYearsToWeeks(double input, double expectation) {
 		final double result = Time.Years.toWeeks(input);
 		assertEquals(expectation, result, 0.01);
@@ -1358,11 +1841,25 @@ public class TimeTests {
 		assertEquals(value, convertBack, 0.01);
 	}
 
+	@ParameterizedTest
+	@CsvSource({ "25.0,2.5","42.195,4.2195","90.9,9.09" })
+	public void testConvertKnownYearsToDecades(double input, double expectation) {
+		final double result = Time.Years.toDecades(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
 	@Property(tries = 100)
 	public void testFromYearsToCenturiesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Time.Years.toCenturies(value);
 		final double convertBack = Time.Centuries.toYears(convertTo);
 		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "987.6,9.876","700.0,7.0","812.5,8.125" })
+	public void testConvertKnownYearsToCenturies(double input, double expectation) {
+		final double result = Time.Years.toCenturies(input);
+		assertEquals(expectation, result, 0.01);
 	}
 
 }

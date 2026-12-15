@@ -15,6 +15,146 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class PowerTests {
 	@Property(tries = 100)
+	public void testFromBtuPerHourToMechanicalHorsePowerAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.BtuPerHour.toMechanicalHorsePower(value);
+		final double convertBack = Power.MechanicalHorsePower.toBtuPerHour(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "19990.0,7.856365430655","12000.0,4.716177347066","4219.5,1.658325859662" })
+	public void testConvertKnownBtuPerHourToMechanicalHorsePower(double input, double expectation) {
+		final double result = Power.BtuPerHour.toMechanicalHorsePower(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBtuPerHourToMetricHorsePowerAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.BtuPerHour.toMetricHorsePower(value);
+		final double convertBack = Power.MetricHorsePower.toBtuPerHour(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6400.0,2.55018087944","4219.5,1.6813262845","8125.0,3.237534319602" })
+	public void testConvertKnownBtuPerHourToMetricHorsePower(double input, double expectation) {
+		final double result = Power.BtuPerHour.toMetricHorsePower(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBtuPerHourToWattsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.BtuPerHour.toWatts(value);
+		final double convertBack = Power.Watts.toBtuPerHour(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.0,2.051497491206","123.4,36.16497005925","90.9,26.64016027866" })
+	public void testConvertKnownBtuPerHourToWatts(double input, double expectation) {
+		final double result = Power.BtuPerHour.toWatts(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBtuPerHourToKilowattsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.BtuPerHour.toKilowatts(value);
+		final double convertBack = Power.Kilowatts.toBtuPerHour(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4219.5,1.236613380592","7130.0,2.089596730328","6700.0,1.963576170154" })
+	public void testConvertKnownBtuPerHourToKilowatts(double input, double expectation) {
+		final double result = Power.BtuPerHour.toKilowatts(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBtuPerHourToMegawattsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.BtuPerHour.toMegawatts(value);
+		final double convertBack = Power.Megawatts.toBtuPerHour(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.66e+6,1.07264011683","9.876e+6,2.894369889021","7.13e+6,2.089596730328" })
+	public void testConvertKnownBtuPerHourToMegawatts(double input, double expectation) {
+		final double result = Power.BtuPerHour.toMegawatts(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilowattsToMechanicalHorsePowerAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.Kilowatts.toMechanicalHorsePower(value);
+		final double convertBack = Power.MechanicalHorsePower.toKilowatts(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5,3.352555223988","7.0,9.387154627165","90.9,121.8989079442" })
+	public void testConvertKnownKilowattsToMechanicalHorsePower(double input, double expectation) {
+		final double result = Power.Kilowatts.toMechanicalHorsePower(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilowattsToMetricHorsePowerAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.Kilowatts.toMetricHorsePower(value);
+		final double convertBack = Power.MetricHorsePower.toKilowatts(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "90.9,123.5896050129","12.0,16.31545940765","71.3,96.94102131377" })
+	public void testConvertKnownKilowattsToMetricHorsePower(double input, double expectation) {
+		final double result = Power.Kilowatts.toMetricHorsePower(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilowattsToWattsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.Kilowatts.toWatts(value);
+		final double convertBack = Power.Watts.toKilowatts(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "19.99,19990.0","3.3,3300.0","2.5,2500.0" })
+	public void testConvertKnownKilowattsToWatts(double input, double expectation) {
+		final double result = Power.Kilowatts.toWatts(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilowattsToMegawattsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.Kilowatts.toMegawatts(value);
+		final double convertBack = Power.Megawatts.toKilowatts(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3300.0,3.3","1500.0,1.5","5080.0,5.08" })
+	public void testConvertKnownKilowattsToMegawatts(double input, double expectation) {
+		final double result = Power.Kilowatts.toMegawatts(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilowattsToBtuPerHourAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.Kilowatts.toBtuPerHour(value);
+		final double convertBack = Power.BtuPerHour.toKilowatts(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "64.0,218377.0645202","36.6,124884.3837725","2.5,8530.35408282" })
+	public void testConvertKnownKilowattsToBtuPerHour(double input, double expectation) {
+		final double result = Power.Kilowatts.toBtuPerHour(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromMechanicalHorsePowerToMetricHorsePowerAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Power.MechanicalHorsePower.toMetricHorsePower(value);
 		final double convertBack = Power.MetricHorsePower.toMechanicalHorsePower(convertTo);
@@ -29,6 +169,132 @@ public class PowerTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromMechanicalHorsePowerToWattsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.MechanicalHorsePower.toWatts(value);
+		final double convertBack = Power.Watts.toMechanicalHorsePower(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5,1864.249678956","150.0,111854.9807373","12.0,8948.398458987" })
+	public void testConvertKnownMechanicalHorsePowerToWatts(double input, double expectation) {
+		final double result = Power.MechanicalHorsePower.toWatts(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMechanicalHorsePowerToKilowattsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.MechanicalHorsePower.toKilowatts(value);
+		final double convertBack = Power.Kilowatts.toMechanicalHorsePower(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7,4.996189139601","333.0,248.3180572369","55.55,41.4236278664" })
+	public void testConvertKnownMechanicalHorsePowerToKilowatts(double input, double expectation) {
+		final double result = Power.MechanicalHorsePower.toKilowatts(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMechanicalHorsePowerToMegawattsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.MechanicalHorsePower.toMegawatts(value);
+		final double convertBack = Power.Megawatts.toMechanicalHorsePower(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4500.0,3.35564942212","6400.0,4.772479178127","1500.0,1.118549807373" })
+	public void testConvertKnownMechanicalHorsePowerToMegawatts(double input, double expectation) {
+		final double result = Power.MechanicalHorsePower.toMegawatts(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMechanicalHorsePowerToBtuPerHourAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.MechanicalHorsePower.toBtuPerHour(value);
+		final double convertBack = Power.BtuPerHour.toMechanicalHorsePower(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "81.25,206735.2281836","150.0,381665.0366466","333.0,847296.3813555" })
+	public void testConvertKnownMechanicalHorsePowerToBtuPerHour(double input, double expectation) {
+		final double result = Power.MechanicalHorsePower.toBtuPerHour(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegawattsToMechanicalHorsePowerAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.Megawatts.toMechanicalHorsePower(value);
+		final double convertBack = Power.MechanicalHorsePower.toMegawatts(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.89,10580.6642869","8.1,10862.27892572","90.9,121898.9079442" })
+	public void testConvertKnownMegawattsToMechanicalHorsePower(double input, double expectation) {
+		final double result = Power.Megawatts.toMechanicalHorsePower(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegawattsToMetricHorsePowerAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.Megawatts.toMetricHorsePower(value);
+		final double convertBack = Power.MetricHorsePower.toMegawatts(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "12.0,16315.45940765","333.0,452753.9985622","123.4,167777.3075753" })
+	public void testConvertKnownMegawattsToMetricHorsePower(double input, double expectation) {
+		final double result = Power.Megawatts.toMetricHorsePower(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegawattsToWattsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.Megawatts.toWatts(value);
+		final double convertBack = Power.Watts.toMegawatts(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.45,450000.0","0.17,170000.0","0.8125,812500.0" })
+	public void testConvertKnownMegawattsToWatts(double input, double expectation) {
+		final double result = Power.Megawatts.toWatts(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegawattsToKilowattsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.Megawatts.toKilowatts(value);
+		final double convertBack = Power.Kilowatts.toMegawatts(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "71.3,71300.0","90.9,90900.0","7.89,7890.0" })
+	public void testConvertKnownMegawattsToKilowatts(double input, double expectation) {
+		final double result = Power.Megawatts.toKilowatts(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegawattsToBtuPerHourAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.Megawatts.toBtuPerHour(value);
+		final double convertBack = Power.BtuPerHour.toMegawatts(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.05555,189544.4677203","0.1999,682087.1124623","0.081,276383.4722834" })
+	public void testConvertKnownMegawattsToBtuPerHour(double input, double expectation) {
+		final double result = Power.Megawatts.toBtuPerHour(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromMetricHorsePowerToMechanicalHorsePowerAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Power.MetricHorsePower.toMechanicalHorsePower(value);
 		final double convertBack = Power.MechanicalHorsePower.toMetricHorsePower(convertTo);
@@ -39,6 +305,132 @@ public class PowerTests {
 	@CsvSource({ "126.734,125.0","91.2483,90.0","425.825,419.9997" })
 	public void testConvertKnownMetricHorsePowerToMechanicalHorsePower(double input, double expectation) {
 		final double result = Power.MetricHorsePower.toMechanicalHorsePower(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMetricHorsePowerToWattsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.MetricHorsePower.toWatts(value);
+		final double convertBack = Power.Watts.toMetricHorsePower(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5,1838.746875","5.08,3736.33365","42.195,31034.36975625" })
+	public void testConvertKnownMetricHorsePowerToWatts(double input, double expectation) {
+		final double result = Power.MetricHorsePower.toWatts(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMetricHorsePowerToKilowattsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.MetricHorsePower.toKilowatts(value);
+		final double convertBack = Power.Kilowatts.toMetricHorsePower(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "17.0,12.50347875","4.5,3.309744375","55.55,40.8569555625" })
+	public void testConvertKnownMetricHorsePowerToKilowatts(double input, double expectation) {
+		final double result = Power.MetricHorsePower.toKilowatts(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMetricHorsePowerToMegawattsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.MetricHorsePower.toMegawatts(value);
+		final double convertBack = Power.Megawatts.toMetricHorsePower(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5080.0,3.73633365","1999.0,1.47026200125","6400.0,4.707192" })
+	public void testConvertKnownMetricHorsePowerToMegawatts(double input, double expectation) {
+		final double result = Power.MetricHorsePower.toMegawatts(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMetricHorsePowerToBtuPerHourAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.MetricHorsePower.toBtuPerHour(value);
+		final double convertBack = Power.BtuPerHour.toMetricHorsePower(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "123.4,309687.836799","3.3,8281.765489762","64.0,160616.0579833" })
+	public void testConvertKnownMetricHorsePowerToBtuPerHour(double input, double expectation) {
+		final double result = Power.MetricHorsePower.toBtuPerHour(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromWattsToMechanicalHorsePowerAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.Watts.toMechanicalHorsePower(value);
+		final double convertBack = Power.MechanicalHorsePower.toWatts(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "812.5,1.089580447796","6400.0,8.582541373408","987.6,1.324393415684" })
+	public void testConvertKnownWattsToMechanicalHorsePower(double input, double expectation) {
+		final double result = Power.Watts.toMechanicalHorsePower(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromWattsToMetricHorsePowerAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.Watts.toMetricHorsePower(value);
+		final double convertBack = Power.MetricHorsePower.toWatts(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1200.0,1.631545940765","5080.0,6.906877815904","3660.0,4.976215119332" })
+	public void testConvertKnownWattsToMetricHorsePower(double input, double expectation) {
+		final double result = Power.Watts.toMetricHorsePower(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromWattsToKilowattsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.Watts.toKilowatts(value);
+		final double convertBack = Power.Kilowatts.toWatts(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7000.0,7.0","3660.0,3.66","1100.0,1.1" })
+	public void testConvertKnownWattsToKilowatts(double input, double expectation) {
+		final double result = Power.Watts.toKilowatts(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromWattsToMegawattsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.Watts.toMegawatts(value);
+		final double convertBack = Power.Megawatts.toWatts(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.2e+6,1.2","6.4e+6,6.4","9.09e+6,9.09" })
+	public void testConvertKnownWattsToMegawatts(double input, double expectation) {
+		final double result = Power.Watts.toMegawatts(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromWattsToBtuPerHourAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Power.Watts.toBtuPerHour(value);
+		final double convertBack = Power.BtuPerHour.toWatts(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "150.0,511.8212449692","3.3,11.26006738932","6.7,22.86134894196" })
+	public void testConvertKnownWattsToBtuPerHour(double input, double expectation) {
+		final double result = Power.Watts.toBtuPerHour(input);
 		assertEquals(expectation, result, 0.01);
 	}
 

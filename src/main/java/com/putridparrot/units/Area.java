@@ -264,7 +264,7 @@ public final class Area {
 		 * @return The value in Square Metres
 		 */
 		public static double toSquareMetres(double value) {
-			return value * 1e+6;
+			return value * 1.0e+6;
 		}
 		/**
 		 * Converts the supplied Square Kilometres value to Square Miles
@@ -325,7 +325,7 @@ public final class Area {
 		 * @return The value in Square Kilometres
 		 */
 		public static double toSquareKilometres(double value) {
-			return value / 1e+6;
+			return value / 1.0e+6;
 		}
 		/**
 		 * Converts the supplied Square Metres value to Square Miles
