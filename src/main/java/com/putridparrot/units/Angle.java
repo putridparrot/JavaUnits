@@ -54,6 +54,14 @@ public final class Angle {
 		public static double toSecondsOfArc(double value) {
 			return value * 3600.0;
 		}
+		/**
+		 * Converts the supplied Degrees value to Turns
+		 * @param value The Degrees input value
+		 * @return The value in Turns
+		 */
+		public static double toTurns(double value) {
+			return value / 360.0;
+		}
 	}
 	/**
 	 * Gradians conversion functions
@@ -98,6 +106,14 @@ public final class Angle {
 		 */
 		public static double toSecondsOfArc(double value) {
 			return value * 3240.0;
+		}
+		/**
+		 * Converts the supplied Gradians value to Turns
+		 * @param value The Gradians input value
+		 * @return The value in Turns
+		 */
+		public static double toTurns(double value) {
+			return value / 400.0;
 		}
 	}
 	/**
@@ -144,6 +160,14 @@ public final class Angle {
 		public static double toSecondsOfArc(double value) {
 			return value * (3600.0 * 180.0)/(1000.0 * Math.PI);
 		}
+		/**
+		 * Converts the supplied Milliradians value to Turns
+		 * @param value The Milliradians input value
+		 * @return The value in Turns
+		 */
+		public static double toTurns(double value) {
+			return value / (2000.0 * Math.PI);
+		}
 	}
 	/**
 	 * Minute Of Arc conversion functions
@@ -188,6 +212,14 @@ public final class Angle {
 		 */
 		public static double toSecondsOfArc(double value) {
 			return value * 60.0;
+		}
+		/**
+		 * Converts the supplied Minute Of Arc value to Turns
+		 * @param value The Minute Of Arc input value
+		 * @return The value in Turns
+		 */
+		public static double toTurns(double value) {
+			return value / 21600.0;
 		}
 	}
 	/**
@@ -234,6 +266,14 @@ public final class Angle {
 		public static double toSecondsOfArc(double value) {
 			return value * (3600.0 * 180.0)/Math.PI;
 		}
+		/**
+		 * Converts the supplied Radians value to Turns
+		 * @param value The Radians input value
+		 * @return The value in Turns
+		 */
+		public static double toTurns(double value) {
+			return value / (2.0 * Math.PI);
+		}
 	}
 	/**
 	 * Seconds Of Arc conversion functions
@@ -278,6 +318,67 @@ public final class Angle {
 		 */
 		public static double toMinuteOfArc(double value) {
 			return value / 60.0;
+		}
+		/**
+		 * Converts the supplied Seconds Of Arc value to Turns
+		 * @param value The Seconds Of Arc input value
+		 * @return The value in Turns
+		 */
+		public static double toTurns(double value) {
+			return value / 1.296e+6;
+		}
+	}
+	/**
+	 * Turns conversion functions
+	 */
+	public static class Turns {
+		/**
+		 * Converts the supplied Turns value to Degrees
+		 * @param value The Turns input value
+		 * @return The value in Degrees
+		 */
+		public static double toDegrees(double value) {
+			return value * 360.0;
+		}
+		/**
+		 * Converts the supplied Turns value to Radians
+		 * @param value The Turns input value
+		 * @return The value in Radians
+		 */
+		public static double toRadians(double value) {
+			return value * 2.0 * Math.PI;
+		}
+		/**
+		 * Converts the supplied Turns value to Gradians
+		 * @param value The Turns input value
+		 * @return The value in Gradians
+		 */
+		public static double toGradians(double value) {
+			return value * 400.0;
+		}
+		/**
+		 * Converts the supplied Turns value to Milliradians
+		 * @param value The Turns input value
+		 * @return The value in Milliradians
+		 */
+		public static double toMilliradians(double value) {
+			return value * 2000.0 * Math.PI;
+		}
+		/**
+		 * Converts the supplied Turns value to Minute Of Arc
+		 * @param value The Turns input value
+		 * @return The value in Minute Of Arc
+		 */
+		public static double toMinuteOfArc(double value) {
+			return value * 21600.0;
+		}
+		/**
+		 * Converts the supplied Turns value to Seconds Of Arc
+		 * @param value The Turns input value
+		 * @return The value in Seconds Of Arc
+		 */
+		public static double toSecondsOfArc(double value) {
+			return value * 1.296e+6;
 		}
 	}
 }

@@ -85,6 +85,20 @@ public class AngleTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromDegreesToTurnsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Angle.Degrees.toTurns(value);
+		final double convertBack = Angle.Turns.toDegrees(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1100.0,3.055555555556","2500.0,6.944444444444","987.6,2.743333333333" })
+	public void testConvertKnownDegreesToTurns(double input, double expectation) {
+		final double result = Angle.Degrees.toTurns(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromGradiansToDegreesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Angle.Gradians.toDegrees(value);
 		final double convertBack = Angle.Degrees.toGradians(convertTo);
@@ -151,6 +165,20 @@ public class AngleTests {
 	@CsvSource({ "0.9,2916.0","12.3,39852.0","5.1,16524.0" })
 	public void testConvertKnownGradiansToSecondsOfArc(double input, double expectation) {
 		final double result = Angle.Gradians.toSecondsOfArc(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGradiansToTurnsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Angle.Gradians.toTurns(value);
+		final double convertBack = Angle.Turns.toGradians(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2500.0,6.25","3660.0,9.15","789.0,1.9725" })
+	public void testConvertKnownGradiansToTurns(double input, double expectation) {
+		final double result = Angle.Gradians.toTurns(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -225,6 +253,20 @@ public class AngleTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromMilliradiansToTurnsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Angle.Milliradians.toTurns(value);
+		final double convertBack = Angle.Turns.toMilliradians(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "17000.0,2.705634032562","7130.0,1.134774744245","8125.0,1.293133912622" })
+	public void testConvertKnownMilliradiansToTurns(double input, double expectation) {
+		final double result = Angle.Milliradians.toTurns(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromMinuteOfArcToDegreesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Angle.MinuteOfArc.toDegrees(value);
 		final double convertBack = Angle.Degrees.toMinuteOfArc(convertTo);
@@ -291,6 +333,20 @@ public class AngleTests {
 	@CsvSource({ "0.9,54.0","70.0,4200.0","901.6,54096.0" })
 	public void testConvertKnownMinuteOfArcToSecondsOfArc(double input, double expectation) {
 		final double result = Angle.MinuteOfArc.toSecondsOfArc(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMinuteOfArcToTurnsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Angle.MinuteOfArc.toTurns(value);
+		final double convertBack = Angle.Turns.toMinuteOfArc(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "81250.0,3.761574074074","55550.0,2.571759259259","78900.0,3.652777777778" })
+	public void testConvertKnownMinuteOfArcToTurns(double input, double expectation) {
+		final double result = Angle.MinuteOfArc.toTurns(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -365,6 +421,20 @@ public class AngleTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromRadiansToTurnsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Angle.Radians.toTurns(value);
+		final double convertBack = Angle.Turns.toRadians(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.0,1.114084601643","8.1,1.289155039044","812.5,129.3133912622" })
+	public void testConvertKnownRadiansToTurns(double input, double expectation) {
+		final double result = Angle.Radians.toTurns(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromSecondsOfArcToDegreesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Angle.SecondsOfArc.toDegrees(value);
 		final double convertBack = Angle.Degrees.toSecondsOfArc(convertTo);
@@ -431,6 +501,104 @@ public class AngleTests {
 	@CsvSource({ "100.0,1.66667","908.0,15.1333","8091.0,134.85" })
 	public void testConvertKnownSecondsOfArcToMinuteOfArc(double input, double expectation) {
 		final double result = Angle.SecondsOfArc.toMinuteOfArc(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromSecondsOfArcToTurnsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Angle.SecondsOfArc.toTurns(value);
+		final double convertBack = Angle.Turns.toSecondsOfArc(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.2e+7,9.259259259259","5.555e+6,4.286265432099","1.1e+7,8.487654320988" })
+	public void testConvertKnownSecondsOfArcToTurns(double input, double expectation) {
+		final double result = Angle.SecondsOfArc.toTurns(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTurnsToDegreesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Angle.Turns.toDegrees(value);
+		final double convertBack = Angle.Degrees.toTurns(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "19.99,7196.4","5.08,1828.8","98.76,35553.6" })
+	public void testConvertKnownTurnsToDegrees(double input, double expectation) {
+		final double result = Angle.Turns.toDegrees(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTurnsToRadiansAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Angle.Turns.toRadians(value);
+		final double convertBack = Angle.Radians.toTurns(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "90.9,571.1415444226","12.0,75.39822368616","3.3,20.73451151369" })
+	public void testConvertKnownTurnsToRadians(double input, double expectation) {
+		final double result = Angle.Turns.toRadians(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTurnsToGradiansAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Angle.Turns.toGradians(value);
+		final double convertBack = Angle.Gradians.toTurns(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "55.55,22220.0","8.1,3240.0","1.1,440.0" })
+	public void testConvertKnownTurnsToGradians(double input, double expectation) {
+		final double result = Angle.Turns.toGradians(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTurnsToMilliradiansAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Angle.Turns.toMilliradians(value);
+		final double convertBack = Angle.Milliradians.toTurns(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "12.0,75398.22368616","81.25,510508.8062083","36.6,229964.5822428" })
+	public void testConvertKnownTurnsToMilliradians(double input, double expectation) {
+		final double result = Angle.Turns.toMilliradians(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTurnsToMinuteOfArcAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Angle.Turns.toMinuteOfArc(value);
+		final double convertBack = Angle.MinuteOfArc.toTurns(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.13,154008.0","8.125,175500.0","12.0,259200.0" })
+	public void testConvertKnownTurnsToMinuteOfArc(double input, double expectation) {
+		final double result = Angle.Turns.toMinuteOfArc(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTurnsToSecondsOfArcAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Angle.Turns.toSecondsOfArc(value);
+		final double convertBack = Angle.SecondsOfArc.toTurns(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.1999,259070.4","0.08125,105300.0","0.333,431568.0" })
+	public void testConvertKnownTurnsToSecondsOfArc(double input, double expectation) {
+		final double result = Angle.Turns.toSecondsOfArc(input);
 		assertEquals(expectation, result, 0.01);
 	}
 

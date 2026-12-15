@@ -11,6 +11,96 @@ package com.putridparrot.units;
  */
 public final class Power {
 	/**
+	 * Btu Per Hour conversion functions
+	 */
+	public static class BtuPerHour {
+		/**
+		 * Converts the supplied Btu Per Hour value to Mechanical Horse Power
+		 * @param value The Btu Per Hour input value
+		 * @return The value in Mechanical Horse Power
+		 */
+		public static double toMechanicalHorsePower(double value) {
+			return value / 2544.4335776440241;
+		}
+		/**
+		 * Converts the supplied Btu Per Hour value to Metric Horse Power
+		 * @param value The Btu Per Hour input value
+		 * @return The value in Metric Horse Power
+		 */
+		public static double toMetricHorsePower(double value) {
+			return value / 2509.6259059885599;
+		}
+		/**
+		 * Converts the supplied Btu Per Hour value to Watts
+		 * @param value The Btu Per Hour input value
+		 * @return The value in Watts
+		 */
+		public static double toWatts(double value) {
+			return value / 3.4121416331279419;
+		}
+		/**
+		 * Converts the supplied Btu Per Hour value to Kilowatts
+		 * @param value The Btu Per Hour input value
+		 * @return The value in Kilowatts
+		 */
+		public static double toKilowatts(double value) {
+			return value / 3412.1416331279419;
+		}
+		/**
+		 * Converts the supplied Btu Per Hour value to Megawatts
+		 * @param value The Btu Per Hour input value
+		 * @return The value in Megawatts
+		 */
+		public static double toMegawatts(double value) {
+			return value / 3412141.6331279419;
+		}
+	}
+	/**
+	 * Kilowatts conversion functions
+	 */
+	public static class Kilowatts {
+		/**
+		 * Converts the supplied Kilowatts value to Mechanical Horse Power
+		 * @param value The Kilowatts input value
+		 * @return The value in Mechanical Horse Power
+		 */
+		public static double toMechanicalHorsePower(double value) {
+			return value / 0.74569987158227022;
+		}
+		/**
+		 * Converts the supplied Kilowatts value to Metric Horse Power
+		 * @param value The Kilowatts input value
+		 * @return The value in Metric Horse Power
+		 */
+		public static double toMetricHorsePower(double value) {
+			return value / 0.73549875;
+		}
+		/**
+		 * Converts the supplied Kilowatts value to Watts
+		 * @param value The Kilowatts input value
+		 * @return The value in Watts
+		 */
+		public static double toWatts(double value) {
+			return value * 1000.0;
+		}
+		/**
+		 * Converts the supplied Kilowatts value to Megawatts
+		 * @param value The Kilowatts input value
+		 * @return The value in Megawatts
+		 */
+		public static double toMegawatts(double value) {
+			return value / 1000.0;
+		}
+		/**
+		 * Converts the supplied Kilowatts value to Btu Per Hour
+		 * @param value The Kilowatts input value
+		 * @return The value in Btu Per Hour
+		 */
+		public static double toBtuPerHour(double value) {
+			return value * 3412.1416331279419;
+		}
+	}
+	/**
 	 * Mechanical Horse Power conversion functions
 	 */
 	public static class MechanicalHorsePower {
@@ -21,6 +111,83 @@ public final class Power {
 		 */
 		public static double toMetricHorsePower(double value) {
 			return value * 1.013869665424;
+		}
+		/**
+		 * Converts the supplied Mechanical Horse Power value to Watts
+		 * @param value The Mechanical Horse Power input value
+		 * @return The value in Watts
+		 */
+		public static double toWatts(double value) {
+			return value * 745.69987158227022;
+		}
+		/**
+		 * Converts the supplied Mechanical Horse Power value to Kilowatts
+		 * @param value The Mechanical Horse Power input value
+		 * @return The value in Kilowatts
+		 */
+		public static double toKilowatts(double value) {
+			return value * 0.74569987158227022;
+		}
+		/**
+		 * Converts the supplied Mechanical Horse Power value to Megawatts
+		 * @param value The Mechanical Horse Power input value
+		 * @return The value in Megawatts
+		 */
+		public static double toMegawatts(double value) {
+			return value * 0.00074569987158227022;
+		}
+		/**
+		 * Converts the supplied Mechanical Horse Power value to Btu Per Hour
+		 * @param value The Mechanical Horse Power input value
+		 * @return The value in Btu Per Hour
+		 */
+		public static double toBtuPerHour(double value) {
+			return value * 2544.4335776440241;
+		}
+	}
+	/**
+	 * Megawatts conversion functions
+	 */
+	public static class Megawatts {
+		/**
+		 * Converts the supplied Megawatts value to Mechanical Horse Power
+		 * @param value The Megawatts input value
+		 * @return The value in Mechanical Horse Power
+		 */
+		public static double toMechanicalHorsePower(double value) {
+			return value / 0.00074569987158227022;
+		}
+		/**
+		 * Converts the supplied Megawatts value to Metric Horse Power
+		 * @param value The Megawatts input value
+		 * @return The value in Metric Horse Power
+		 */
+		public static double toMetricHorsePower(double value) {
+			return value / 0.00073549875;
+		}
+		/**
+		 * Converts the supplied Megawatts value to Watts
+		 * @param value The Megawatts input value
+		 * @return The value in Watts
+		 */
+		public static double toWatts(double value) {
+			return value * 1.0e+6;
+		}
+		/**
+		 * Converts the supplied Megawatts value to Kilowatts
+		 * @param value The Megawatts input value
+		 * @return The value in Kilowatts
+		 */
+		public static double toKilowatts(double value) {
+			return value * 1000.0;
+		}
+		/**
+		 * Converts the supplied Megawatts value to Btu Per Hour
+		 * @param value The Megawatts input value
+		 * @return The value in Btu Per Hour
+		 */
+		public static double toBtuPerHour(double value) {
+			return value * 3412141.6331279419;
 		}
 	}
 	/**
@@ -34,6 +201,83 @@ public final class Power {
 		 */
 		public static double toMechanicalHorsePower(double value) {
 			return value / 1.013869665424;
+		}
+		/**
+		 * Converts the supplied Metric Horse Power value to Watts
+		 * @param value The Metric Horse Power input value
+		 * @return The value in Watts
+		 */
+		public static double toWatts(double value) {
+			return value * 735.49875;
+		}
+		/**
+		 * Converts the supplied Metric Horse Power value to Kilowatts
+		 * @param value The Metric Horse Power input value
+		 * @return The value in Kilowatts
+		 */
+		public static double toKilowatts(double value) {
+			return value * 0.73549875;
+		}
+		/**
+		 * Converts the supplied Metric Horse Power value to Megawatts
+		 * @param value The Metric Horse Power input value
+		 * @return The value in Megawatts
+		 */
+		public static double toMegawatts(double value) {
+			return value * 0.00073549875;
+		}
+		/**
+		 * Converts the supplied Metric Horse Power value to Btu Per Hour
+		 * @param value The Metric Horse Power input value
+		 * @return The value in Btu Per Hour
+		 */
+		public static double toBtuPerHour(double value) {
+			return value * 2509.6259059885599;
+		}
+	}
+	/**
+	 * Watts conversion functions
+	 */
+	public static class Watts {
+		/**
+		 * Converts the supplied Watts value to Mechanical Horse Power
+		 * @param value The Watts input value
+		 * @return The value in Mechanical Horse Power
+		 */
+		public static double toMechanicalHorsePower(double value) {
+			return value / 745.69987158227022;
+		}
+		/**
+		 * Converts the supplied Watts value to Metric Horse Power
+		 * @param value The Watts input value
+		 * @return The value in Metric Horse Power
+		 */
+		public static double toMetricHorsePower(double value) {
+			return value / 735.49875;
+		}
+		/**
+		 * Converts the supplied Watts value to Kilowatts
+		 * @param value The Watts input value
+		 * @return The value in Kilowatts
+		 */
+		public static double toKilowatts(double value) {
+			return value / 1000.0;
+		}
+		/**
+		 * Converts the supplied Watts value to Megawatts
+		 * @param value The Watts input value
+		 * @return The value in Megawatts
+		 */
+		public static double toMegawatts(double value) {
+			return value / 1.0e+6;
+		}
+		/**
+		 * Converts the supplied Watts value to Btu Per Hour
+		 * @param value The Watts input value
+		 * @return The value in Btu Per Hour
+		 */
+		public static double toBtuPerHour(double value) {
+			return value * 3.4121416331279419;
 		}
 	}
 }

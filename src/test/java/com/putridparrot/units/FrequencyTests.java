@@ -36,7 +36,7 @@ public class FrequencyTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.009,9000.0","1e-5,10.0","0.000065,65.0" })
+	@CsvSource({ "0.009,9000.0","1.0e-5,10.0","0.000065,65.0" })
 	public void testConvertKnownGigahertzToKilohertz(double input, double expectation) {
 		final double result = Frequency.Gigahertz.toKilohertz(input);
 		assertEquals(expectation, result, 0.01);
@@ -92,7 +92,7 @@ public class FrequencyTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "100900900.0,0.1009009","9.0,9e-9","90909090.0,0.09090909" })
+	@CsvSource({ "100900900.0,0.1009009","9.0,9.0e-9","90909090.0,0.09090909" })
 	public void testConvertKnownHertzToGigahertz(double input, double expectation) {
 		final double result = Frequency.Hertz.toGigahertz(input);
 		assertEquals(expectation, result, 0.01);

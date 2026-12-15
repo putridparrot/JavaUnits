@@ -316,7 +316,7 @@ public class AreaTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "678900000.0,0.437999124","10000000000.0,6.4516","9e12,5806.44" })
+	@CsvSource({ "678900000.0,0.437999124","10000000000.0,6.4516","9.0e12,5806.44" })
 	public void testConvertKnownSquareInchesToSquareKilometres(double input, double expectation) {
 		final double result = Area.SquareInches.toSquareKilometres(input);
 		assertEquals(expectation, result, 0.01);
@@ -344,7 +344,7 @@ public class AreaTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "1007008000.0,0.2508433450668","1.2e12,298.9172023262932","250e7,0.6227441715131" })
+	@CsvSource({ "1007008000.0,0.2508433450668","1.2e12,298.9172023262932","250.0e7,0.6227441715131" })
 	public void testConvertKnownSquareInchesToSquareMiles(double input, double expectation) {
 		final double result = Area.SquareInches.toSquareMiles(input);
 		assertEquals(expectation, result, 0.01);
@@ -358,7 +358,7 @@ public class AreaTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "900.0,0.694444","15000.0,11.574074","3e6,2314.814815" })
+	@CsvSource({ "900.0,0.694444","15000.0,11.574074","3.0e6,2314.814815" })
 	public void testConvertKnownSquareInchesToSquareYards(double input, double expectation) {
 		final double result = Area.SquareInches.toSquareYards(input);
 		assertEquals(expectation, result, 0.01);
@@ -400,7 +400,7 @@ public class AreaTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "900100.0,0.143496199","5e6,0.7971125395","12345678.0,1.9681789486" })
+	@CsvSource({ "900100.0,0.143496199","5.0e6,0.7971125395","12345678.0,1.9681789486" })
 	public void testConvertKnownSquareInchesToAcres(double input, double expectation) {
 		final double result = Area.SquareInches.toAcres(input);
 		assertEquals(expectation, result, 0.01);

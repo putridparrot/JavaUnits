@@ -23,12 +23,28 @@ public final class DataStorage {
 			return value / 1000.0;
 		}
 		/**
+		 * Converts the supplied Bits value to Kibibits
+		 * @param value The Bits input value
+		 * @return The value in Kibibits
+		 */
+		public static double toKibibits(double value) {
+			return value / 1024.0;
+		}
+		/**
 		 * Converts the supplied Bits value to Megabits
 		 * @param value The Bits input value
 		 * @return The value in Megabits
 		 */
 		public static double toMegabits(double value) {
-			return value / 1e+6;
+			return value / 1.0e+6;
+		}
+		/**
+		 * Converts the supplied Bits value to Mebibits
+		 * @param value The Bits input value
+		 * @return The value in Mebibits
+		 */
+		public static double toMebibits(double value) {
+			return value / 1048576.0;
 		}
 		/**
 		 * Converts the supplied Bits value to Gigabits
@@ -36,7 +52,15 @@ public final class DataStorage {
 		 * @return The value in Gigabits
 		 */
 		public static double toGigabits(double value) {
-			return value / 1e+9;
+			return value / 1.0e+9;
+		}
+		/**
+		 * Converts the supplied Bits value to Gibibits
+		 * @param value The Bits input value
+		 * @return The value in Gibibits
+		 */
+		public static double toGibibits(double value) {
+			return value / 1073741824.0;
 		}
 		/**
 		 * Converts the supplied Bits value to Terabits
@@ -44,7 +68,39 @@ public final class DataStorage {
 		 * @return The value in Terabits
 		 */
 		public static double toTerabits(double value) {
-			return value / 1e+12;
+			return value / 1.0e+12;
+		}
+		/**
+		 * Converts the supplied Bits value to Tebibits
+		 * @param value The Bits input value
+		 * @return The value in Tebibits
+		 */
+		public static double toTebibits(double value) {
+			return value / 1099511627776.0;
+		}
+		/**
+		 * Converts the supplied Bits value to Petabits
+		 * @param value The Bits input value
+		 * @return The value in Petabits
+		 */
+		public static double toPetabits(double value) {
+			return value / 1.0e+15;
+		}
+		/**
+		 * Converts the supplied Bits value to Pebibits
+		 * @param value The Bits input value
+		 * @return The value in Pebibits
+		 */
+		public static double toPebibits(double value) {
+			return value / 1125899906842624.0;
+		}
+		/**
+		 * Converts the supplied Bits value to Bytes
+		 * @param value The Bits input value
+		 * @return The value in Bytes
+		 */
+		public static double toBytes(double value) {
+			return value / 8.0;
 		}
 		/**
 		 * Converts the supplied Bits value to Kilobytes
@@ -55,12 +111,28 @@ public final class DataStorage {
 			return value / 8000.0;
 		}
 		/**
+		 * Converts the supplied Bits value to Kibibytes
+		 * @param value The Bits input value
+		 * @return The value in Kibibytes
+		 */
+		public static double toKibibytes(double value) {
+			return value / 8192.0;
+		}
+		/**
 		 * Converts the supplied Bits value to Megabytes
 		 * @param value The Bits input value
 		 * @return The value in Megabytes
 		 */
 		public static double toMegabytes(double value) {
-			return value / 8e+6;
+			return value / 8.0e+6;
+		}
+		/**
+		 * Converts the supplied Bits value to Mebibytes
+		 * @param value The Bits input value
+		 * @return The value in Mebibytes
+		 */
+		public static double toMebibytes(double value) {
+			return value / 8388608.0;
 		}
 		/**
 		 * Converts the supplied Bits value to Gigabytes
@@ -68,7 +140,15 @@ public final class DataStorage {
 		 * @return The value in Gigabytes
 		 */
 		public static double toGigabytes(double value) {
-			return value / 8e+9;
+			return value / 8.0e+9;
+		}
+		/**
+		 * Converts the supplied Bits value to Gibibytes
+		 * @param value The Bits input value
+		 * @return The value in Gibibytes
+		 */
+		public static double toGibibytes(double value) {
+			return value / 8589934592.0;
 		}
 		/**
 		 * Converts the supplied Bits value to Terabytes
@@ -76,22 +156,549 @@ public final class DataStorage {
 		 * @return The value in Terabytes
 		 */
 		public static double toTerabytes(double value) {
-			return value / 8e+12;
+			return value / 8.0e+12;
 		}
 		/**
-		 * Converts the supplied Bits value to Kibibits
+		 * Converts the supplied Bits value to Tebibytes
 		 * @param value The Bits input value
+		 * @return The value in Tebibytes
+		 */
+		public static double toTebibytes(double value) {
+			return value / 8796093022208.0;
+		}
+		/**
+		 * Converts the supplied Bits value to Petabytes
+		 * @param value The Bits input value
+		 * @return The value in Petabytes
+		 */
+		public static double toPetabytes(double value) {
+			return value / 8.0e+15;
+		}
+		/**
+		 * Converts the supplied Bits value to Pebibytes
+		 * @param value The Bits input value
+		 * @return The value in Pebibytes
+		 */
+		public static double toPebibytes(double value) {
+			return value / 9007199254740992.0;
+		}
+	}
+	/**
+	 * Bytes conversion functions
+	 */
+	public static class Bytes {
+		/**
+		 * Converts the supplied Bytes value to Bits
+		 * @param value The Bytes input value
+		 * @return The value in Bits
+		 */
+		public static double toBits(double value) {
+			return value * 8.0;
+		}
+		/**
+		 * Converts the supplied Bytes value to Kilobits
+		 * @param value The Bytes input value
+		 * @return The value in Kilobits
+		 */
+		public static double toKilobits(double value) {
+			return value / 125.0;
+		}
+		/**
+		 * Converts the supplied Bytes value to Kibibits
+		 * @param value The Bytes input value
 		 * @return The value in Kibibits
 		 */
 		public static double toKibibits(double value) {
-			return value / 1024.0;
+			return value / 128.0;
 		}
 		/**
-		 * Converts the supplied Bits value to Mebibits
-		 * @param value The Bits input value
+		 * Converts the supplied Bytes value to Megabits
+		 * @param value The Bytes input value
+		 * @return The value in Megabits
+		 */
+		public static double toMegabits(double value) {
+			return value / 125000.0;
+		}
+		/**
+		 * Converts the supplied Bytes value to Mebibits
+		 * @param value The Bytes input value
 		 * @return The value in Mebibits
 		 */
 		public static double toMebibits(double value) {
+			return value / 131072.0;
+		}
+		/**
+		 * Converts the supplied Bytes value to Gigabits
+		 * @param value The Bytes input value
+		 * @return The value in Gigabits
+		 */
+		public static double toGigabits(double value) {
+			return value / 1.25e+8;
+		}
+		/**
+		 * Converts the supplied Bytes value to Gibibits
+		 * @param value The Bytes input value
+		 * @return The value in Gibibits
+		 */
+		public static double toGibibits(double value) {
+			return value / 134217728.0;
+		}
+		/**
+		 * Converts the supplied Bytes value to Terabits
+		 * @param value The Bytes input value
+		 * @return The value in Terabits
+		 */
+		public static double toTerabits(double value) {
+			return value / 1.25e+11;
+		}
+		/**
+		 * Converts the supplied Bytes value to Tebibits
+		 * @param value The Bytes input value
+		 * @return The value in Tebibits
+		 */
+		public static double toTebibits(double value) {
+			return value / 137438953472.0;
+		}
+		/**
+		 * Converts the supplied Bytes value to Petabits
+		 * @param value The Bytes input value
+		 * @return The value in Petabits
+		 */
+		public static double toPetabits(double value) {
+			return value / 1.25e+14;
+		}
+		/**
+		 * Converts the supplied Bytes value to Pebibits
+		 * @param value The Bytes input value
+		 * @return The value in Pebibits
+		 */
+		public static double toPebibits(double value) {
+			return value / 140737488355328.0;
+		}
+		/**
+		 * Converts the supplied Bytes value to Kilobytes
+		 * @param value The Bytes input value
+		 * @return The value in Kilobytes
+		 */
+		public static double toKilobytes(double value) {
+			return value / 1000.0;
+		}
+		/**
+		 * Converts the supplied Bytes value to Kibibytes
+		 * @param value The Bytes input value
+		 * @return The value in Kibibytes
+		 */
+		public static double toKibibytes(double value) {
+			return value / 1024.0;
+		}
+		/**
+		 * Converts the supplied Bytes value to Megabytes
+		 * @param value The Bytes input value
+		 * @return The value in Megabytes
+		 */
+		public static double toMegabytes(double value) {
+			return value / 1.0e+6;
+		}
+		/**
+		 * Converts the supplied Bytes value to Mebibytes
+		 * @param value The Bytes input value
+		 * @return The value in Mebibytes
+		 */
+		public static double toMebibytes(double value) {
+			return value / 1048576.0;
+		}
+		/**
+		 * Converts the supplied Bytes value to Gigabytes
+		 * @param value The Bytes input value
+		 * @return The value in Gigabytes
+		 */
+		public static double toGigabytes(double value) {
+			return value / 1.0e+9;
+		}
+		/**
+		 * Converts the supplied Bytes value to Gibibytes
+		 * @param value The Bytes input value
+		 * @return The value in Gibibytes
+		 */
+		public static double toGibibytes(double value) {
+			return value / 1073741824.0;
+		}
+		/**
+		 * Converts the supplied Bytes value to Terabytes
+		 * @param value The Bytes input value
+		 * @return The value in Terabytes
+		 */
+		public static double toTerabytes(double value) {
+			return value / 1.0e+12;
+		}
+		/**
+		 * Converts the supplied Bytes value to Tebibytes
+		 * @param value The Bytes input value
+		 * @return The value in Tebibytes
+		 */
+		public static double toTebibytes(double value) {
+			return value / 1099511627776.0;
+		}
+		/**
+		 * Converts the supplied Bytes value to Petabytes
+		 * @param value The Bytes input value
+		 * @return The value in Petabytes
+		 */
+		public static double toPetabytes(double value) {
+			return value / 1.0e+15;
+		}
+		/**
+		 * Converts the supplied Bytes value to Pebibytes
+		 * @param value The Bytes input value
+		 * @return The value in Pebibytes
+		 */
+		public static double toPebibytes(double value) {
+			return value / 1125899906842624.0;
+		}
+	}
+	/**
+	 * Gibibits conversion functions
+	 */
+	public static class Gibibits {
+		/**
+		 * Converts the supplied Gibibits value to Bits
+		 * @param value The Gibibits input value
+		 * @return The value in Bits
+		 */
+		public static double toBits(double value) {
+			return value * 1073741824.0;
+		}
+		/**
+		 * Converts the supplied Gibibits value to Kilobits
+		 * @param value The Gibibits input value
+		 * @return The value in Kilobits
+		 */
+		public static double toKilobits(double value) {
+			return value * 1073741.824;
+		}
+		/**
+		 * Converts the supplied Gibibits value to Kibibits
+		 * @param value The Gibibits input value
+		 * @return The value in Kibibits
+		 */
+		public static double toKibibits(double value) {
+			return value * 1048576.0;
+		}
+		/**
+		 * Converts the supplied Gibibits value to Megabits
+		 * @param value The Gibibits input value
+		 * @return The value in Megabits
+		 */
+		public static double toMegabits(double value) {
+			return value * 1073.741824;
+		}
+		/**
+		 * Converts the supplied Gibibits value to Mebibits
+		 * @param value The Gibibits input value
+		 * @return The value in Mebibits
+		 */
+		public static double toMebibits(double value) {
+			return value * 1024.0;
+		}
+		/**
+		 * Converts the supplied Gibibits value to Gigabits
+		 * @param value The Gibibits input value
+		 * @return The value in Gigabits
+		 */
+		public static double toGigabits(double value) {
+			return value * 1.073741824;
+		}
+		/**
+		 * Converts the supplied Gibibits value to Terabits
+		 * @param value The Gibibits input value
+		 * @return The value in Terabits
+		 */
+		public static double toTerabits(double value) {
+			return value * 0.001073741824;
+		}
+		/**
+		 * Converts the supplied Gibibits value to Tebibits
+		 * @param value The Gibibits input value
+		 * @return The value in Tebibits
+		 */
+		public static double toTebibits(double value) {
+			return value / 1024.0;
+		}
+		/**
+		 * Converts the supplied Gibibits value to Petabits
+		 * @param value The Gibibits input value
+		 * @return The value in Petabits
+		 */
+		public static double toPetabits(double value) {
+			return value * 0.000001073741824;
+		}
+		/**
+		 * Converts the supplied Gibibits value to Pebibits
+		 * @param value The Gibibits input value
+		 * @return The value in Pebibits
+		 */
+		public static double toPebibits(double value) {
+			return value / 1048576.0;
+		}
+		/**
+		 * Converts the supplied Gibibits value to Bytes
+		 * @param value The Gibibits input value
+		 * @return The value in Bytes
+		 */
+		public static double toBytes(double value) {
+			return value * 134217728.0;
+		}
+		/**
+		 * Converts the supplied Gibibits value to Kilobytes
+		 * @param value The Gibibits input value
+		 * @return The value in Kilobytes
+		 */
+		public static double toKilobytes(double value) {
+			return value * 134217.728;
+		}
+		/**
+		 * Converts the supplied Gibibits value to Kibibytes
+		 * @param value The Gibibits input value
+		 * @return The value in Kibibytes
+		 */
+		public static double toKibibytes(double value) {
+			return value * 131072.0;
+		}
+		/**
+		 * Converts the supplied Gibibits value to Megabytes
+		 * @param value The Gibibits input value
+		 * @return The value in Megabytes
+		 */
+		public static double toMegabytes(double value) {
+			return value * 134.217728;
+		}
+		/**
+		 * Converts the supplied Gibibits value to Mebibytes
+		 * @param value The Gibibits input value
+		 * @return The value in Mebibytes
+		 */
+		public static double toMebibytes(double value) {
+			return value * 128.0;
+		}
+		/**
+		 * Converts the supplied Gibibits value to Gigabytes
+		 * @param value The Gibibits input value
+		 * @return The value in Gigabytes
+		 */
+		public static double toGigabytes(double value) {
+			return value * 0.134217728;
+		}
+		/**
+		 * Converts the supplied Gibibits value to Gibibytes
+		 * @param value The Gibibits input value
+		 * @return The value in Gibibytes
+		 */
+		public static double toGibibytes(double value) {
+			return value / 8.0;
+		}
+		/**
+		 * Converts the supplied Gibibits value to Terabytes
+		 * @param value The Gibibits input value
+		 * @return The value in Terabytes
+		 */
+		public static double toTerabytes(double value) {
+			return value * 0.000134217728;
+		}
+		/**
+		 * Converts the supplied Gibibits value to Tebibytes
+		 * @param value The Gibibits input value
+		 * @return The value in Tebibytes
+		 */
+		public static double toTebibytes(double value) {
+			return value / 8192.0;
+		}
+		/**
+		 * Converts the supplied Gibibits value to Petabytes
+		 * @param value The Gibibits input value
+		 * @return The value in Petabytes
+		 */
+		public static double toPetabytes(double value) {
+			return value * 1.34217728e-7;
+		}
+		/**
+		 * Converts the supplied Gibibits value to Pebibytes
+		 * @param value The Gibibits input value
+		 * @return The value in Pebibytes
+		 */
+		public static double toPebibytes(double value) {
+			return value / 8388608.0;
+		}
+	}
+	/**
+	 * Gibibytes conversion functions
+	 */
+	public static class Gibibytes {
+		/**
+		 * Converts the supplied Gibibytes value to Bits
+		 * @param value The Gibibytes input value
+		 * @return The value in Bits
+		 */
+		public static double toBits(double value) {
+			return value * 8589934592.0;
+		}
+		/**
+		 * Converts the supplied Gibibytes value to Kilobits
+		 * @param value The Gibibytes input value
+		 * @return The value in Kilobits
+		 */
+		public static double toKilobits(double value) {
+			return value * 8589934.592;
+		}
+		/**
+		 * Converts the supplied Gibibytes value to Kibibits
+		 * @param value The Gibibytes input value
+		 * @return The value in Kibibits
+		 */
+		public static double toKibibits(double value) {
+			return value * 8388608.0;
+		}
+		/**
+		 * Converts the supplied Gibibytes value to Megabits
+		 * @param value The Gibibytes input value
+		 * @return The value in Megabits
+		 */
+		public static double toMegabits(double value) {
+			return value * 8589.934592;
+		}
+		/**
+		 * Converts the supplied Gibibytes value to Mebibits
+		 * @param value The Gibibytes input value
+		 * @return The value in Mebibits
+		 */
+		public static double toMebibits(double value) {
+			return value * 8192.0;
+		}
+		/**
+		 * Converts the supplied Gibibytes value to Gigabits
+		 * @param value The Gibibytes input value
+		 * @return The value in Gigabits
+		 */
+		public static double toGigabits(double value) {
+			return value * 8.589934592;
+		}
+		/**
+		 * Converts the supplied Gibibytes value to Gibibits
+		 * @param value The Gibibytes input value
+		 * @return The value in Gibibits
+		 */
+		public static double toGibibits(double value) {
+			return value * 8.0;
+		}
+		/**
+		 * Converts the supplied Gibibytes value to Terabits
+		 * @param value The Gibibytes input value
+		 * @return The value in Terabits
+		 */
+		public static double toTerabits(double value) {
+			return value * 0.008589934592;
+		}
+		/**
+		 * Converts the supplied Gibibytes value to Tebibits
+		 * @param value The Gibibytes input value
+		 * @return The value in Tebibits
+		 */
+		public static double toTebibits(double value) {
+			return value / 128.0;
+		}
+		/**
+		 * Converts the supplied Gibibytes value to Petabits
+		 * @param value The Gibibytes input value
+		 * @return The value in Petabits
+		 */
+		public static double toPetabits(double value) {
+			return value * 0.000008589934592;
+		}
+		/**
+		 * Converts the supplied Gibibytes value to Pebibits
+		 * @param value The Gibibytes input value
+		 * @return The value in Pebibits
+		 */
+		public static double toPebibits(double value) {
+			return value / 131072.0;
+		}
+		/**
+		 * Converts the supplied Gibibytes value to Bytes
+		 * @param value The Gibibytes input value
+		 * @return The value in Bytes
+		 */
+		public static double toBytes(double value) {
+			return value * 1073741824.0;
+		}
+		/**
+		 * Converts the supplied Gibibytes value to Kilobytes
+		 * @param value The Gibibytes input value
+		 * @return The value in Kilobytes
+		 */
+		public static double toKilobytes(double value) {
+			return value * 1073741.824;
+		}
+		/**
+		 * Converts the supplied Gibibytes value to Kibibytes
+		 * @param value The Gibibytes input value
+		 * @return The value in Kibibytes
+		 */
+		public static double toKibibytes(double value) {
+			return value * 1048576.0;
+		}
+		/**
+		 * Converts the supplied Gibibytes value to Megabytes
+		 * @param value The Gibibytes input value
+		 * @return The value in Megabytes
+		 */
+		public static double toMegabytes(double value) {
+			return value * 1073.741824;
+		}
+		/**
+		 * Converts the supplied Gibibytes value to Mebibytes
+		 * @param value The Gibibytes input value
+		 * @return The value in Mebibytes
+		 */
+		public static double toMebibytes(double value) {
+			return value * 1024.0;
+		}
+		/**
+		 * Converts the supplied Gibibytes value to Gigabytes
+		 * @param value The Gibibytes input value
+		 * @return The value in Gigabytes
+		 */
+		public static double toGigabytes(double value) {
+			return value * 1.073741824;
+		}
+		/**
+		 * Converts the supplied Gibibytes value to Terabytes
+		 * @param value The Gibibytes input value
+		 * @return The value in Terabytes
+		 */
+		public static double toTerabytes(double value) {
+			return value * 0.001073741824;
+		}
+		/**
+		 * Converts the supplied Gibibytes value to Tebibytes
+		 * @param value The Gibibytes input value
+		 * @return The value in Tebibytes
+		 */
+		public static double toTebibytes(double value) {
+			return value / 1024.0;
+		}
+		/**
+		 * Converts the supplied Gibibytes value to Petabytes
+		 * @param value The Gibibytes input value
+		 * @return The value in Petabytes
+		 */
+		public static double toPetabytes(double value) {
+			return value * 0.000001073741824;
+		}
+		/**
+		 * Converts the supplied Gibibytes value to Pebibytes
+		 * @param value The Gibibytes input value
+		 * @return The value in Pebibytes
+		 */
+		public static double toPebibytes(double value) {
 			return value / 1048576.0;
 		}
 	}
@@ -105,7 +712,7 @@ public final class DataStorage {
 		 * @return The value in Bits
 		 */
 		public static double toBits(double value) {
-			return value * 1e+9;
+			return value * 1.0e+9;
 		}
 		/**
 		 * Converts the supplied Gigabits value to Kilobits
@@ -113,55 +720,7 @@ public final class DataStorage {
 		 * @return The value in Kilobits
 		 */
 		public static double toKilobits(double value) {
-			return value * 1e+6;
-		}
-		/**
-		 * Converts the supplied Gigabits value to Megabits
-		 * @param value The Gigabits input value
-		 * @return The value in Megabits
-		 */
-		public static double toMegabits(double value) {
-			return value * 1000.0;
-		}
-		/**
-		 * Converts the supplied Gigabits value to Terabits
-		 * @param value The Gigabits input value
-		 * @return The value in Terabits
-		 */
-		public static double toTerabits(double value) {
-			return value / 1000.0;
-		}
-		/**
-		 * Converts the supplied Gigabits value to Kilobytes
-		 * @param value The Gigabits input value
-		 * @return The value in Kilobytes
-		 */
-		public static double toKilobytes(double value) {
-			return value * 125000.0;
-		}
-		/**
-		 * Converts the supplied Gigabits value to Megabytes
-		 * @param value The Gigabits input value
-		 * @return The value in Megabytes
-		 */
-		public static double toMegabytes(double value) {
-			return value * 125.0;
-		}
-		/**
-		 * Converts the supplied Gigabits value to Gigabytes
-		 * @param value The Gigabits input value
-		 * @return The value in Gigabytes
-		 */
-		public static double toGigabytes(double value) {
-			return value / 8.0;
-		}
-		/**
-		 * Converts the supplied Gigabits value to Terabytes
-		 * @param value The Gigabits input value
-		 * @return The value in Terabytes
-		 */
-		public static double toTerabytes(double value) {
-			return value / 8000.0;
+			return value * 1.0e+6;
 		}
 		/**
 		 * Converts the supplied Gigabits value to Kibibits
@@ -172,12 +731,148 @@ public final class DataStorage {
 			return value * 976562.5;
 		}
 		/**
+		 * Converts the supplied Gigabits value to Megabits
+		 * @param value The Gigabits input value
+		 * @return The value in Megabits
+		 */
+		public static double toMegabits(double value) {
+			return value * 1000.0;
+		}
+		/**
 		 * Converts the supplied Gigabits value to Mebibits
 		 * @param value The Gigabits input value
 		 * @return The value in Mebibits
 		 */
 		public static double toMebibits(double value) {
 			return value * 953.67431640625;
+		}
+		/**
+		 * Converts the supplied Gigabits value to Gibibits
+		 * @param value The Gigabits input value
+		 * @return The value in Gibibits
+		 */
+		public static double toGibibits(double value) {
+			return value / 1.073741824;
+		}
+		/**
+		 * Converts the supplied Gigabits value to Terabits
+		 * @param value The Gigabits input value
+		 * @return The value in Terabits
+		 */
+		public static double toTerabits(double value) {
+			return value / 1000.0;
+		}
+		/**
+		 * Converts the supplied Gigabits value to Tebibits
+		 * @param value The Gigabits input value
+		 * @return The value in Tebibits
+		 */
+		public static double toTebibits(double value) {
+			return value / 1099.511627776;
+		}
+		/**
+		 * Converts the supplied Gigabits value to Petabits
+		 * @param value The Gigabits input value
+		 * @return The value in Petabits
+		 */
+		public static double toPetabits(double value) {
+			return value / 1.0e+6;
+		}
+		/**
+		 * Converts the supplied Gigabits value to Pebibits
+		 * @param value The Gigabits input value
+		 * @return The value in Pebibits
+		 */
+		public static double toPebibits(double value) {
+			return value / 1125899.906842624;
+		}
+		/**
+		 * Converts the supplied Gigabits value to Bytes
+		 * @param value The Gigabits input value
+		 * @return The value in Bytes
+		 */
+		public static double toBytes(double value) {
+			return value * 1.25e+8;
+		}
+		/**
+		 * Converts the supplied Gigabits value to Kilobytes
+		 * @param value The Gigabits input value
+		 * @return The value in Kilobytes
+		 */
+		public static double toKilobytes(double value) {
+			return value * 125000.0;
+		}
+		/**
+		 * Converts the supplied Gigabits value to Kibibytes
+		 * @param value The Gigabits input value
+		 * @return The value in Kibibytes
+		 */
+		public static double toKibibytes(double value) {
+			return value / 0.000008192;
+		}
+		/**
+		 * Converts the supplied Gigabits value to Megabytes
+		 * @param value The Gigabits input value
+		 * @return The value in Megabytes
+		 */
+		public static double toMegabytes(double value) {
+			return value * 125.0;
+		}
+		/**
+		 * Converts the supplied Gigabits value to Mebibytes
+		 * @param value The Gigabits input value
+		 * @return The value in Mebibytes
+		 */
+		public static double toMebibytes(double value) {
+			return value / 0.008388608;
+		}
+		/**
+		 * Converts the supplied Gigabits value to Gigabytes
+		 * @param value The Gigabits input value
+		 * @return The value in Gigabytes
+		 */
+		public static double toGigabytes(double value) {
+			return value / 8.0;
+		}
+		/**
+		 * Converts the supplied Gigabits value to Gibibytes
+		 * @param value The Gigabits input value
+		 * @return The value in Gibibytes
+		 */
+		public static double toGibibytes(double value) {
+			return value / 8.589934592;
+		}
+		/**
+		 * Converts the supplied Gigabits value to Terabytes
+		 * @param value The Gigabits input value
+		 * @return The value in Terabytes
+		 */
+		public static double toTerabytes(double value) {
+			return value / 8000.0;
+		}
+		/**
+		 * Converts the supplied Gigabits value to Tebibytes
+		 * @param value The Gigabits input value
+		 * @return The value in Tebibytes
+		 */
+		public static double toTebibytes(double value) {
+			return value / 8796.093022208;
+		}
+		/**
+		 * Converts the supplied Gigabits value to Petabytes
+		 * @param value The Gigabits input value
+		 * @return The value in Petabytes
+		 */
+		public static double toPetabytes(double value) {
+			return value / 8.0e+6;
+		}
+		/**
+		 * Converts the supplied Gigabits value to Pebibytes
+		 * @param value The Gigabits input value
+		 * @return The value in Pebibytes
+		 */
+		public static double toPebibytes(double value) {
+			return value / 9007199.254740992;
 		}
 	}
 	/**
@@ -190,7 +885,7 @@ public final class DataStorage {
 		 * @return The value in Bits
 		 */
 		public static double toBits(double value) {
-			return value * 8e+9;
+			return value * 8.0e+9;
 		}
 		/**
 		 * Converts the supplied Gigabytes value to Kilobits
@@ -198,55 +893,7 @@ public final class DataStorage {
 		 * @return The value in Kilobits
 		 */
 		public static double toKilobits(double value) {
-			return value * 8e+6;
-		}
-		/**
-		 * Converts the supplied Gigabytes value to Megabits
-		 * @param value The Gigabytes input value
-		 * @return The value in Megabits
-		 */
-		public static double toMegabits(double value) {
-			return value * 8000.0;
-		}
-		/**
-		 * Converts the supplied Gigabytes value to Gigabits
-		 * @param value The Gigabytes input value
-		 * @return The value in Gigabits
-		 */
-		public static double toGigabits(double value) {
-			return value * 8.0;
-		}
-		/**
-		 * Converts the supplied Gigabytes value to Terabits
-		 * @param value The Gigabytes input value
-		 * @return The value in Terabits
-		 */
-		public static double toTerabits(double value) {
-			return value / 125.0;
-		}
-		/**
-		 * Converts the supplied Gigabytes value to Kilobytes
-		 * @param value The Gigabytes input value
-		 * @return The value in Kilobytes
-		 */
-		public static double toKilobytes(double value) {
-			return value * 1e+6;
-		}
-		/**
-		 * Converts the supplied Gigabytes value to Megabytes
-		 * @param value The Gigabytes input value
-		 * @return The value in Megabytes
-		 */
-		public static double toMegabytes(double value) {
-			return value * 1000.0;
-		}
-		/**
-		 * Converts the supplied Gigabytes value to Terabytes
-		 * @param value The Gigabytes input value
-		 * @return The value in Terabytes
-		 */
-		public static double toTerabytes(double value) {
-			return value / 1000.0;
+			return value * 8.0e+6;
 		}
 		/**
 		 * Converts the supplied Gigabytes value to Kibibits
@@ -257,12 +904,148 @@ public final class DataStorage {
 			return value * 7812500.0;
 		}
 		/**
+		 * Converts the supplied Gigabytes value to Megabits
+		 * @param value The Gigabytes input value
+		 * @return The value in Megabits
+		 */
+		public static double toMegabits(double value) {
+			return value * 8000.0;
+		}
+		/**
 		 * Converts the supplied Gigabytes value to Mebibits
 		 * @param value The Gigabytes input value
 		 * @return The value in Mebibits
 		 */
 		public static double toMebibits(double value) {
-			return value * 7629.39;
+			return value / 0.000131072;
+		}
+		/**
+		 * Converts the supplied Gigabytes value to Gigabits
+		 * @param value The Gigabytes input value
+		 * @return The value in Gigabits
+		 */
+		public static double toGigabits(double value) {
+			return value * 8.0;
+		}
+		/**
+		 * Converts the supplied Gigabytes value to Gibibits
+		 * @param value The Gigabytes input value
+		 * @return The value in Gibibits
+		 */
+		public static double toGibibits(double value) {
+			return value / 0.134217728;
+		}
+		/**
+		 * Converts the supplied Gigabytes value to Terabits
+		 * @param value The Gigabytes input value
+		 * @return The value in Terabits
+		 */
+		public static double toTerabits(double value) {
+			return value / 125.0;
+		}
+		/**
+		 * Converts the supplied Gigabytes value to Tebibits
+		 * @param value The Gigabytes input value
+		 * @return The value in Tebibits
+		 */
+		public static double toTebibits(double value) {
+			return value / 137.438953472;
+		}
+		/**
+		 * Converts the supplied Gigabytes value to Petabits
+		 * @param value The Gigabytes input value
+		 * @return The value in Petabits
+		 */
+		public static double toPetabits(double value) {
+			return value / 125000.0;
+		}
+		/**
+		 * Converts the supplied Gigabytes value to Pebibits
+		 * @param value The Gigabytes input value
+		 * @return The value in Pebibits
+		 */
+		public static double toPebibits(double value) {
+			return value / 140737.488355328;
+		}
+		/**
+		 * Converts the supplied Gigabytes value to Bytes
+		 * @param value The Gigabytes input value
+		 * @return The value in Bytes
+		 */
+		public static double toBytes(double value) {
+			return value * 1.0e+9;
+		}
+		/**
+		 * Converts the supplied Gigabytes value to Kilobytes
+		 * @param value The Gigabytes input value
+		 * @return The value in Kilobytes
+		 */
+		public static double toKilobytes(double value) {
+			return value * 1.0e+6;
+		}
+		/**
+		 * Converts the supplied Gigabytes value to Kibibytes
+		 * @param value The Gigabytes input value
+		 * @return The value in Kibibytes
+		 */
+		public static double toKibibytes(double value) {
+			return value / 0.000001024;
+		}
+		/**
+		 * Converts the supplied Gigabytes value to Megabytes
+		 * @param value The Gigabytes input value
+		 * @return The value in Megabytes
+		 */
+		public static double toMegabytes(double value) {
+			return value * 1000.0;
+		}
+		/**
+		 * Converts the supplied Gigabytes value to Mebibytes
+		 * @param value The Gigabytes input value
+		 * @return The value in Mebibytes
+		 */
+		public static double toMebibytes(double value) {
+			return value / 0.001048576;
+		}
+		/**
+		 * Converts the supplied Gigabytes value to Gibibytes
+		 * @param value The Gigabytes input value
+		 * @return The value in Gibibytes
+		 */
+		public static double toGibibytes(double value) {
+			return value / 1.073741824;
+		}
+		/**
+		 * Converts the supplied Gigabytes value to Terabytes
+		 * @param value The Gigabytes input value
+		 * @return The value in Terabytes
+		 */
+		public static double toTerabytes(double value) {
+			return value / 1000.0;
+		}
+		/**
+		 * Converts the supplied Gigabytes value to Tebibytes
+		 * @param value The Gigabytes input value
+		 * @return The value in Tebibytes
+		 */
+		public static double toTebibytes(double value) {
+			return value / 1099.511627776;
+		}
+		/**
+		 * Converts the supplied Gigabytes value to Petabytes
+		 * @param value The Gigabytes input value
+		 * @return The value in Petabytes
+		 */
+		public static double toPetabytes(double value) {
+			return value / 1.0e+6;
+		}
+		/**
+		 * Converts the supplied Gigabytes value to Pebibytes
+		 * @param value The Gigabytes input value
+		 * @return The value in Pebibytes
+		 */
+		public static double toPebibytes(double value) {
+			return value / 1125899.906842624;
 		}
 	}
 	/**
@@ -291,7 +1074,15 @@ public final class DataStorage {
 		 * @return The value in Megabits
 		 */
 		public static double toMegabits(double value) {
-			return value / 976.563;
+			return value * 0.001024;
+		}
+		/**
+		 * Converts the supplied Kibibits value to Mebibits
+		 * @param value The Kibibits input value
+		 * @return The value in Mebibits
+		 */
+		public static double toMebibits(double value) {
+			return value / 1024.0;
 		}
 		/**
 		 * Converts the supplied Kibibits value to Gigabits
@@ -302,12 +1093,52 @@ public final class DataStorage {
 			return value / 976562.5;
 		}
 		/**
+		 * Converts the supplied Kibibits value to Gibibits
+		 * @param value The Kibibits input value
+		 * @return The value in Gibibits
+		 */
+		public static double toGibibits(double value) {
+			return value / 1048576.0;
+		}
+		/**
 		 * Converts the supplied Kibibits value to Terabits
 		 * @param value The Kibibits input value
 		 * @return The value in Terabits
 		 */
 		public static double toTerabits(double value) {
 			return value / 976562500.0;
+		}
+		/**
+		 * Converts the supplied Kibibits value to Tebibits
+		 * @param value The Kibibits input value
+		 * @return The value in Tebibits
+		 */
+		public static double toTebibits(double value) {
+			return value / 1073741824.0;
+		}
+		/**
+		 * Converts the supplied Kibibits value to Petabits
+		 * @param value The Kibibits input value
+		 * @return The value in Petabits
+		 */
+		public static double toPetabits(double value) {
+			return value / 976562500000.0;
+		}
+		/**
+		 * Converts the supplied Kibibits value to Pebibits
+		 * @param value The Kibibits input value
+		 * @return The value in Pebibits
+		 */
+		public static double toPebibits(double value) {
+			return value / 1099511627776.0;
+		}
+		/**
+		 * Converts the supplied Kibibits value to Bytes
+		 * @param value The Kibibits input value
+		 * @return The value in Bytes
+		 */
+		public static double toBytes(double value) {
+			return value * 128.0;
 		}
 		/**
 		 * Converts the supplied Kibibits value to Kilobytes
@@ -318,12 +1149,28 @@ public final class DataStorage {
 			return value / 7.8125;
 		}
 		/**
+		 * Converts the supplied Kibibits value to Kibibytes
+		 * @param value The Kibibits input value
+		 * @return The value in Kibibytes
+		 */
+		public static double toKibibytes(double value) {
+			return value / 8.0;
+		}
+		/**
 		 * Converts the supplied Kibibits value to Megabytes
 		 * @param value The Kibibits input value
 		 * @return The value in Megabytes
 		 */
 		public static double toMegabytes(double value) {
 			return value / 7812.5;
+		}
+		/**
+		 * Converts the supplied Kibibits value to Mebibytes
+		 * @param value The Kibibits input value
+		 * @return The value in Mebibytes
+		 */
+		public static double toMebibytes(double value) {
+			return value / 8192.0;
 		}
 		/**
 		 * Converts the supplied Kibibits value to Gigabytes
@@ -334,6 +1181,14 @@ public final class DataStorage {
 			return value / 7812500.0;
 		}
 		/**
+		 * Converts the supplied Kibibits value to Gibibytes
+		 * @param value The Kibibits input value
+		 * @return The value in Gibibytes
+		 */
+		public static double toGibibytes(double value) {
+			return value / 8388608.0;
+		}
+		/**
 		 * Converts the supplied Kibibits value to Terabytes
 		 * @param value The Kibibits input value
 		 * @return The value in Terabytes
@@ -342,12 +1197,201 @@ public final class DataStorage {
 			return value / 7812500000.0;
 		}
 		/**
-		 * Converts the supplied Kibibits value to Mebibits
+		 * Converts the supplied Kibibits value to Tebibytes
 		 * @param value The Kibibits input value
+		 * @return The value in Tebibytes
+		 */
+		public static double toTebibytes(double value) {
+			return value / 8589934592.0;
+		}
+		/**
+		 * Converts the supplied Kibibits value to Petabytes
+		 * @param value The Kibibits input value
+		 * @return The value in Petabytes
+		 */
+		public static double toPetabytes(double value) {
+			return value / 7812500000000.0;
+		}
+		/**
+		 * Converts the supplied Kibibits value to Pebibytes
+		 * @param value The Kibibits input value
+		 * @return The value in Pebibytes
+		 */
+		public static double toPebibytes(double value) {
+			return value / 8796093022208.0;
+		}
+	}
+	/**
+	 * Kibibytes conversion functions
+	 */
+	public static class Kibibytes {
+		/**
+		 * Converts the supplied Kibibytes value to Bits
+		 * @param value The Kibibytes input value
+		 * @return The value in Bits
+		 */
+		public static double toBits(double value) {
+			return value * 8192.0;
+		}
+		/**
+		 * Converts the supplied Kibibytes value to Kilobits
+		 * @param value The Kibibytes input value
+		 * @return The value in Kilobits
+		 */
+		public static double toKilobits(double value) {
+			return value * 8.192;
+		}
+		/**
+		 * Converts the supplied Kibibytes value to Kibibits
+		 * @param value The Kibibytes input value
+		 * @return The value in Kibibits
+		 */
+		public static double toKibibits(double value) {
+			return value * 8.0;
+		}
+		/**
+		 * Converts the supplied Kibibytes value to Megabits
+		 * @param value The Kibibytes input value
+		 * @return The value in Megabits
+		 */
+		public static double toMegabits(double value) {
+			return value * 0.008192;
+		}
+		/**
+		 * Converts the supplied Kibibytes value to Mebibits
+		 * @param value The Kibibytes input value
 		 * @return The value in Mebibits
 		 */
 		public static double toMebibits(double value) {
+			return value / 128.0;
+		}
+		/**
+		 * Converts the supplied Kibibytes value to Gigabits
+		 * @param value The Kibibytes input value
+		 * @return The value in Gigabits
+		 */
+		public static double toGigabits(double value) {
+			return value * 0.000008192;
+		}
+		/**
+		 * Converts the supplied Kibibytes value to Gibibits
+		 * @param value The Kibibytes input value
+		 * @return The value in Gibibits
+		 */
+		public static double toGibibits(double value) {
+			return value / 131072.0;
+		}
+		/**
+		 * Converts the supplied Kibibytes value to Terabits
+		 * @param value The Kibibytes input value
+		 * @return The value in Terabits
+		 */
+		public static double toTerabits(double value) {
+			return value * 8.192e-9;
+		}
+		/**
+		 * Converts the supplied Kibibytes value to Tebibits
+		 * @param value The Kibibytes input value
+		 * @return The value in Tebibits
+		 */
+		public static double toTebibits(double value) {
+			return value / 134217728.0;
+		}
+		/**
+		 * Converts the supplied Kibibytes value to Petabits
+		 * @param value The Kibibytes input value
+		 * @return The value in Petabits
+		 */
+		public static double toPetabits(double value) {
+			return value / 122070312500.0;
+		}
+		/**
+		 * Converts the supplied Kibibytes value to Pebibits
+		 * @param value The Kibibytes input value
+		 * @return The value in Pebibits
+		 */
+		public static double toPebibits(double value) {
+			return value / 137438953472.0;
+		}
+		/**
+		 * Converts the supplied Kibibytes value to Bytes
+		 * @param value The Kibibytes input value
+		 * @return The value in Bytes
+		 */
+		public static double toBytes(double value) {
+			return value * 1024.0;
+		}
+		/**
+		 * Converts the supplied Kibibytes value to Kilobytes
+		 * @param value The Kibibytes input value
+		 * @return The value in Kilobytes
+		 */
+		public static double toKilobytes(double value) {
+			return value * 1.024;
+		}
+		/**
+		 * Converts the supplied Kibibytes value to Megabytes
+		 * @param value The Kibibytes input value
+		 * @return The value in Megabytes
+		 */
+		public static double toMegabytes(double value) {
+			return value * 0.001024;
+		}
+		/**
+		 * Converts the supplied Kibibytes value to Mebibytes
+		 * @param value The Kibibytes input value
+		 * @return The value in Mebibytes
+		 */
+		public static double toMebibytes(double value) {
 			return value / 1024.0;
+		}
+		/**
+		 * Converts the supplied Kibibytes value to Gigabytes
+		 * @param value The Kibibytes input value
+		 * @return The value in Gigabytes
+		 */
+		public static double toGigabytes(double value) {
+			return value * 0.000001024;
+		}
+		/**
+		 * Converts the supplied Kibibytes value to Gibibytes
+		 * @param value The Kibibytes input value
+		 * @return The value in Gibibytes
+		 */
+		public static double toGibibytes(double value) {
+			return value / 1048576.0;
+		}
+		/**
+		 * Converts the supplied Kibibytes value to Terabytes
+		 * @param value The Kibibytes input value
+		 * @return The value in Terabytes
+		 */
+		public static double toTerabytes(double value) {
+			return value / 976562500.0;
+		}
+		/**
+		 * Converts the supplied Kibibytes value to Tebibytes
+		 * @param value The Kibibytes input value
+		 * @return The value in Tebibytes
+		 */
+		public static double toTebibytes(double value) {
+			return value / 1073741824.0;
+		}
+		/**
+		 * Converts the supplied Kibibytes value to Petabytes
+		 * @param value The Kibibytes input value
+		 * @return The value in Petabytes
+		 */
+		public static double toPetabytes(double value) {
+			return value / 976562500000.0;
+		}
+		/**
+		 * Converts the supplied Kibibytes value to Pebibytes
+		 * @param value The Kibibytes input value
+		 * @return The value in Pebibytes
+		 */
+		public static double toPebibytes(double value) {
+			return value / 1099511627776.0;
 		}
 	}
 	/**
@@ -363,6 +1407,14 @@ public final class DataStorage {
 			return value * 1000.0;
 		}
 		/**
+		 * Converts the supplied Kilobits value to Kibibits
+		 * @param value The Kilobits input value
+		 * @return The value in Kibibits
+		 */
+		public static double toKibibits(double value) {
+			return value / 1.024;
+		}
+		/**
 		 * Converts the supplied Kilobits value to Megabits
 		 * @param value The Kilobits input value
 		 * @return The value in Megabits
@@ -371,12 +1423,28 @@ public final class DataStorage {
 			return value / 1000.0;
 		}
 		/**
+		 * Converts the supplied Kilobits value to Mebibits
+		 * @param value The Kilobits input value
+		 * @return The value in Mebibits
+		 */
+		public static double toMebibits(double value) {
+			return value / 1048.576;
+		}
+		/**
 		 * Converts the supplied Kilobits value to Gigabits
 		 * @param value The Kilobits input value
 		 * @return The value in Gigabits
 		 */
 		public static double toGigabits(double value) {
-			return value / 1e+6;
+			return value / 1.0e+6;
+		}
+		/**
+		 * Converts the supplied Kilobits value to Gibibits
+		 * @param value The Kilobits input value
+		 * @return The value in Gibibits
+		 */
+		public static double toGibibits(double value) {
+			return value / 1073741.824;
 		}
 		/**
 		 * Converts the supplied Kilobits value to Terabits
@@ -384,7 +1452,39 @@ public final class DataStorage {
 		 * @return The value in Terabits
 		 */
 		public static double toTerabits(double value) {
-			return value / 1e+9;
+			return value / 1.0e+9;
+		}
+		/**
+		 * Converts the supplied Kilobits value to Tebibits
+		 * @param value The Kilobits input value
+		 * @return The value in Tebibits
+		 */
+		public static double toTebibits(double value) {
+			return value / 1099511627.776;
+		}
+		/**
+		 * Converts the supplied Kilobits value to Petabits
+		 * @param value The Kilobits input value
+		 * @return The value in Petabits
+		 */
+		public static double toPetabits(double value) {
+			return value / 1.0e+12;
+		}
+		/**
+		 * Converts the supplied Kilobits value to Pebibits
+		 * @param value The Kilobits input value
+		 * @return The value in Pebibits
+		 */
+		public static double toPebibits(double value) {
+			return value / 1125899906842.624;
+		}
+		/**
+		 * Converts the supplied Kilobits value to Bytes
+		 * @param value The Kilobits input value
+		 * @return The value in Bytes
+		 */
+		public static double toBytes(double value) {
+			return value * 125.0;
 		}
 		/**
 		 * Converts the supplied Kilobits value to Kilobytes
@@ -395,6 +1495,14 @@ public final class DataStorage {
 			return value / 8.0;
 		}
 		/**
+		 * Converts the supplied Kilobits value to Kibibytes
+		 * @param value The Kilobits input value
+		 * @return The value in Kibibytes
+		 */
+		public static double toKibibytes(double value) {
+			return value / 8.192;
+		}
+		/**
 		 * Converts the supplied Kilobits value to Megabytes
 		 * @param value The Kilobits input value
 		 * @return The value in Megabytes
@@ -403,12 +1511,28 @@ public final class DataStorage {
 			return value / 8000.0;
 		}
 		/**
+		 * Converts the supplied Kilobits value to Mebibytes
+		 * @param value The Kilobits input value
+		 * @return The value in Mebibytes
+		 */
+		public static double toMebibytes(double value) {
+			return value / 8388.608;
+		}
+		/**
 		 * Converts the supplied Kilobits value to Gigabytes
 		 * @param value The Kilobits input value
 		 * @return The value in Gigabytes
 		 */
 		public static double toGigabytes(double value) {
-			return value / 8e+6;
+			return value / 8.0e+6;
+		}
+		/**
+		 * Converts the supplied Kilobits value to Gibibytes
+		 * @param value The Kilobits input value
+		 * @return The value in Gibibytes
+		 */
+		public static double toGibibytes(double value) {
+			return value / 8589934.592;
 		}
 		/**
 		 * Converts the supplied Kilobits value to Terabytes
@@ -416,23 +1540,31 @@ public final class DataStorage {
 		 * @return The value in Terabytes
 		 */
 		public static double toTerabytes(double value) {
-			return value / 8e+9;
+			return value / 8.0e+9;
 		}
 		/**
-		 * Converts the supplied Kilobits value to Kibibits
+		 * Converts the supplied Kilobits value to Tebibytes
 		 * @param value The Kilobits input value
-		 * @return The value in Kibibits
+		 * @return The value in Tebibytes
 		 */
-		public static double toKibibits(double value) {
-			return value / 1.024;
+		public static double toTebibytes(double value) {
+			return value / 8796093022.208;
 		}
 		/**
-		 * Converts the supplied Kilobits value to Mebibits
+		 * Converts the supplied Kilobits value to Petabytes
 		 * @param value The Kilobits input value
-		 * @return The value in Mebibits
+		 * @return The value in Petabytes
 		 */
-		public static double toMebibits(double value) {
-			return value / 1048.58;
+		public static double toPetabytes(double value) {
+			return value / 8.0e+12;
+		}
+		/**
+		 * Converts the supplied Kilobits value to Pebibytes
+		 * @param value The Kilobits input value
+		 * @return The value in Pebibytes
+		 */
+		public static double toPebibytes(double value) {
+			return value / 9007199254740.992;
 		}
 	}
 	/**
@@ -456,12 +1588,28 @@ public final class DataStorage {
 			return value * 8.0;
 		}
 		/**
+		 * Converts the supplied Kilobytes value to Kibibits
+		 * @param value The Kilobytes input value
+		 * @return The value in Kibibits
+		 */
+		public static double toKibibits(double value) {
+			return value * 7.8125;
+		}
+		/**
 		 * Converts the supplied Kilobytes value to Megabits
 		 * @param value The Kilobytes input value
 		 * @return The value in Megabits
 		 */
 		public static double toMegabits(double value) {
 			return value / 125.0;
+		}
+		/**
+		 * Converts the supplied Kilobytes value to Mebibits
+		 * @param value The Kilobytes input value
+		 * @return The value in Mebibits
+		 */
+		public static double toMebibits(double value) {
+			return value / 131.072;
 		}
 		/**
 		 * Converts the supplied Kilobytes value to Gigabits
@@ -472,12 +1620,60 @@ public final class DataStorage {
 			return value / 125000.0;
 		}
 		/**
+		 * Converts the supplied Kilobytes value to Gibibits
+		 * @param value The Kilobytes input value
+		 * @return The value in Gibibits
+		 */
+		public static double toGibibits(double value) {
+			return value / 134217.728;
+		}
+		/**
 		 * Converts the supplied Kilobytes value to Terabits
 		 * @param value The Kilobytes input value
 		 * @return The value in Terabits
 		 */
 		public static double toTerabits(double value) {
 			return value / 1.25e+8;
+		}
+		/**
+		 * Converts the supplied Kilobytes value to Tebibits
+		 * @param value The Kilobytes input value
+		 * @return The value in Tebibits
+		 */
+		public static double toTebibits(double value) {
+			return value / 137438953.472;
+		}
+		/**
+		 * Converts the supplied Kilobytes value to Petabits
+		 * @param value The Kilobytes input value
+		 * @return The value in Petabits
+		 */
+		public static double toPetabits(double value) {
+			return value / 1.25e+11;
+		}
+		/**
+		 * Converts the supplied Kilobytes value to Pebibits
+		 * @param value The Kilobytes input value
+		 * @return The value in Pebibits
+		 */
+		public static double toPebibits(double value) {
+			return value / 140737488355.328;
+		}
+		/**
+		 * Converts the supplied Kilobytes value to Bytes
+		 * @param value The Kilobytes input value
+		 * @return The value in Bytes
+		 */
+		public static double toBytes(double value) {
+			return value * 1000.0;
+		}
+		/**
+		 * Converts the supplied Kilobytes value to Kibibytes
+		 * @param value The Kilobytes input value
+		 * @return The value in Kibibytes
+		 */
+		public static double toKibibytes(double value) {
+			return value / 1.024;
 		}
 		/**
 		 * Converts the supplied Kilobytes value to Megabytes
@@ -488,12 +1684,28 @@ public final class DataStorage {
 			return value / 1000.0;
 		}
 		/**
+		 * Converts the supplied Kilobytes value to Mebibytes
+		 * @param value The Kilobytes input value
+		 * @return The value in Mebibytes
+		 */
+		public static double toMebibytes(double value) {
+			return value / 1048.576;
+		}
+		/**
 		 * Converts the supplied Kilobytes value to Gigabytes
 		 * @param value The Kilobytes input value
 		 * @return The value in Gigabytes
 		 */
 		public static double toGigabytes(double value) {
-			return value / 1e+6;
+			return value / 1.0e+6;
+		}
+		/**
+		 * Converts the supplied Kilobytes value to Gibibytes
+		 * @param value The Kilobytes input value
+		 * @return The value in Gibibytes
+		 */
+		public static double toGibibytes(double value) {
+			return value / 1073741.824;
 		}
 		/**
 		 * Converts the supplied Kilobytes value to Terabytes
@@ -501,23 +1713,31 @@ public final class DataStorage {
 		 * @return The value in Terabytes
 		 */
 		public static double toTerabytes(double value) {
-			return value / 1e+9;
+			return value / 1.0e+9;
 		}
 		/**
-		 * Converts the supplied Kilobytes value to Kibibits
+		 * Converts the supplied Kilobytes value to Tebibytes
 		 * @param value The Kilobytes input value
-		 * @return The value in Kibibits
+		 * @return The value in Tebibytes
 		 */
-		public static double toKibibits(double value) {
-			return value * 7.8125;
+		public static double toTebibytes(double value) {
+			return value / 1099511627.776;
 		}
 		/**
-		 * Converts the supplied Kilobytes value to Mebibits
+		 * Converts the supplied Kilobytes value to Petabytes
 		 * @param value The Kilobytes input value
-		 * @return The value in Mebibits
+		 * @return The value in Petabytes
 		 */
-		public static double toMebibits(double value) {
-			return value * 0.00762939;
+		public static double toPetabytes(double value) {
+			return value / 1.0e+12;
+		}
+		/**
+		 * Converts the supplied Kilobytes value to Pebibytes
+		 * @param value The Kilobytes input value
+		 * @return The value in Pebibytes
+		 */
+		public static double toPebibytes(double value) {
+			return value / 1125899906842.624;
 		}
 	}
 	/**
@@ -538,7 +1758,15 @@ public final class DataStorage {
 		 * @return The value in Kilobits
 		 */
 		public static double toKilobits(double value) {
-			return value * 1048.58;
+			return value * 1048.576;
+		}
+		/**
+		 * Converts the supplied Mebibits value to Kibibits
+		 * @param value The Mebibits input value
+		 * @return The value in Kibibits
+		 */
+		public static double toKibibits(double value) {
+			return value * 1024.0;
 		}
 		/**
 		 * Converts the supplied Mebibits value to Megabits
@@ -546,7 +1774,7 @@ public final class DataStorage {
 		 * @return The value in Megabits
 		 */
 		public static double toMegabits(double value) {
-			return value * 1.04858;
+			return value * 1.048576;
 		}
 		/**
 		 * Converts the supplied Mebibits value to Gigabits
@@ -557,12 +1785,52 @@ public final class DataStorage {
 			return value / 953.67431640625;
 		}
 		/**
+		 * Converts the supplied Mebibits value to Gibibits
+		 * @param value The Mebibits input value
+		 * @return The value in Gibibits
+		 */
+		public static double toGibibits(double value) {
+			return value / 1024.0;
+		}
+		/**
 		 * Converts the supplied Mebibits value to Terabits
 		 * @param value The Mebibits input value
 		 * @return The value in Terabits
 		 */
 		public static double toTerabits(double value) {
-			return value / 953674.0;
+			return value * 0.000001048576;
+		}
+		/**
+		 * Converts the supplied Mebibits value to Tebibits
+		 * @param value The Mebibits input value
+		 * @return The value in Tebibits
+		 */
+		public static double toTebibits(double value) {
+			return value / 1048576.0;
+		}
+		/**
+		 * Converts the supplied Mebibits value to Petabits
+		 * @param value The Mebibits input value
+		 * @return The value in Petabits
+		 */
+		public static double toPetabits(double value) {
+			return value * 1.048576e-9;
+		}
+		/**
+		 * Converts the supplied Mebibits value to Pebibits
+		 * @param value The Mebibits input value
+		 * @return The value in Pebibits
+		 */
+		public static double toPebibits(double value) {
+			return value / 1073741824.0;
+		}
+		/**
+		 * Converts the supplied Mebibits value to Bytes
+		 * @param value The Mebibits input value
+		 * @return The value in Bytes
+		 */
+		public static double toBytes(double value) {
+			return value * 131072.0;
 		}
 		/**
 		 * Converts the supplied Mebibits value to Kilobytes
@@ -570,7 +1838,15 @@ public final class DataStorage {
 		 * @return The value in Kilobytes
 		 */
 		public static double toKilobytes(double value) {
-			return value / 0.00762939;
+			return value * 131.072;
+		}
+		/**
+		 * Converts the supplied Mebibits value to Kibibytes
+		 * @param value The Mebibits input value
+		 * @return The value in Kibibytes
+		 */
+		public static double toKibibytes(double value) {
+			return value * 128.0;
 		}
 		/**
 		 * Converts the supplied Mebibits value to Megabytes
@@ -578,7 +1854,15 @@ public final class DataStorage {
 		 * @return The value in Megabytes
 		 */
 		public static double toMegabytes(double value) {
-			return value / 7.62939;
+			return value * 0.131072;
+		}
+		/**
+		 * Converts the supplied Mebibits value to Mebibytes
+		 * @param value The Mebibits input value
+		 * @return The value in Mebibytes
+		 */
+		public static double toMebibytes(double value) {
+			return value / 8.0;
 		}
 		/**
 		 * Converts the supplied Mebibits value to Gigabytes
@@ -586,7 +1870,15 @@ public final class DataStorage {
 		 * @return The value in Gigabytes
 		 */
 		public static double toGigabytes(double value) {
-			return value / 7629.39;
+			return value * 0.000131072;
+		}
+		/**
+		 * Converts the supplied Mebibits value to Gibibytes
+		 * @param value The Mebibits input value
+		 * @return The value in Gibibytes
+		 */
+		public static double toGibibytes(double value) {
+			return value / 8192.0;
 		}
 		/**
 		 * Converts the supplied Mebibits value to Terabytes
@@ -597,12 +1889,201 @@ public final class DataStorage {
 			return value * 0.000000131072;
 		}
 		/**
-		 * Converts the supplied Mebibits value to Kibibits
+		 * Converts the supplied Mebibits value to Tebibytes
 		 * @param value The Mebibits input value
+		 * @return The value in Tebibytes
+		 */
+		public static double toTebibytes(double value) {
+			return value / 8388608.0;
+		}
+		/**
+		 * Converts the supplied Mebibits value to Petabytes
+		 * @param value The Mebibits input value
+		 * @return The value in Petabytes
+		 */
+		public static double toPetabytes(double value) {
+			return value * 1.31072e-10;
+		}
+		/**
+		 * Converts the supplied Mebibits value to Pebibytes
+		 * @param value The Mebibits input value
+		 * @return The value in Pebibytes
+		 */
+		public static double toPebibytes(double value) {
+			return value / 8589934592.0;
+		}
+	}
+	/**
+	 * Mebibytes conversion functions
+	 */
+	public static class Mebibytes {
+		/**
+		 * Converts the supplied Mebibytes value to Bits
+		 * @param value The Mebibytes input value
+		 * @return The value in Bits
+		 */
+		public static double toBits(double value) {
+			return value * 8388608.0;
+		}
+		/**
+		 * Converts the supplied Mebibytes value to Kilobits
+		 * @param value The Mebibytes input value
+		 * @return The value in Kilobits
+		 */
+		public static double toKilobits(double value) {
+			return value * 8388.608;
+		}
+		/**
+		 * Converts the supplied Mebibytes value to Kibibits
+		 * @param value The Mebibytes input value
 		 * @return The value in Kibibits
 		 */
 		public static double toKibibits(double value) {
+			return value * 8192.0;
+		}
+		/**
+		 * Converts the supplied Mebibytes value to Megabits
+		 * @param value The Mebibytes input value
+		 * @return The value in Megabits
+		 */
+		public static double toMegabits(double value) {
+			return value * 8.388608;
+		}
+		/**
+		 * Converts the supplied Mebibytes value to Mebibits
+		 * @param value The Mebibytes input value
+		 * @return The value in Mebibits
+		 */
+		public static double toMebibits(double value) {
+			return value * 8.0;
+		}
+		/**
+		 * Converts the supplied Mebibytes value to Gigabits
+		 * @param value The Mebibytes input value
+		 * @return The value in Gigabits
+		 */
+		public static double toGigabits(double value) {
+			return value * 0.008388608;
+		}
+		/**
+		 * Converts the supplied Mebibytes value to Gibibits
+		 * @param value The Mebibytes input value
+		 * @return The value in Gibibits
+		 */
+		public static double toGibibits(double value) {
+			return value / 128.0;
+		}
+		/**
+		 * Converts the supplied Mebibytes value to Terabits
+		 * @param value The Mebibytes input value
+		 * @return The value in Terabits
+		 */
+		public static double toTerabits(double value) {
+			return value * 0.000008388608;
+		}
+		/**
+		 * Converts the supplied Mebibytes value to Tebibits
+		 * @param value The Mebibytes input value
+		 * @return The value in Tebibits
+		 */
+		public static double toTebibits(double value) {
+			return value / 131072.0;
+		}
+		/**
+		 * Converts the supplied Mebibytes value to Petabits
+		 * @param value The Mebibytes input value
+		 * @return The value in Petabits
+		 */
+		public static double toPetabits(double value) {
+			return value * 8.388608e-9;
+		}
+		/**
+		 * Converts the supplied Mebibytes value to Pebibits
+		 * @param value The Mebibytes input value
+		 * @return The value in Pebibits
+		 */
+		public static double toPebibits(double value) {
+			return value / 134217728.0;
+		}
+		/**
+		 * Converts the supplied Mebibytes value to Bytes
+		 * @param value The Mebibytes input value
+		 * @return The value in Bytes
+		 */
+		public static double toBytes(double value) {
+			return value * 1048576.0;
+		}
+		/**
+		 * Converts the supplied Mebibytes value to Kilobytes
+		 * @param value The Mebibytes input value
+		 * @return The value in Kilobytes
+		 */
+		public static double toKilobytes(double value) {
+			return value * 1048.576;
+		}
+		/**
+		 * Converts the supplied Mebibytes value to Kibibytes
+		 * @param value The Mebibytes input value
+		 * @return The value in Kibibytes
+		 */
+		public static double toKibibytes(double value) {
 			return value * 1024.0;
+		}
+		/**
+		 * Converts the supplied Mebibytes value to Megabytes
+		 * @param value The Mebibytes input value
+		 * @return The value in Megabytes
+		 */
+		public static double toMegabytes(double value) {
+			return value * 1.048576;
+		}
+		/**
+		 * Converts the supplied Mebibytes value to Gigabytes
+		 * @param value The Mebibytes input value
+		 * @return The value in Gigabytes
+		 */
+		public static double toGigabytes(double value) {
+			return value * 0.001048576;
+		}
+		/**
+		 * Converts the supplied Mebibytes value to Gibibytes
+		 * @param value The Mebibytes input value
+		 * @return The value in Gibibytes
+		 */
+		public static double toGibibytes(double value) {
+			return value / 1024.0;
+		}
+		/**
+		 * Converts the supplied Mebibytes value to Terabytes
+		 * @param value The Mebibytes input value
+		 * @return The value in Terabytes
+		 */
+		public static double toTerabytes(double value) {
+			return value * 0.000001048576;
+		}
+		/**
+		 * Converts the supplied Mebibytes value to Tebibytes
+		 * @param value The Mebibytes input value
+		 * @return The value in Tebibytes
+		 */
+		public static double toTebibytes(double value) {
+			return value / 1048576.0;
+		}
+		/**
+		 * Converts the supplied Mebibytes value to Petabytes
+		 * @param value The Mebibytes input value
+		 * @return The value in Petabytes
+		 */
+		public static double toPetabytes(double value) {
+			return value * 1.048576e-9;
+		}
+		/**
+		 * Converts the supplied Mebibytes value to Pebibytes
+		 * @param value The Mebibytes input value
+		 * @return The value in Pebibytes
+		 */
+		public static double toPebibytes(double value) {
+			return value / 1073741824.0;
 		}
 	}
 	/**
@@ -615,7 +2096,7 @@ public final class DataStorage {
 		 * @return The value in Bits
 		 */
 		public static double toBits(double value) {
-			return value * 1e+6;
+			return value * 1.0e+6;
 		}
 		/**
 		 * Converts the supplied Megabits value to Kilobits
@@ -626,6 +2107,22 @@ public final class DataStorage {
 			return value * 1000.0;
 		}
 		/**
+		 * Converts the supplied Megabits value to Kibibits
+		 * @param value The Megabits input value
+		 * @return The value in Kibibits
+		 */
+		public static double toKibibits(double value) {
+			return value / 0.001024;
+		}
+		/**
+		 * Converts the supplied Megabits value to Mebibits
+		 * @param value The Megabits input value
+		 * @return The value in Mebibits
+		 */
+		public static double toMebibits(double value) {
+			return value / 1.048576;
+		}
+		/**
 		 * Converts the supplied Megabits value to Gigabits
 		 * @param value The Megabits input value
 		 * @return The value in Gigabits
@@ -634,12 +2131,52 @@ public final class DataStorage {
 			return value / 1000.0;
 		}
 		/**
+		 * Converts the supplied Megabits value to Gibibits
+		 * @param value The Megabits input value
+		 * @return The value in Gibibits
+		 */
+		public static double toGibibits(double value) {
+			return value / 1073.741824;
+		}
+		/**
 		 * Converts the supplied Megabits value to Terabits
 		 * @param value The Megabits input value
 		 * @return The value in Terabits
 		 */
 		public static double toTerabits(double value) {
-			return value / 1e+6;
+			return value / 1.0e+6;
+		}
+		/**
+		 * Converts the supplied Megabits value to Tebibits
+		 * @param value The Megabits input value
+		 * @return The value in Tebibits
+		 */
+		public static double toTebibits(double value) {
+			return value / 1099511.627776;
+		}
+		/**
+		 * Converts the supplied Megabits value to Petabits
+		 * @param value The Megabits input value
+		 * @return The value in Petabits
+		 */
+		public static double toPetabits(double value) {
+			return value / 1.0e+9;
+		}
+		/**
+		 * Converts the supplied Megabits value to Pebibits
+		 * @param value The Megabits input value
+		 * @return The value in Pebibits
+		 */
+		public static double toPebibits(double value) {
+			return value / 1125899906.842624;
+		}
+		/**
+		 * Converts the supplied Megabits value to Bytes
+		 * @param value The Megabits input value
+		 * @return The value in Bytes
+		 */
+		public static double toBytes(double value) {
+			return value * 125000.0;
 		}
 		/**
 		 * Converts the supplied Megabits value to Kilobytes
@@ -650,12 +2187,28 @@ public final class DataStorage {
 			return value * 125.0;
 		}
 		/**
+		 * Converts the supplied Megabits value to Kibibytes
+		 * @param value The Megabits input value
+		 * @return The value in Kibibytes
+		 */
+		public static double toKibibytes(double value) {
+			return value / 0.008192;
+		}
+		/**
 		 * Converts the supplied Megabits value to Megabytes
 		 * @param value The Megabits input value
 		 * @return The value in Megabytes
 		 */
 		public static double toMegabytes(double value) {
 			return value / 8.0;
+		}
+		/**
+		 * Converts the supplied Megabits value to Mebibytes
+		 * @param value The Megabits input value
+		 * @return The value in Mebibytes
+		 */
+		public static double toMebibytes(double value) {
+			return value / 8.388608;
 		}
 		/**
 		 * Converts the supplied Megabits value to Gigabytes
@@ -666,28 +2219,44 @@ public final class DataStorage {
 			return value / 8000.0;
 		}
 		/**
+		 * Converts the supplied Megabits value to Gibibytes
+		 * @param value The Megabits input value
+		 * @return The value in Gibibytes
+		 */
+		public static double toGibibytes(double value) {
+			return value / 8589.934592;
+		}
+		/**
 		 * Converts the supplied Megabits value to Terabytes
 		 * @param value The Megabits input value
 		 * @return The value in Terabytes
 		 */
 		public static double toTerabytes(double value) {
-			return value / 8e+6;
+			return value / 8.0e+6;
 		}
 		/**
-		 * Converts the supplied Megabits value to Kibibits
+		 * Converts the supplied Megabits value to Tebibytes
 		 * @param value The Megabits input value
-		 * @return The value in Kibibits
+		 * @return The value in Tebibytes
 		 */
-		public static double toKibibits(double value) {
-			return value * 976.563;
+		public static double toTebibytes(double value) {
+			return value / 8796093.022208;
 		}
 		/**
-		 * Converts the supplied Megabits value to Mebibits
+		 * Converts the supplied Megabits value to Petabytes
 		 * @param value The Megabits input value
-		 * @return The value in Mebibits
+		 * @return The value in Petabytes
 		 */
-		public static double toMebibits(double value) {
-			return value / 1.04858;
+		public static double toPetabytes(double value) {
+			return value / 8.0e+9;
+		}
+		/**
+		 * Converts the supplied Megabits value to Pebibytes
+		 * @param value The Megabits input value
+		 * @return The value in Pebibytes
+		 */
+		public static double toPebibytes(double value) {
+			return value / 9007199254.740992;
 		}
 	}
 	/**
@@ -700,7 +2269,7 @@ public final class DataStorage {
 		 * @return The value in Bits
 		 */
 		public static double toBits(double value) {
-			return value * 8e+6;
+			return value * 8.0e+6;
 		}
 		/**
 		 * Converts the supplied Megabytes value to Kilobits
@@ -711,12 +2280,28 @@ public final class DataStorage {
 			return value * 8000.0;
 		}
 		/**
+		 * Converts the supplied Megabytes value to Kibibits
+		 * @param value The Megabytes input value
+		 * @return The value in Kibibits
+		 */
+		public static double toKibibits(double value) {
+			return value * 7812.5;
+		}
+		/**
 		 * Converts the supplied Megabytes value to Megabits
 		 * @param value The Megabytes input value
 		 * @return The value in Megabits
 		 */
 		public static double toMegabits(double value) {
 			return value * 8.0;
+		}
+		/**
+		 * Converts the supplied Megabytes value to Mebibits
+		 * @param value The Megabytes input value
+		 * @return The value in Mebibits
+		 */
+		public static double toMebibits(double value) {
+			return value / 0.131072;
 		}
 		/**
 		 * Converts the supplied Megabytes value to Gigabits
@@ -727,12 +2312,52 @@ public final class DataStorage {
 			return value / 125.0;
 		}
 		/**
+		 * Converts the supplied Megabytes value to Gibibits
+		 * @param value The Megabytes input value
+		 * @return The value in Gibibits
+		 */
+		public static double toGibibits(double value) {
+			return value / 134.217728;
+		}
+		/**
 		 * Converts the supplied Megabytes value to Terabits
 		 * @param value The Megabytes input value
 		 * @return The value in Terabits
 		 */
 		public static double toTerabits(double value) {
 			return value / 125000.0;
+		}
+		/**
+		 * Converts the supplied Megabytes value to Tebibits
+		 * @param value The Megabytes input value
+		 * @return The value in Tebibits
+		 */
+		public static double toTebibits(double value) {
+			return value / 137438.953472;
+		}
+		/**
+		 * Converts the supplied Megabytes value to Petabits
+		 * @param value The Megabytes input value
+		 * @return The value in Petabits
+		 */
+		public static double toPetabits(double value) {
+			return value / 1.25e+8;
+		}
+		/**
+		 * Converts the supplied Megabytes value to Pebibits
+		 * @param value The Megabytes input value
+		 * @return The value in Pebibits
+		 */
+		public static double toPebibits(double value) {
+			return value / 140737488.355328;
+		}
+		/**
+		 * Converts the supplied Megabytes value to Bytes
+		 * @param value The Megabytes input value
+		 * @return The value in Bytes
+		 */
+		public static double toBytes(double value) {
+			return value * 1.0e+6;
 		}
 		/**
 		 * Converts the supplied Megabytes value to Kilobytes
@@ -743,6 +2368,22 @@ public final class DataStorage {
 			return value * 1000.0;
 		}
 		/**
+		 * Converts the supplied Megabytes value to Kibibytes
+		 * @param value The Megabytes input value
+		 * @return The value in Kibibytes
+		 */
+		public static double toKibibytes(double value) {
+			return value / 0.001024;
+		}
+		/**
+		 * Converts the supplied Megabytes value to Mebibytes
+		 * @param value The Megabytes input value
+		 * @return The value in Mebibytes
+		 */
+		public static double toMebibytes(double value) {
+			return value / 1.048576;
+		}
+		/**
 		 * Converts the supplied Megabytes value to Gigabytes
 		 * @param value The Megabytes input value
 		 * @return The value in Gigabytes
@@ -751,28 +2392,1082 @@ public final class DataStorage {
 			return value / 1000.0;
 		}
 		/**
+		 * Converts the supplied Megabytes value to Gibibytes
+		 * @param value The Megabytes input value
+		 * @return The value in Gibibytes
+		 */
+		public static double toGibibytes(double value) {
+			return value / 1073.741824;
+		}
+		/**
 		 * Converts the supplied Megabytes value to Terabytes
 		 * @param value The Megabytes input value
 		 * @return The value in Terabytes
 		 */
 		public static double toTerabytes(double value) {
-			return value / 1e+6;
+			return value / 1.0e+6;
 		}
 		/**
-		 * Converts the supplied Megabytes value to Kibibits
+		 * Converts the supplied Megabytes value to Tebibytes
 		 * @param value The Megabytes input value
+		 * @return The value in Tebibytes
+		 */
+		public static double toTebibytes(double value) {
+			return value / 1099511.627776;
+		}
+		/**
+		 * Converts the supplied Megabytes value to Petabytes
+		 * @param value The Megabytes input value
+		 * @return The value in Petabytes
+		 */
+		public static double toPetabytes(double value) {
+			return value / 1.0e+9;
+		}
+		/**
+		 * Converts the supplied Megabytes value to Pebibytes
+		 * @param value The Megabytes input value
+		 * @return The value in Pebibytes
+		 */
+		public static double toPebibytes(double value) {
+			return value / 1125899906.842624;
+		}
+	}
+	/**
+	 * Pebibits conversion functions
+	 */
+	public static class Pebibits {
+		/**
+		 * Converts the supplied Pebibits value to Bits
+		 * @param value The Pebibits input value
+		 * @return The value in Bits
+		 */
+		public static double toBits(double value) {
+			return value * 1125899906842624.0;
+		}
+		/**
+		 * Converts the supplied Pebibits value to Kilobits
+		 * @param value The Pebibits input value
+		 * @return The value in Kilobits
+		 */
+		public static double toKilobits(double value) {
+			return value * 1125899906842.624;
+		}
+		/**
+		 * Converts the supplied Pebibits value to Kibibits
+		 * @param value The Pebibits input value
 		 * @return The value in Kibibits
 		 */
 		public static double toKibibits(double value) {
-			return value * 7812.5;
+			return value * 1099511627776.0;
 		}
 		/**
-		 * Converts the supplied Megabytes value to Mebibits
-		 * @param value The Megabytes input value
+		 * Converts the supplied Pebibits value to Megabits
+		 * @param value The Pebibits input value
+		 * @return The value in Megabits
+		 */
+		public static double toMegabits(double value) {
+			return value * 1125899906.842624;
+		}
+		/**
+		 * Converts the supplied Pebibits value to Mebibits
+		 * @param value The Pebibits input value
 		 * @return The value in Mebibits
 		 */
 		public static double toMebibits(double value) {
-			return value * 7.62939;
+			return value * 1073741824.0;
+		}
+		/**
+		 * Converts the supplied Pebibits value to Gigabits
+		 * @param value The Pebibits input value
+		 * @return The value in Gigabits
+		 */
+		public static double toGigabits(double value) {
+			return value * 1125899.906842624;
+		}
+		/**
+		 * Converts the supplied Pebibits value to Gibibits
+		 * @param value The Pebibits input value
+		 * @return The value in Gibibits
+		 */
+		public static double toGibibits(double value) {
+			return value * 1048576.0;
+		}
+		/**
+		 * Converts the supplied Pebibits value to Terabits
+		 * @param value The Pebibits input value
+		 * @return The value in Terabits
+		 */
+		public static double toTerabits(double value) {
+			return value * 1125.899906842624;
+		}
+		/**
+		 * Converts the supplied Pebibits value to Tebibits
+		 * @param value The Pebibits input value
+		 * @return The value in Tebibits
+		 */
+		public static double toTebibits(double value) {
+			return value * 1024.0;
+		}
+		/**
+		 * Converts the supplied Pebibits value to Petabits
+		 * @param value The Pebibits input value
+		 * @return The value in Petabits
+		 */
+		public static double toPetabits(double value) {
+			return value * 1.125899906842624;
+		}
+		/**
+		 * Converts the supplied Pebibits value to Bytes
+		 * @param value The Pebibits input value
+		 * @return The value in Bytes
+		 */
+		public static double toBytes(double value) {
+			return value * 140737488355328.0;
+		}
+		/**
+		 * Converts the supplied Pebibits value to Kilobytes
+		 * @param value The Pebibits input value
+		 * @return The value in Kilobytes
+		 */
+		public static double toKilobytes(double value) {
+			return value * 140737488355.328;
+		}
+		/**
+		 * Converts the supplied Pebibits value to Kibibytes
+		 * @param value The Pebibits input value
+		 * @return The value in Kibibytes
+		 */
+		public static double toKibibytes(double value) {
+			return value * 137438953472.0;
+		}
+		/**
+		 * Converts the supplied Pebibits value to Megabytes
+		 * @param value The Pebibits input value
+		 * @return The value in Megabytes
+		 */
+		public static double toMegabytes(double value) {
+			return value * 140737488.355328;
+		}
+		/**
+		 * Converts the supplied Pebibits value to Mebibytes
+		 * @param value The Pebibits input value
+		 * @return The value in Mebibytes
+		 */
+		public static double toMebibytes(double value) {
+			return value * 134217728.0;
+		}
+		/**
+		 * Converts the supplied Pebibits value to Gigabytes
+		 * @param value The Pebibits input value
+		 * @return The value in Gigabytes
+		 */
+		public static double toGigabytes(double value) {
+			return value * 140737.488355328;
+		}
+		/**
+		 * Converts the supplied Pebibits value to Gibibytes
+		 * @param value The Pebibits input value
+		 * @return The value in Gibibytes
+		 */
+		public static double toGibibytes(double value) {
+			return value * 131072.0;
+		}
+		/**
+		 * Converts the supplied Pebibits value to Terabytes
+		 * @param value The Pebibits input value
+		 * @return The value in Terabytes
+		 */
+		public static double toTerabytes(double value) {
+			return value * 140.737488355328;
+		}
+		/**
+		 * Converts the supplied Pebibits value to Tebibytes
+		 * @param value The Pebibits input value
+		 * @return The value in Tebibytes
+		 */
+		public static double toTebibytes(double value) {
+			return value * 128.0;
+		}
+		/**
+		 * Converts the supplied Pebibits value to Petabytes
+		 * @param value The Pebibits input value
+		 * @return The value in Petabytes
+		 */
+		public static double toPetabytes(double value) {
+			return value * 0.140737488355328;
+		}
+		/**
+		 * Converts the supplied Pebibits value to Pebibytes
+		 * @param value The Pebibits input value
+		 * @return The value in Pebibytes
+		 */
+		public static double toPebibytes(double value) {
+			return value / 8.0;
+		}
+	}
+	/**
+	 * Pebibytes conversion functions
+	 */
+	public static class Pebibytes {
+		/**
+		 * Converts the supplied Pebibytes value to Bits
+		 * @param value The Pebibytes input value
+		 * @return The value in Bits
+		 */
+		public static double toBits(double value) {
+			return value * 9007199254740992.0;
+		}
+		/**
+		 * Converts the supplied Pebibytes value to Kilobits
+		 * @param value The Pebibytes input value
+		 * @return The value in Kilobits
+		 */
+		public static double toKilobits(double value) {
+			return value * 9007199254740.992;
+		}
+		/**
+		 * Converts the supplied Pebibytes value to Kibibits
+		 * @param value The Pebibytes input value
+		 * @return The value in Kibibits
+		 */
+		public static double toKibibits(double value) {
+			return value * 8796093022208.0;
+		}
+		/**
+		 * Converts the supplied Pebibytes value to Megabits
+		 * @param value The Pebibytes input value
+		 * @return The value in Megabits
+		 */
+		public static double toMegabits(double value) {
+			return value * 9007199254.740992;
+		}
+		/**
+		 * Converts the supplied Pebibytes value to Mebibits
+		 * @param value The Pebibytes input value
+		 * @return The value in Mebibits
+		 */
+		public static double toMebibits(double value) {
+			return value * 8589934592.0;
+		}
+		/**
+		 * Converts the supplied Pebibytes value to Gigabits
+		 * @param value The Pebibytes input value
+		 * @return The value in Gigabits
+		 */
+		public static double toGigabits(double value) {
+			return value * 9007199.254740992;
+		}
+		/**
+		 * Converts the supplied Pebibytes value to Gibibits
+		 * @param value The Pebibytes input value
+		 * @return The value in Gibibits
+		 */
+		public static double toGibibits(double value) {
+			return value * 8388608.0;
+		}
+		/**
+		 * Converts the supplied Pebibytes value to Terabits
+		 * @param value The Pebibytes input value
+		 * @return The value in Terabits
+		 */
+		public static double toTerabits(double value) {
+			return value * 9007.199254740992;
+		}
+		/**
+		 * Converts the supplied Pebibytes value to Tebibits
+		 * @param value The Pebibytes input value
+		 * @return The value in Tebibits
+		 */
+		public static double toTebibits(double value) {
+			return value * 8192.0;
+		}
+		/**
+		 * Converts the supplied Pebibytes value to Petabits
+		 * @param value The Pebibytes input value
+		 * @return The value in Petabits
+		 */
+		public static double toPetabits(double value) {
+			return value * 9.007199254740992;
+		}
+		/**
+		 * Converts the supplied Pebibytes value to Pebibits
+		 * @param value The Pebibytes input value
+		 * @return The value in Pebibits
+		 */
+		public static double toPebibits(double value) {
+			return value * 8.0;
+		}
+		/**
+		 * Converts the supplied Pebibytes value to Bytes
+		 * @param value The Pebibytes input value
+		 * @return The value in Bytes
+		 */
+		public static double toBytes(double value) {
+			return value * 1125899906842624.0;
+		}
+		/**
+		 * Converts the supplied Pebibytes value to Kilobytes
+		 * @param value The Pebibytes input value
+		 * @return The value in Kilobytes
+		 */
+		public static double toKilobytes(double value) {
+			return value * 1125899906842.624;
+		}
+		/**
+		 * Converts the supplied Pebibytes value to Kibibytes
+		 * @param value The Pebibytes input value
+		 * @return The value in Kibibytes
+		 */
+		public static double toKibibytes(double value) {
+			return value * 1099511627776.0;
+		}
+		/**
+		 * Converts the supplied Pebibytes value to Megabytes
+		 * @param value The Pebibytes input value
+		 * @return The value in Megabytes
+		 */
+		public static double toMegabytes(double value) {
+			return value * 1125899906.842624;
+		}
+		/**
+		 * Converts the supplied Pebibytes value to Mebibytes
+		 * @param value The Pebibytes input value
+		 * @return The value in Mebibytes
+		 */
+		public static double toMebibytes(double value) {
+			return value * 1073741824.0;
+		}
+		/**
+		 * Converts the supplied Pebibytes value to Gigabytes
+		 * @param value The Pebibytes input value
+		 * @return The value in Gigabytes
+		 */
+		public static double toGigabytes(double value) {
+			return value * 1125899.906842624;
+		}
+		/**
+		 * Converts the supplied Pebibytes value to Gibibytes
+		 * @param value The Pebibytes input value
+		 * @return The value in Gibibytes
+		 */
+		public static double toGibibytes(double value) {
+			return value * 1048576.0;
+		}
+		/**
+		 * Converts the supplied Pebibytes value to Terabytes
+		 * @param value The Pebibytes input value
+		 * @return The value in Terabytes
+		 */
+		public static double toTerabytes(double value) {
+			return value * 1125.899906842624;
+		}
+		/**
+		 * Converts the supplied Pebibytes value to Tebibytes
+		 * @param value The Pebibytes input value
+		 * @return The value in Tebibytes
+		 */
+		public static double toTebibytes(double value) {
+			return value * 1024.0;
+		}
+		/**
+		 * Converts the supplied Pebibytes value to Petabytes
+		 * @param value The Pebibytes input value
+		 * @return The value in Petabytes
+		 */
+		public static double toPetabytes(double value) {
+			return value * 1.125899906842624;
+		}
+	}
+	/**
+	 * Petabits conversion functions
+	 */
+	public static class Petabits {
+		/**
+		 * Converts the supplied Petabits value to Bits
+		 * @param value The Petabits input value
+		 * @return The value in Bits
+		 */
+		public static double toBits(double value) {
+			return value * 1.0e+15;
+		}
+		/**
+		 * Converts the supplied Petabits value to Kilobits
+		 * @param value The Petabits input value
+		 * @return The value in Kilobits
+		 */
+		public static double toKilobits(double value) {
+			return value * 1.0e+12;
+		}
+		/**
+		 * Converts the supplied Petabits value to Kibibits
+		 * @param value The Petabits input value
+		 * @return The value in Kibibits
+		 */
+		public static double toKibibits(double value) {
+			return value * 976562500000.0;
+		}
+		/**
+		 * Converts the supplied Petabits value to Megabits
+		 * @param value The Petabits input value
+		 * @return The value in Megabits
+		 */
+		public static double toMegabits(double value) {
+			return value * 1.0e+9;
+		}
+		/**
+		 * Converts the supplied Petabits value to Mebibits
+		 * @param value The Petabits input value
+		 * @return The value in Mebibits
+		 */
+		public static double toMebibits(double value) {
+			return value / 1.048576e-9;
+		}
+		/**
+		 * Converts the supplied Petabits value to Gigabits
+		 * @param value The Petabits input value
+		 * @return The value in Gigabits
+		 */
+		public static double toGigabits(double value) {
+			return value * 1.0e+6;
+		}
+		/**
+		 * Converts the supplied Petabits value to Gibibits
+		 * @param value The Petabits input value
+		 * @return The value in Gibibits
+		 */
+		public static double toGibibits(double value) {
+			return value / 0.000001073741824;
+		}
+		/**
+		 * Converts the supplied Petabits value to Terabits
+		 * @param value The Petabits input value
+		 * @return The value in Terabits
+		 */
+		public static double toTerabits(double value) {
+			return value * 1000.0;
+		}
+		/**
+		 * Converts the supplied Petabits value to Tebibits
+		 * @param value The Petabits input value
+		 * @return The value in Tebibits
+		 */
+		public static double toTebibits(double value) {
+			return value / 0.001099511627776;
+		}
+		/**
+		 * Converts the supplied Petabits value to Pebibits
+		 * @param value The Petabits input value
+		 * @return The value in Pebibits
+		 */
+		public static double toPebibits(double value) {
+			return value / 1.125899906842624;
+		}
+		/**
+		 * Converts the supplied Petabits value to Bytes
+		 * @param value The Petabits input value
+		 * @return The value in Bytes
+		 */
+		public static double toBytes(double value) {
+			return value * 1.25e+14;
+		}
+		/**
+		 * Converts the supplied Petabits value to Kilobytes
+		 * @param value The Petabits input value
+		 * @return The value in Kilobytes
+		 */
+		public static double toKilobytes(double value) {
+			return value * 1.25e+11;
+		}
+		/**
+		 * Converts the supplied Petabits value to Kibibytes
+		 * @param value The Petabits input value
+		 * @return The value in Kibibytes
+		 */
+		public static double toKibibytes(double value) {
+			return value * 122070312500.0;
+		}
+		/**
+		 * Converts the supplied Petabits value to Megabytes
+		 * @param value The Petabits input value
+		 * @return The value in Megabytes
+		 */
+		public static double toMegabytes(double value) {
+			return value * 1.25e+8;
+		}
+		/**
+		 * Converts the supplied Petabits value to Mebibytes
+		 * @param value The Petabits input value
+		 * @return The value in Mebibytes
+		 */
+		public static double toMebibytes(double value) {
+			return value / 8.388608e-9;
+		}
+		/**
+		 * Converts the supplied Petabits value to Gigabytes
+		 * @param value The Petabits input value
+		 * @return The value in Gigabytes
+		 */
+		public static double toGigabytes(double value) {
+			return value * 125000.0;
+		}
+		/**
+		 * Converts the supplied Petabits value to Gibibytes
+		 * @param value The Petabits input value
+		 * @return The value in Gibibytes
+		 */
+		public static double toGibibytes(double value) {
+			return value / 0.000008589934592;
+		}
+		/**
+		 * Converts the supplied Petabits value to Terabytes
+		 * @param value The Petabits input value
+		 * @return The value in Terabytes
+		 */
+		public static double toTerabytes(double value) {
+			return value * 125.0;
+		}
+		/**
+		 * Converts the supplied Petabits value to Tebibytes
+		 * @param value The Petabits input value
+		 * @return The value in Tebibytes
+		 */
+		public static double toTebibytes(double value) {
+			return value / 0.008796093022208;
+		}
+		/**
+		 * Converts the supplied Petabits value to Petabytes
+		 * @param value The Petabits input value
+		 * @return The value in Petabytes
+		 */
+		public static double toPetabytes(double value) {
+			return value / 8.0;
+		}
+		/**
+		 * Converts the supplied Petabits value to Pebibytes
+		 * @param value The Petabits input value
+		 * @return The value in Pebibytes
+		 */
+		public static double toPebibytes(double value) {
+			return value / 9.007199254740992;
+		}
+	}
+	/**
+	 * Petabytes conversion functions
+	 */
+	public static class Petabytes {
+		/**
+		 * Converts the supplied Petabytes value to Bits
+		 * @param value The Petabytes input value
+		 * @return The value in Bits
+		 */
+		public static double toBits(double value) {
+			return value * 8.0e+15;
+		}
+		/**
+		 * Converts the supplied Petabytes value to Kilobits
+		 * @param value The Petabytes input value
+		 * @return The value in Kilobits
+		 */
+		public static double toKilobits(double value) {
+			return value * 8.0e+12;
+		}
+		/**
+		 * Converts the supplied Petabytes value to Kibibits
+		 * @param value The Petabytes input value
+		 * @return The value in Kibibits
+		 */
+		public static double toKibibits(double value) {
+			return value * 7812500000000.0;
+		}
+		/**
+		 * Converts the supplied Petabytes value to Megabits
+		 * @param value The Petabytes input value
+		 * @return The value in Megabits
+		 */
+		public static double toMegabits(double value) {
+			return value * 8.0e+9;
+		}
+		/**
+		 * Converts the supplied Petabytes value to Mebibits
+		 * @param value The Petabytes input value
+		 * @return The value in Mebibits
+		 */
+		public static double toMebibits(double value) {
+			return value / 1.31072e-10;
+		}
+		/**
+		 * Converts the supplied Petabytes value to Gigabits
+		 * @param value The Petabytes input value
+		 * @return The value in Gigabits
+		 */
+		public static double toGigabits(double value) {
+			return value * 8.0e+6;
+		}
+		/**
+		 * Converts the supplied Petabytes value to Gibibits
+		 * @param value The Petabytes input value
+		 * @return The value in Gibibits
+		 */
+		public static double toGibibits(double value) {
+			return value / 1.34217728e-7;
+		}
+		/**
+		 * Converts the supplied Petabytes value to Terabits
+		 * @param value The Petabytes input value
+		 * @return The value in Terabits
+		 */
+		public static double toTerabits(double value) {
+			return value * 8000.0;
+		}
+		/**
+		 * Converts the supplied Petabytes value to Tebibits
+		 * @param value The Petabytes input value
+		 * @return The value in Tebibits
+		 */
+		public static double toTebibits(double value) {
+			return value / 0.000137438953472;
+		}
+		/**
+		 * Converts the supplied Petabytes value to Petabits
+		 * @param value The Petabytes input value
+		 * @return The value in Petabits
+		 */
+		public static double toPetabits(double value) {
+			return value * 8.0;
+		}
+		/**
+		 * Converts the supplied Petabytes value to Pebibits
+		 * @param value The Petabytes input value
+		 * @return The value in Pebibits
+		 */
+		public static double toPebibits(double value) {
+			return value / 0.140737488355328;
+		}
+		/**
+		 * Converts the supplied Petabytes value to Bytes
+		 * @param value The Petabytes input value
+		 * @return The value in Bytes
+		 */
+		public static double toBytes(double value) {
+			return value * 1.0e+15;
+		}
+		/**
+		 * Converts the supplied Petabytes value to Kilobytes
+		 * @param value The Petabytes input value
+		 * @return The value in Kilobytes
+		 */
+		public static double toKilobytes(double value) {
+			return value * 1.0e+12;
+		}
+		/**
+		 * Converts the supplied Petabytes value to Kibibytes
+		 * @param value The Petabytes input value
+		 * @return The value in Kibibytes
+		 */
+		public static double toKibibytes(double value) {
+			return value * 976562500000.0;
+		}
+		/**
+		 * Converts the supplied Petabytes value to Megabytes
+		 * @param value The Petabytes input value
+		 * @return The value in Megabytes
+		 */
+		public static double toMegabytes(double value) {
+			return value * 1.0e+9;
+		}
+		/**
+		 * Converts the supplied Petabytes value to Mebibytes
+		 * @param value The Petabytes input value
+		 * @return The value in Mebibytes
+		 */
+		public static double toMebibytes(double value) {
+			return value / 1.048576e-9;
+		}
+		/**
+		 * Converts the supplied Petabytes value to Gigabytes
+		 * @param value The Petabytes input value
+		 * @return The value in Gigabytes
+		 */
+		public static double toGigabytes(double value) {
+			return value * 1.0e+6;
+		}
+		/**
+		 * Converts the supplied Petabytes value to Gibibytes
+		 * @param value The Petabytes input value
+		 * @return The value in Gibibytes
+		 */
+		public static double toGibibytes(double value) {
+			return value / 0.000001073741824;
+		}
+		/**
+		 * Converts the supplied Petabytes value to Terabytes
+		 * @param value The Petabytes input value
+		 * @return The value in Terabytes
+		 */
+		public static double toTerabytes(double value) {
+			return value * 1000.0;
+		}
+		/**
+		 * Converts the supplied Petabytes value to Tebibytes
+		 * @param value The Petabytes input value
+		 * @return The value in Tebibytes
+		 */
+		public static double toTebibytes(double value) {
+			return value / 0.001099511627776;
+		}
+		/**
+		 * Converts the supplied Petabytes value to Pebibytes
+		 * @param value The Petabytes input value
+		 * @return The value in Pebibytes
+		 */
+		public static double toPebibytes(double value) {
+			return value / 1.125899906842624;
+		}
+	}
+	/**
+	 * Tebibits conversion functions
+	 */
+	public static class Tebibits {
+		/**
+		 * Converts the supplied Tebibits value to Bits
+		 * @param value The Tebibits input value
+		 * @return The value in Bits
+		 */
+		public static double toBits(double value) {
+			return value * 1099511627776.0;
+		}
+		/**
+		 * Converts the supplied Tebibits value to Kilobits
+		 * @param value The Tebibits input value
+		 * @return The value in Kilobits
+		 */
+		public static double toKilobits(double value) {
+			return value * 1099511627.776;
+		}
+		/**
+		 * Converts the supplied Tebibits value to Kibibits
+		 * @param value The Tebibits input value
+		 * @return The value in Kibibits
+		 */
+		public static double toKibibits(double value) {
+			return value * 1073741824.0;
+		}
+		/**
+		 * Converts the supplied Tebibits value to Megabits
+		 * @param value The Tebibits input value
+		 * @return The value in Megabits
+		 */
+		public static double toMegabits(double value) {
+			return value * 1099511.627776;
+		}
+		/**
+		 * Converts the supplied Tebibits value to Mebibits
+		 * @param value The Tebibits input value
+		 * @return The value in Mebibits
+		 */
+		public static double toMebibits(double value) {
+			return value * 1048576.0;
+		}
+		/**
+		 * Converts the supplied Tebibits value to Gigabits
+		 * @param value The Tebibits input value
+		 * @return The value in Gigabits
+		 */
+		public static double toGigabits(double value) {
+			return value * 1099.511627776;
+		}
+		/**
+		 * Converts the supplied Tebibits value to Gibibits
+		 * @param value The Tebibits input value
+		 * @return The value in Gibibits
+		 */
+		public static double toGibibits(double value) {
+			return value * 1024.0;
+		}
+		/**
+		 * Converts the supplied Tebibits value to Terabits
+		 * @param value The Tebibits input value
+		 * @return The value in Terabits
+		 */
+		public static double toTerabits(double value) {
+			return value * 1.099511627776;
+		}
+		/**
+		 * Converts the supplied Tebibits value to Petabits
+		 * @param value The Tebibits input value
+		 * @return The value in Petabits
+		 */
+		public static double toPetabits(double value) {
+			return value * 0.001099511627776;
+		}
+		/**
+		 * Converts the supplied Tebibits value to Pebibits
+		 * @param value The Tebibits input value
+		 * @return The value in Pebibits
+		 */
+		public static double toPebibits(double value) {
+			return value / 1024.0;
+		}
+		/**
+		 * Converts the supplied Tebibits value to Bytes
+		 * @param value The Tebibits input value
+		 * @return The value in Bytes
+		 */
+		public static double toBytes(double value) {
+			return value * 137438953472.0;
+		}
+		/**
+		 * Converts the supplied Tebibits value to Kilobytes
+		 * @param value The Tebibits input value
+		 * @return The value in Kilobytes
+		 */
+		public static double toKilobytes(double value) {
+			return value * 137438953.472;
+		}
+		/**
+		 * Converts the supplied Tebibits value to Kibibytes
+		 * @param value The Tebibits input value
+		 * @return The value in Kibibytes
+		 */
+		public static double toKibibytes(double value) {
+			return value * 134217728.0;
+		}
+		/**
+		 * Converts the supplied Tebibits value to Megabytes
+		 * @param value The Tebibits input value
+		 * @return The value in Megabytes
+		 */
+		public static double toMegabytes(double value) {
+			return value * 137438.953472;
+		}
+		/**
+		 * Converts the supplied Tebibits value to Mebibytes
+		 * @param value The Tebibits input value
+		 * @return The value in Mebibytes
+		 */
+		public static double toMebibytes(double value) {
+			return value * 131072.0;
+		}
+		/**
+		 * Converts the supplied Tebibits value to Gigabytes
+		 * @param value The Tebibits input value
+		 * @return The value in Gigabytes
+		 */
+		public static double toGigabytes(double value) {
+			return value * 137.438953472;
+		}
+		/**
+		 * Converts the supplied Tebibits value to Gibibytes
+		 * @param value The Tebibits input value
+		 * @return The value in Gibibytes
+		 */
+		public static double toGibibytes(double value) {
+			return value * 128.0;
+		}
+		/**
+		 * Converts the supplied Tebibits value to Terabytes
+		 * @param value The Tebibits input value
+		 * @return The value in Terabytes
+		 */
+		public static double toTerabytes(double value) {
+			return value * 0.137438953472;
+		}
+		/**
+		 * Converts the supplied Tebibits value to Tebibytes
+		 * @param value The Tebibits input value
+		 * @return The value in Tebibytes
+		 */
+		public static double toTebibytes(double value) {
+			return value / 8.0;
+		}
+		/**
+		 * Converts the supplied Tebibits value to Petabytes
+		 * @param value The Tebibits input value
+		 * @return The value in Petabytes
+		 */
+		public static double toPetabytes(double value) {
+			return value * 0.000137438953472;
+		}
+		/**
+		 * Converts the supplied Tebibits value to Pebibytes
+		 * @param value The Tebibits input value
+		 * @return The value in Pebibytes
+		 */
+		public static double toPebibytes(double value) {
+			return value / 8192.0;
+		}
+	}
+	/**
+	 * Tebibytes conversion functions
+	 */
+	public static class Tebibytes {
+		/**
+		 * Converts the supplied Tebibytes value to Bits
+		 * @param value The Tebibytes input value
+		 * @return The value in Bits
+		 */
+		public static double toBits(double value) {
+			return value * 8796093022208.0;
+		}
+		/**
+		 * Converts the supplied Tebibytes value to Kilobits
+		 * @param value The Tebibytes input value
+		 * @return The value in Kilobits
+		 */
+		public static double toKilobits(double value) {
+			return value * 8796093022.208;
+		}
+		/**
+		 * Converts the supplied Tebibytes value to Kibibits
+		 * @param value The Tebibytes input value
+		 * @return The value in Kibibits
+		 */
+		public static double toKibibits(double value) {
+			return value * 8589934592.0;
+		}
+		/**
+		 * Converts the supplied Tebibytes value to Megabits
+		 * @param value The Tebibytes input value
+		 * @return The value in Megabits
+		 */
+		public static double toMegabits(double value) {
+			return value * 8796093.022208;
+		}
+		/**
+		 * Converts the supplied Tebibytes value to Mebibits
+		 * @param value The Tebibytes input value
+		 * @return The value in Mebibits
+		 */
+		public static double toMebibits(double value) {
+			return value * 8388608.0;
+		}
+		/**
+		 * Converts the supplied Tebibytes value to Gigabits
+		 * @param value The Tebibytes input value
+		 * @return The value in Gigabits
+		 */
+		public static double toGigabits(double value) {
+			return value * 8796.093022208;
+		}
+		/**
+		 * Converts the supplied Tebibytes value to Gibibits
+		 * @param value The Tebibytes input value
+		 * @return The value in Gibibits
+		 */
+		public static double toGibibits(double value) {
+			return value * 8192.0;
+		}
+		/**
+		 * Converts the supplied Tebibytes value to Terabits
+		 * @param value The Tebibytes input value
+		 * @return The value in Terabits
+		 */
+		public static double toTerabits(double value) {
+			return value * 8.796093022208;
+		}
+		/**
+		 * Converts the supplied Tebibytes value to Tebibits
+		 * @param value The Tebibytes input value
+		 * @return The value in Tebibits
+		 */
+		public static double toTebibits(double value) {
+			return value * 8.0;
+		}
+		/**
+		 * Converts the supplied Tebibytes value to Petabits
+		 * @param value The Tebibytes input value
+		 * @return The value in Petabits
+		 */
+		public static double toPetabits(double value) {
+			return value * 0.008796093022208;
+		}
+		/**
+		 * Converts the supplied Tebibytes value to Pebibits
+		 * @param value The Tebibytes input value
+		 * @return The value in Pebibits
+		 */
+		public static double toPebibits(double value) {
+			return value / 128.0;
+		}
+		/**
+		 * Converts the supplied Tebibytes value to Bytes
+		 * @param value The Tebibytes input value
+		 * @return The value in Bytes
+		 */
+		public static double toBytes(double value) {
+			return value * 1099511627776.0;
+		}
+		/**
+		 * Converts the supplied Tebibytes value to Kilobytes
+		 * @param value The Tebibytes input value
+		 * @return The value in Kilobytes
+		 */
+		public static double toKilobytes(double value) {
+			return value * 1099511627.776;
+		}
+		/**
+		 * Converts the supplied Tebibytes value to Kibibytes
+		 * @param value The Tebibytes input value
+		 * @return The value in Kibibytes
+		 */
+		public static double toKibibytes(double value) {
+			return value * 1073741824.0;
+		}
+		/**
+		 * Converts the supplied Tebibytes value to Megabytes
+		 * @param value The Tebibytes input value
+		 * @return The value in Megabytes
+		 */
+		public static double toMegabytes(double value) {
+			return value * 1099511.627776;
+		}
+		/**
+		 * Converts the supplied Tebibytes value to Mebibytes
+		 * @param value The Tebibytes input value
+		 * @return The value in Mebibytes
+		 */
+		public static double toMebibytes(double value) {
+			return value * 1048576.0;
+		}
+		/**
+		 * Converts the supplied Tebibytes value to Gigabytes
+		 * @param value The Tebibytes input value
+		 * @return The value in Gigabytes
+		 */
+		public static double toGigabytes(double value) {
+			return value * 1099.511627776;
+		}
+		/**
+		 * Converts the supplied Tebibytes value to Gibibytes
+		 * @param value The Tebibytes input value
+		 * @return The value in Gibibytes
+		 */
+		public static double toGibibytes(double value) {
+			return value * 1024.0;
+		}
+		/**
+		 * Converts the supplied Tebibytes value to Terabytes
+		 * @param value The Tebibytes input value
+		 * @return The value in Terabytes
+		 */
+		public static double toTerabytes(double value) {
+			return value * 1.099511627776;
+		}
+		/**
+		 * Converts the supplied Tebibytes value to Petabytes
+		 * @param value The Tebibytes input value
+		 * @return The value in Petabytes
+		 */
+		public static double toPetabytes(double value) {
+			return value * 0.001099511627776;
+		}
+		/**
+		 * Converts the supplied Tebibytes value to Pebibytes
+		 * @param value The Tebibytes input value
+		 * @return The value in Pebibytes
+		 */
+		public static double toPebibytes(double value) {
+			return value / 1024.0;
 		}
 	}
 	/**
@@ -785,7 +3480,7 @@ public final class DataStorage {
 		 * @return The value in Bits
 		 */
 		public static double toBits(double value) {
-			return value * 1e+12;
+			return value * 1.0e+12;
 		}
 		/**
 		 * Converts the supplied Terabits value to Kilobits
@@ -793,55 +3488,7 @@ public final class DataStorage {
 		 * @return The value in Kilobits
 		 */
 		public static double toKilobits(double value) {
-			return value * 1e+9;
-		}
-		/**
-		 * Converts the supplied Terabits value to Megabits
-		 * @param value The Terabits input value
-		 * @return The value in Megabits
-		 */
-		public static double toMegabits(double value) {
-			return value * 1e+6;
-		}
-		/**
-		 * Converts the supplied Terabits value to Gigabits
-		 * @param value The Terabits input value
-		 * @return The value in Gigabits
-		 */
-		public static double toGigabits(double value) {
-			return value * 1000.0;
-		}
-		/**
-		 * Converts the supplied Terabits value to Kilobytes
-		 * @param value The Terabits input value
-		 * @return The value in Kilobytes
-		 */
-		public static double toKilobytes(double value) {
-			return value * 1.25e+8;
-		}
-		/**
-		 * Converts the supplied Terabits value to Megabytes
-		 * @param value The Terabits input value
-		 * @return The value in Megabytes
-		 */
-		public static double toMegabytes(double value) {
-			return value * 125000.0;
-		}
-		/**
-		 * Converts the supplied Terabits value to Gigabytes
-		 * @param value The Terabits input value
-		 * @return The value in Gigabytes
-		 */
-		public static double toGigabytes(double value) {
-			return value * 125.0;
-		}
-		/**
-		 * Converts the supplied Terabits value to Terabytes
-		 * @param value The Terabits input value
-		 * @return The value in Terabytes
-		 */
-		public static double toTerabytes(double value) {
-			return value / 8.0;
+			return value * 1.0e+9;
 		}
 		/**
 		 * Converts the supplied Terabits value to Kibibits
@@ -852,12 +3499,148 @@ public final class DataStorage {
 			return value * 976562500.0;
 		}
 		/**
+		 * Converts the supplied Terabits value to Megabits
+		 * @param value The Terabits input value
+		 * @return The value in Megabits
+		 */
+		public static double toMegabits(double value) {
+			return value * 1.0e+6;
+		}
+		/**
 		 * Converts the supplied Terabits value to Mebibits
 		 * @param value The Terabits input value
 		 * @return The value in Mebibits
 		 */
 		public static double toMebibits(double value) {
-			return value * 953674.0;
+			return value / 0.000001048576;
+		}
+		/**
+		 * Converts the supplied Terabits value to Gigabits
+		 * @param value The Terabits input value
+		 * @return The value in Gigabits
+		 */
+		public static double toGigabits(double value) {
+			return value * 1000.0;
+		}
+		/**
+		 * Converts the supplied Terabits value to Gibibits
+		 * @param value The Terabits input value
+		 * @return The value in Gibibits
+		 */
+		public static double toGibibits(double value) {
+			return value / 0.001073741824;
+		}
+		/**
+		 * Converts the supplied Terabits value to Tebibits
+		 * @param value The Terabits input value
+		 * @return The value in Tebibits
+		 */
+		public static double toTebibits(double value) {
+			return value / 1.099511627776;
+		}
+		/**
+		 * Converts the supplied Terabits value to Petabits
+		 * @param value The Terabits input value
+		 * @return The value in Petabits
+		 */
+		public static double toPetabits(double value) {
+			return value / 1000.0;
+		}
+		/**
+		 * Converts the supplied Terabits value to Pebibits
+		 * @param value The Terabits input value
+		 * @return The value in Pebibits
+		 */
+		public static double toPebibits(double value) {
+			return value / 1125.899906842624;
+		}
+		/**
+		 * Converts the supplied Terabits value to Bytes
+		 * @param value The Terabits input value
+		 * @return The value in Bytes
+		 */
+		public static double toBytes(double value) {
+			return value * 1.25e+11;
+		}
+		/**
+		 * Converts the supplied Terabits value to Kilobytes
+		 * @param value The Terabits input value
+		 * @return The value in Kilobytes
+		 */
+		public static double toKilobytes(double value) {
+			return value * 1.25e+8;
+		}
+		/**
+		 * Converts the supplied Terabits value to Kibibytes
+		 * @param value The Terabits input value
+		 * @return The value in Kibibytes
+		 */
+		public static double toKibibytes(double value) {
+			return value / 8.192e-9;
+		}
+		/**
+		 * Converts the supplied Terabits value to Megabytes
+		 * @param value The Terabits input value
+		 * @return The value in Megabytes
+		 */
+		public static double toMegabytes(double value) {
+			return value * 125000.0;
+		}
+		/**
+		 * Converts the supplied Terabits value to Mebibytes
+		 * @param value The Terabits input value
+		 * @return The value in Mebibytes
+		 */
+		public static double toMebibytes(double value) {
+			return value / 0.000008388608;
+		}
+		/**
+		 * Converts the supplied Terabits value to Gigabytes
+		 * @param value The Terabits input value
+		 * @return The value in Gigabytes
+		 */
+		public static double toGigabytes(double value) {
+			return value * 125.0;
+		}
+		/**
+		 * Converts the supplied Terabits value to Gibibytes
+		 * @param value The Terabits input value
+		 * @return The value in Gibibytes
+		 */
+		public static double toGibibytes(double value) {
+			return value / 0.008589934592;
+		}
+		/**
+		 * Converts the supplied Terabits value to Terabytes
+		 * @param value The Terabits input value
+		 * @return The value in Terabytes
+		 */
+		public static double toTerabytes(double value) {
+			return value / 8.0;
+		}
+		/**
+		 * Converts the supplied Terabits value to Tebibytes
+		 * @param value The Terabits input value
+		 * @return The value in Tebibytes
+		 */
+		public static double toTebibytes(double value) {
+			return value / 8.796093022208;
+		}
+		/**
+		 * Converts the supplied Terabits value to Petabytes
+		 * @param value The Terabits input value
+		 * @return The value in Petabytes
+		 */
+		public static double toPetabytes(double value) {
+			return value / 8000.0;
+		}
+		/**
+		 * Converts the supplied Terabits value to Pebibytes
+		 * @param value The Terabits input value
+		 * @return The value in Pebibytes
+		 */
+		public static double toPebibytes(double value) {
+			return value / 9007.199254740992;
 		}
 	}
 	/**
@@ -870,7 +3653,7 @@ public final class DataStorage {
 		 * @return The value in Bits
 		 */
 		public static double toBits(double value) {
-			return value * 8e+12;
+			return value * 8.0e+12;
 		}
 		/**
 		 * Converts the supplied Terabytes value to Kilobits
@@ -878,55 +3661,7 @@ public final class DataStorage {
 		 * @return The value in Kilobits
 		 */
 		public static double toKilobits(double value) {
-			return value * 8e+9;
-		}
-		/**
-		 * Converts the supplied Terabytes value to Megabits
-		 * @param value The Terabytes input value
-		 * @return The value in Megabits
-		 */
-		public static double toMegabits(double value) {
-			return value * 8e+6;
-		}
-		/**
-		 * Converts the supplied Terabytes value to Gigabits
-		 * @param value The Terabytes input value
-		 * @return The value in Gigabits
-		 */
-		public static double toGigabits(double value) {
-			return value * 8000.0;
-		}
-		/**
-		 * Converts the supplied Terabytes value to Terabits
-		 * @param value The Terabytes input value
-		 * @return The value in Terabits
-		 */
-		public static double toTerabits(double value) {
-			return value * 8.0;
-		}
-		/**
-		 * Converts the supplied Terabytes value to Kilobytes
-		 * @param value The Terabytes input value
-		 * @return The value in Kilobytes
-		 */
-		public static double toKilobytes(double value) {
-			return value * 1e+9;
-		}
-		/**
-		 * Converts the supplied Terabytes value to Megabytes
-		 * @param value The Terabytes input value
-		 * @return The value in Megabytes
-		 */
-		public static double toMegabytes(double value) {
-			return value * 1e+6;
-		}
-		/**
-		 * Converts the supplied Terabytes value to Gigabytes
-		 * @param value The Terabytes input value
-		 * @return The value in Gigabytes
-		 */
-		public static double toGigabytes(double value) {
-			return value * 1000.0;
+			return value * 8.0e+9;
 		}
 		/**
 		 * Converts the supplied Terabytes value to Kibibits
@@ -937,12 +3672,148 @@ public final class DataStorage {
 			return value * 7812500000.0;
 		}
 		/**
+		 * Converts the supplied Terabytes value to Megabits
+		 * @param value The Terabytes input value
+		 * @return The value in Megabits
+		 */
+		public static double toMegabits(double value) {
+			return value * 8.0e+6;
+		}
+		/**
 		 * Converts the supplied Terabytes value to Mebibits
 		 * @param value The Terabytes input value
 		 * @return The value in Mebibits
 		 */
 		public static double toMebibits(double value) {
 			return value / 0.000000131072;
+		}
+		/**
+		 * Converts the supplied Terabytes value to Gigabits
+		 * @param value The Terabytes input value
+		 * @return The value in Gigabits
+		 */
+		public static double toGigabits(double value) {
+			return value * 8000.0;
+		}
+		/**
+		 * Converts the supplied Terabytes value to Gibibits
+		 * @param value The Terabytes input value
+		 * @return The value in Gibibits
+		 */
+		public static double toGibibits(double value) {
+			return value / 0.000134217728;
+		}
+		/**
+		 * Converts the supplied Terabytes value to Terabits
+		 * @param value The Terabytes input value
+		 * @return The value in Terabits
+		 */
+		public static double toTerabits(double value) {
+			return value * 8.0;
+		}
+		/**
+		 * Converts the supplied Terabytes value to Tebibits
+		 * @param value The Terabytes input value
+		 * @return The value in Tebibits
+		 */
+		public static double toTebibits(double value) {
+			return value / 0.137438953472;
+		}
+		/**
+		 * Converts the supplied Terabytes value to Petabits
+		 * @param value The Terabytes input value
+		 * @return The value in Petabits
+		 */
+		public static double toPetabits(double value) {
+			return value / 125.0;
+		}
+		/**
+		 * Converts the supplied Terabytes value to Pebibits
+		 * @param value The Terabytes input value
+		 * @return The value in Pebibits
+		 */
+		public static double toPebibits(double value) {
+			return value / 140.737488355328;
+		}
+		/**
+		 * Converts the supplied Terabytes value to Bytes
+		 * @param value The Terabytes input value
+		 * @return The value in Bytes
+		 */
+		public static double toBytes(double value) {
+			return value * 1.0e+12;
+		}
+		/**
+		 * Converts the supplied Terabytes value to Kilobytes
+		 * @param value The Terabytes input value
+		 * @return The value in Kilobytes
+		 */
+		public static double toKilobytes(double value) {
+			return value * 1.0e+9;
+		}
+		/**
+		 * Converts the supplied Terabytes value to Kibibytes
+		 * @param value The Terabytes input value
+		 * @return The value in Kibibytes
+		 */
+		public static double toKibibytes(double value) {
+			return value * 976562500.0;
+		}
+		/**
+		 * Converts the supplied Terabytes value to Megabytes
+		 * @param value The Terabytes input value
+		 * @return The value in Megabytes
+		 */
+		public static double toMegabytes(double value) {
+			return value * 1.0e+6;
+		}
+		/**
+		 * Converts the supplied Terabytes value to Mebibytes
+		 * @param value The Terabytes input value
+		 * @return The value in Mebibytes
+		 */
+		public static double toMebibytes(double value) {
+			return value / 0.000001048576;
+		}
+		/**
+		 * Converts the supplied Terabytes value to Gigabytes
+		 * @param value The Terabytes input value
+		 * @return The value in Gigabytes
+		 */
+		public static double toGigabytes(double value) {
+			return value * 1000.0;
+		}
+		/**
+		 * Converts the supplied Terabytes value to Gibibytes
+		 * @param value The Terabytes input value
+		 * @return The value in Gibibytes
+		 */
+		public static double toGibibytes(double value) {
+			return value / 0.001073741824;
+		}
+		/**
+		 * Converts the supplied Terabytes value to Tebibytes
+		 * @param value The Terabytes input value
+		 * @return The value in Tebibytes
+		 */
+		public static double toTebibytes(double value) {
+			return value / 1.099511627776;
+		}
+		/**
+		 * Converts the supplied Terabytes value to Petabytes
+		 * @param value The Terabytes input value
+		 * @return The value in Petabytes
+		 */
+		public static double toPetabytes(double value) {
+			return value / 1000.0;
+		}
+		/**
+		 * Converts the supplied Terabytes value to Pebibytes
+		 * @param value The Terabytes input value
+		 * @return The value in Pebibytes
+		 */
+		public static double toPebibytes(double value) {
+			return value / 1125.899906842624;
 		}
 	}
 }

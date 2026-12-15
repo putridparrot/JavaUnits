@@ -78,6 +78,22 @@ public final class Length {
 		public static double toNauticalMiles(double value) {
 			return value / 185200.0;
 		}
+		/**
+		 * Converts the supplied Centimetres value to Micrometres
+		 * @param value The Centimetres input value
+		 * @return The value in Micrometres
+		 */
+		public static double toMicrometres(double value) {
+			return value * 10000.0;
+		}
+		/**
+		 * Converts the supplied Centimetres value to Nanometres
+		 * @param value The Centimetres input value
+		 * @return The value in Nanometres
+		 */
+		public static double toNanometres(double value) {
+			return value * 1.0e+7;
+		}
 	}
 	/**
 	 * Feet conversion functions
@@ -146,6 +162,22 @@ public final class Length {
 		 */
 		public static double toNauticalMiles(double value) {
 			return value / 6076.12;
+		}
+		/**
+		 * Converts the supplied Feet value to Micrometres
+		 * @param value The Feet input value
+		 * @return The value in Micrometres
+		 */
+		public static double toMicrometres(double value) {
+			return value * 304800.0;
+		}
+		/**
+		 * Converts the supplied Feet value to Nanometres
+		 * @param value The Feet input value
+		 * @return The value in Nanometres
+		 */
+		public static double toNanometres(double value) {
+			return value * 3.048e+8;
 		}
 	}
 	/**
@@ -216,6 +248,22 @@ public final class Length {
 		public static double toNauticalMiles(double value) {
 			return value / 72913.4;
 		}
+		/**
+		 * Converts the supplied Inches value to Micrometres
+		 * @param value The Inches input value
+		 * @return The value in Micrometres
+		 */
+		public static double toMicrometres(double value) {
+			return value * 25400.0;
+		}
+		/**
+		 * Converts the supplied Inches value to Nanometres
+		 * @param value The Inches input value
+		 * @return The value in Nanometres
+		 */
+		public static double toNanometres(double value) {
+			return value * 2.54e+7;
+		}
 	}
 	/**
 	 * Kilometres conversion functions
@@ -284,6 +332,22 @@ public final class Length {
 		 */
 		public static double toNauticalMiles(double value) {
 			return value / 1.85200;
+		}
+		/**
+		 * Converts the supplied Kilometres value to Micrometres
+		 * @param value The Kilometres input value
+		 * @return The value in Micrometres
+		 */
+		public static double toMicrometres(double value) {
+			return value * 1.0e+9;
+		}
+		/**
+		 * Converts the supplied Kilometres value to Nanometres
+		 * @param value The Kilometres input value
+		 * @return The value in Nanometres
+		 */
+		public static double toNanometres(double value) {
+			return value * 1.0e+12;
 		}
 	}
 	/**
@@ -354,6 +418,107 @@ public final class Length {
 		public static double toNauticalMiles(double value) {
 			return value / 1852.0;
 		}
+		/**
+		 * Converts the supplied Metres value to Micrometres
+		 * @param value The Metres input value
+		 * @return The value in Micrometres
+		 */
+		public static double toMicrometres(double value) {
+			return value * 1.0e+6;
+		}
+		/**
+		 * Converts the supplied Metres value to Nanometres
+		 * @param value The Metres input value
+		 * @return The value in Nanometres
+		 */
+		public static double toNanometres(double value) {
+			return value * 1.0e+9;
+		}
+	}
+	/**
+	 * Micrometres conversion functions
+	 */
+	public static class Micrometres {
+		/**
+		 * Converts the supplied Micrometres value to Millimetres
+		 * @param value The Micrometres input value
+		 * @return The value in Millimetres
+		 */
+		public static double toMillimetres(double value) {
+			return value / 1000.0;
+		}
+		/**
+		 * Converts the supplied Micrometres value to Centimetres
+		 * @param value The Micrometres input value
+		 * @return The value in Centimetres
+		 */
+		public static double toCentimetres(double value) {
+			return value / 10000.0;
+		}
+		/**
+		 * Converts the supplied Micrometres value to Metres
+		 * @param value The Micrometres input value
+		 * @return The value in Metres
+		 */
+		public static double toMetres(double value) {
+			return value / 1.0e+6;
+		}
+		/**
+		 * Converts the supplied Micrometres value to Kilometres
+		 * @param value The Micrometres input value
+		 * @return The value in Kilometres
+		 */
+		public static double toKilometres(double value) {
+			return value / 1.0e+9;
+		}
+		/**
+		 * Converts the supplied Micrometres value to Inches
+		 * @param value The Micrometres input value
+		 * @return The value in Inches
+		 */
+		public static double toInches(double value) {
+			return value / 25400.0;
+		}
+		/**
+		 * Converts the supplied Micrometres value to Feet
+		 * @param value The Micrometres input value
+		 * @return The value in Feet
+		 */
+		public static double toFeet(double value) {
+			return value / 304800.0;
+		}
+		/**
+		 * Converts the supplied Micrometres value to Yards
+		 * @param value The Micrometres input value
+		 * @return The value in Yards
+		 */
+		public static double toYards(double value) {
+			return value / 914400.0;
+		}
+		/**
+		 * Converts the supplied Micrometres value to Miles
+		 * @param value The Micrometres input value
+		 * @return The value in Miles
+		 */
+		public static double toMiles(double value) {
+			return value / 1609344000.0;
+		}
+		/**
+		 * Converts the supplied Micrometres value to Nautical Miles
+		 * @param value The Micrometres input value
+		 * @return The value in Nautical Miles
+		 */
+		public static double toNauticalMiles(double value) {
+			return value / 1.852e+9;
+		}
+		/**
+		 * Converts the supplied Micrometres value to Nanometres
+		 * @param value The Micrometres input value
+		 * @return The value in Nanometres
+		 */
+		public static double toNanometres(double value) {
+			return value * 1000.0;
+		}
 	}
 	/**
 	 * Miles conversion functions
@@ -422,6 +587,22 @@ public final class Length {
 		 */
 		public static double toNauticalMiles(double value) {
 			return value / 1.15078;
+		}
+		/**
+		 * Converts the supplied Miles value to Micrometres
+		 * @param value The Miles input value
+		 * @return The value in Micrometres
+		 */
+		public static double toMicrometres(double value) {
+			return value * 1609344000.0;
+		}
+		/**
+		 * Converts the supplied Miles value to Nanometres
+		 * @param value The Miles input value
+		 * @return The value in Nanometres
+		 */
+		public static double toNanometres(double value) {
+			return value * 1609344000000.0;
 		}
 	}
 	/**
@@ -492,6 +673,107 @@ public final class Length {
 		public static double toNauticalMiles(double value) {
 			return value / 1852000.0;
 		}
+		/**
+		 * Converts the supplied Millimetres value to Micrometres
+		 * @param value The Millimetres input value
+		 * @return The value in Micrometres
+		 */
+		public static double toMicrometres(double value) {
+			return value * 1000.0;
+		}
+		/**
+		 * Converts the supplied Millimetres value to Nanometres
+		 * @param value The Millimetres input value
+		 * @return The value in Nanometres
+		 */
+		public static double toNanometres(double value) {
+			return value * 1.0e+6;
+		}
+	}
+	/**
+	 * Nanometres conversion functions
+	 */
+	public static class Nanometres {
+		/**
+		 * Converts the supplied Nanometres value to Millimetres
+		 * @param value The Nanometres input value
+		 * @return The value in Millimetres
+		 */
+		public static double toMillimetres(double value) {
+			return value / 1.0e+6;
+		}
+		/**
+		 * Converts the supplied Nanometres value to Centimetres
+		 * @param value The Nanometres input value
+		 * @return The value in Centimetres
+		 */
+		public static double toCentimetres(double value) {
+			return value / 1.0e+7;
+		}
+		/**
+		 * Converts the supplied Nanometres value to Metres
+		 * @param value The Nanometres input value
+		 * @return The value in Metres
+		 */
+		public static double toMetres(double value) {
+			return value / 1.0e+9;
+		}
+		/**
+		 * Converts the supplied Nanometres value to Kilometres
+		 * @param value The Nanometres input value
+		 * @return The value in Kilometres
+		 */
+		public static double toKilometres(double value) {
+			return value / 1.0e+12;
+		}
+		/**
+		 * Converts the supplied Nanometres value to Inches
+		 * @param value The Nanometres input value
+		 * @return The value in Inches
+		 */
+		public static double toInches(double value) {
+			return value / 2.54e+7;
+		}
+		/**
+		 * Converts the supplied Nanometres value to Feet
+		 * @param value The Nanometres input value
+		 * @return The value in Feet
+		 */
+		public static double toFeet(double value) {
+			return value / 3.048e+8;
+		}
+		/**
+		 * Converts the supplied Nanometres value to Yards
+		 * @param value The Nanometres input value
+		 * @return The value in Yards
+		 */
+		public static double toYards(double value) {
+			return value / 9.144e+8;
+		}
+		/**
+		 * Converts the supplied Nanometres value to Miles
+		 * @param value The Nanometres input value
+		 * @return The value in Miles
+		 */
+		public static double toMiles(double value) {
+			return value / 1609344000000.0;
+		}
+		/**
+		 * Converts the supplied Nanometres value to Nautical Miles
+		 * @param value The Nanometres input value
+		 * @return The value in Nautical Miles
+		 */
+		public static double toNauticalMiles(double value) {
+			return value / 1.852e+12;
+		}
+		/**
+		 * Converts the supplied Nanometres value to Micrometres
+		 * @param value The Nanometres input value
+		 * @return The value in Micrometres
+		 */
+		public static double toMicrometres(double value) {
+			return value / 1000.0;
+		}
 	}
 	/**
 	 * Nautical Miles conversion functions
@@ -561,6 +843,22 @@ public final class Length {
 		public static double toMiles(double value) {
 			return value * 1.15078;
 		}
+		/**
+		 * Converts the supplied Nautical Miles value to Micrometres
+		 * @param value The Nautical Miles input value
+		 * @return The value in Micrometres
+		 */
+		public static double toMicrometres(double value) {
+			return value * 1.852e+9;
+		}
+		/**
+		 * Converts the supplied Nautical Miles value to Nanometres
+		 * @param value The Nautical Miles input value
+		 * @return The value in Nanometres
+		 */
+		public static double toNanometres(double value) {
+			return value * 1.852e+12;
+		}
 	}
 	/**
 	 * Yards conversion functions
@@ -629,6 +927,22 @@ public final class Length {
 		 */
 		public static double toNauticalMiles(double value) {
 			return value / 2025.37;
+		}
+		/**
+		 * Converts the supplied Yards value to Micrometres
+		 * @param value The Yards input value
+		 * @return The value in Micrometres
+		 */
+		public static double toMicrometres(double value) {
+			return value * 914400.0;
+		}
+		/**
+		 * Converts the supplied Yards value to Nanometres
+		 * @param value The Yards input value
+		 * @return The value in Nanometres
+		 */
+		public static double toNanometres(double value) {
+			return value * 9.144e+8;
 		}
 	}
 }

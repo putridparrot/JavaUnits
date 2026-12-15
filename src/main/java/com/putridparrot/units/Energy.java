@@ -161,7 +161,7 @@ public final class Energy {
 		 * @return The value in Electronvolts
 		 */
 		public static double toElectronvolts(double value) {
-			return value * 2.6131936951817e+19;
+			return value * 2.6114473967543831e+19;
 		}
 	}
 	/**
@@ -182,7 +182,7 @@ public final class Energy {
 		 * @return The value in Kilocalories
 		 */
 		public static double toKilocalories(double value) {
-			return value / 26131952998320305078272.00;
+			return value / 2.6114473967543831e+22;
 		}
 		/**
 		 * Converts the supplied Electronvolts value to Joules
@@ -206,7 +206,7 @@ public final class Energy {
 		 * @return The value in Calories
 		 */
 		public static double toCalories(double value) {
-			return value / 2.6131936951817e+19;
+			return value / 2.6114473967543831e+19;
 		}
 		/**
 		 * Converts the supplied Electronvolts value to US Therms
@@ -214,7 +214,7 @@ public final class Energy {
 		 * @return The value in US Therms
 		 */
 		public static double toUSTherms(double value) {
-			return value / 6.5835660010911e+26;
+			return value / 6.5835687377775102e+26;
 		}
 		/**
 		 * Converts the supplied Electronvolts value to Watt Hours
@@ -291,7 +291,7 @@ public final class Energy {
 		 * @return The value in US Therms
 		 */
 		public static double toUSTherms(double value) {
-			return value / 77816937.099186;
+			return value / 77798350.530625661;
 		}
 		/**
 		 * Converts the supplied Foot Pounds value to Watt Hours
@@ -469,7 +469,7 @@ public final class Energy {
 		 * @return The value in Electronvolts
 		 */
 		public static double toElectronvolts(double value) {
-			return value * 26131952998320305078272.00;
+			return value * 2.6114473967543831e+22;
 		}
 	}
 	/**
@@ -514,7 +514,7 @@ public final class Energy {
 		 * @return The value in US Therms
 		 */
 		public static double toUSTherms(double value) {
-			return value / 105480.04;
+			return value / 105480.4;
 		}
 		/**
 		 * Converts the supplied Kilojoules value to Watt Hours
@@ -636,7 +636,7 @@ public final class Energy {
 		 * @return The value in Kilojoules
 		 */
 		public static double toKilojoules(double value) {
-			return value * 105480.04;
+			return value * 105480.4;
 		}
 		/**
 		 * Converts the supplied US Therms value to Kilocalories
@@ -692,7 +692,7 @@ public final class Energy {
 		 * @return The value in Foot Pounds
 		 */
 		public static double toFootPounds(double value) {
-			return value * 77816937.099186;
+			return value * 77798350.530625661;
 		}
 		/**
 		 * Converts the supplied US Therms value to Electronvolts
@@ -700,7 +700,7 @@ public final class Energy {
 		 * @return The value in Electronvolts
 		 */
 		public static double toElectronvolts(double value) {
-			return value * 6.5835660010911e+26;
+			return value * 6.5835687377775102e+26;
 		}
 	}
 	/**

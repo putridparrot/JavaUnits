@@ -29,6 +29,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromBitsToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bits.toKibibits(value);
+		final double convertBack = DataStorage.Kibibits.toBits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "67.0,0.0654297","90112.0,88.0","900.0,0.878906" })
+	public void testConvertKnownBitsToKibibits(double input, double expectation) {
+		final double result = DataStorage.Bits.toKibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromBitsToMegabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Bits.toMegabits(value);
 		final double convertBack = DataStorage.Megabits.toBits(convertTo);
@@ -39,6 +53,20 @@ public class DataStorageTests {
 	@CsvSource({ "9000000.0,9.0","123456.0,0.123456","1900000.0,1.9" })
 	public void testConvertKnownBitsToMegabits(double input, double expectation) {
 		final double result = DataStorage.Bits.toMegabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBitsToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bits.toMebibits(value);
+		final double convertBack = DataStorage.Mebibits.toBits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "83886.08,0.08","100900.0,0.0962257385","9437.184,0.009" })
+	public void testConvertKnownBitsToMebibits(double input, double expectation) {
+		final double result = DataStorage.Bits.toMebibits(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -57,6 +85,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromBitsToGibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bits.toGibibits(value);
+		final double convertBack = DataStorage.Gibibits.toBits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "107374.182,0.0001","800900700.0,0.745896901935","96636.76416,0.00009" })
+	public void testConvertKnownBitsToGibibits(double input, double expectation) {
+		final double result = DataStorage.Bits.toGibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromBitsToTerabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Bits.toTerabits(value);
 		final double convertBack = DataStorage.Terabits.toBits(convertTo);
@@ -67,6 +109,62 @@ public class DataStorageTests {
 	@CsvSource({ "987654321234.0,0.987654321234","1234567890123456.0,1234.567890123455982","999888777666555.0,999.888777666555029" })
 	public void testConvertKnownBitsToTerabits(double input, double expectation) {
 		final double result = DataStorage.Bits.toTerabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBitsToTebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bits.toTebibits(value);
+		final double convertBack = DataStorage.Tebibits.toBits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "989560465.0,0.0009","199000990000.0,0.180990346052567","1352399302.0,0.00123" })
+	public void testConvertKnownBitsToTebibits(double input, double expectation) {
+		final double result = DataStorage.Bits.toTebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBitsToPetabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bits.toPetabits(value);
+		final double convertBack = DataStorage.Petabits.toBits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "800900700600.0,0.0008009007006","123456789876543.0,0.123456789876543002","4219500000000000.0,4.2195" })
+	public void testConvertKnownBitsToPetabits(double input, double expectation) {
+		final double result = DataStorage.Bits.toPetabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBitsToPebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bits.toPebibits(value);
+		final double convertBack = DataStorage.Pebibits.toBits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "123456789800000.0,0.109651656465814928","900080007000600.0,0.799431638221473451","908012345678890.0,0.806476970253283243" })
+	public void testConvertKnownBitsToPebibits(double input, double expectation) {
+		final double result = DataStorage.Bits.toPebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBitsToBytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bits.toBytes(value);
+		final double convertBack = DataStorage.Bytes.toBits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "100.0,12.5","980.0,122.5","454.4,56.8" })
+	public void testConvertKnownBitsToBytes(double input, double expectation) {
+		final double result = DataStorage.Bits.toBytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -85,6 +183,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromBitsToKibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bits.toKibibytes(value);
+		final double convertBack = DataStorage.Kibibytes.toBits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "100000.0,12.207031","7372.8,0.9","700.0,0.0854492" })
+	public void testConvertKnownBitsToKibibytes(double input, double expectation) {
+		final double result = DataStorage.Bits.toKibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromBitsToMegabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Bits.toMegabytes(value);
 		final double convertBack = DataStorage.Megabytes.toBits(convertTo);
@@ -95,6 +207,20 @@ public class DataStorageTests {
 	@CsvSource({ "123456.0,0.015432","900800.0,0.1126","999888777.0,124.986097125" })
 	public void testConvertKnownBitsToMegabytes(double input, double expectation) {
 		final double result = DataStorage.Bits.toMegabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBitsToMebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bits.toMebibytes(value);
+		final double convertBack = DataStorage.Mebibytes.toBits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "800000.0,0.0953674316","83886.08,0.01","123456.0,0.0147171021" })
+	public void testConvertKnownBitsToMebibytes(double input, double expectation) {
+		final double result = DataStorage.Bits.toMebibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -113,6 +239,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromBitsToGibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bits.toGibibytes(value);
+		final double convertBack = DataStorage.Gibibytes.toBits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "800900800.0,0.0932371243834","42949673.0,0.005","201433966.2,0.02345" })
+	public void testConvertKnownBitsToGibibytes(double input, double expectation) {
+		final double result = DataStorage.Bits.toGibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromBitsToTerabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Bits.toTerabytes(value);
 		final double convertBack = DataStorage.Terabytes.toBits(convertTo);
@@ -127,30 +267,926 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
-	public void testFromBitsToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
-		final double convertTo = DataStorage.Bits.toKibibits(value);
-		final double convertBack = DataStorage.Kibibits.toBits(convertTo);
+	public void testFromBitsToTebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bits.toTebibytes(value);
+		final double convertBack = DataStorage.Tebibytes.toBits(convertTo);
 		assertEquals(value, convertBack, 0.01);
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "1800.0,1.757813","888.0,0.867188","7687.0,7.506836" })
-	public void testConvertKnownBitsToKibibits(double input, double expectation) {
-		final double result = DataStorage.Bits.toKibibits(input);
+	@CsvSource({ "800999000000.0,0.0910630433281767","1234567890800.0,0.1403541194576974","791648372.0,0.00009" })
+	public void testConvertKnownBitsToTebibytes(double input, double expectation) {
+		final double result = DataStorage.Bits.toTebibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
-	public void testFromBitsToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
-		final double convertTo = DataStorage.Bits.toMebibits(value);
-		final double convertBack = DataStorage.Mebibits.toBits(convertTo);
+	public void testFromBitsToPetabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bits.toPetabytes(value);
+		final double convertBack = DataStorage.Petabytes.toBits(convertTo);
 		assertEquals(value, convertBack, 0.01);
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "999888.0,0.953567505","1234567.0,1.17737484","900800.0,0.859069824" })
-	public void testConvertKnownBitsToMebibits(double input, double expectation) {
-		final double result = DataStorage.Bits.toMebibits(input);
+	@CsvSource({ "112233445566.0,1.402918069575e-5","7849876480000.0,0.00098123456","123456789109876.0,0.0154320986387344993" })
+	public void testConvertKnownBitsToPetabytes(double input, double expectation) {
+		final double result = DataStorage.Bits.toPetabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBitsToPebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bits.toPebibytes(value);
+		final double convertBack = DataStorage.Pebibytes.toBits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "123456789109876.0,0.013706456981607662","100000090000.0,1.1102240238259e-5","810647932.9267,0.00000009" })
+	public void testConvertKnownBitsToPebibytes(double input, double expectation) {
+		final double result = DataStorage.Bits.toPebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBytesToBitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bytes.toBits(value);
+		final double convertBack = DataStorage.Bits.toBytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "812.5,6500.0","123.4,987.2","55.55,444.4" })
+	public void testConvertKnownBytesToBits(double input, double expectation) {
+		final double result = DataStorage.Bytes.toBits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBytesToKilobitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bytes.toKilobits(value);
+		final double convertBack = DataStorage.Kilobits.toBytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "670.0,5.36","170.0,1.36","987.6,7.9008" })
+	public void testConvertKnownBytesToKilobits(double input, double expectation) {
+		final double result = DataStorage.Bytes.toKilobits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBytesToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bytes.toKibibits(value);
+		final double convertBack = DataStorage.Kibibits.toBytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "810.0,6.328125","700.0,5.46875","789.0,6.1640625" })
+	public void testConvertKnownBytesToKibibits(double input, double expectation) {
+		final double result = DataStorage.Bytes.toKibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBytesToMegabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bytes.toMegabits(value);
+		final double convertBack = DataStorage.Megabits.toBytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "713000.0,5.704","421950.0,3.3756","450000.0,3.6" })
+	public void testConvertKnownBytesToMegabits(double input, double expectation) {
+		final double result = DataStorage.Bytes.toMegabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBytesToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bytes.toMebibits(value);
+		final double convertBack = DataStorage.Mebibits.toBytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.234e+6,9.414672851563","555500.0,4.238128662109","1.1e+6,8.392333984375" })
+	public void testConvertKnownBytesToMebibits(double input, double expectation) {
+		final double result = DataStorage.Bytes.toMebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBytesToGigabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bytes.toGigabits(value);
+		final double convertBack = DataStorage.Gigabits.toBytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.999e+8,1.5992","7.13e+8,5.704","1.234e+9,9.872" })
+	public void testConvertKnownBytesToGigabits(double input, double expectation) {
+		final double result = DataStorage.Bytes.toGigabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBytesToGibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bytes.toGibibits(value);
+		final double convertBack = DataStorage.Gibibits.toBytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.4e+8,4.768371582031","3.66e+8,2.726912498474","2.5e+8,1.862645149231" })
+	public void testConvertKnownBytesToGibibits(double input, double expectation) {
+		final double result = DataStorage.Bytes.toGibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBytesToTerabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bytes.toTerabits(value);
+		final double convertBack = DataStorage.Terabits.toBytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.08e+11,4.064","7.13e+11,5.704","8.1e+11,6.48" })
+	public void testConvertKnownBytesToTerabits(double input, double expectation) {
+		final double result = DataStorage.Bytes.toTerabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBytesToTebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bytes.toTebibits(value);
+		final double convertBack = DataStorage.Tebibits.toBytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.234e+12,8.978531695902","1.5e+11,1.091393642128","1.999e+11,1.454463927075" })
+	public void testConvertKnownBytesToTebibits(double input, double expectation) {
+		final double result = DataStorage.Bytes.toTebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBytesToPetabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bytes.toPetabits(value);
+		final double convertBack = DataStorage.Petabits.toBytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.555e+14,4.444","1.1e+15,8.8","1.234e+15,9.872" })
+	public void testConvertKnownBytesToPetabits(double input, double expectation) {
+		final double result = DataStorage.Bytes.toPetabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBytesToPebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bytes.toPebibits(value);
+		final double convertBack = DataStorage.Pebibits.toBytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.234e+15,8.76809735928","1.999e+14,1.420374928784","3.3e+14,2.344791028008" })
+	public void testConvertKnownBytesToPebibits(double input, double expectation) {
+		final double result = DataStorage.Bytes.toPebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBytesToKilobytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bytes.toKilobytes(value);
+		final double convertBack = DataStorage.Kilobytes.toBytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1999.0,1.999","1500.0,1.5","6400.0,6.4" })
+	public void testConvertKnownBytesToKilobytes(double input, double expectation) {
+		final double result = DataStorage.Bytes.toKilobytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBytesToKibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bytes.toKibibytes(value);
+		final double convertBack = DataStorage.Kibibytes.toBytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8125.0,7.9345703125","1700.0,1.66015625","6400.0,6.25" })
+	public void testConvertKnownBytesToKibibytes(double input, double expectation) {
+		final double result = DataStorage.Bytes.toKibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBytesToMegabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bytes.toMegabytes(value);
+		final double convertBack = DataStorage.Megabytes.toBytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.125e+6,8.125","7.0e+6,7.0","5.555e+6,5.555" })
+	public void testConvertKnownBytesToMegabytes(double input, double expectation) {
+		final double result = DataStorage.Bytes.toMegabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBytesToMebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bytes.toMebibytes(value);
+		final double convertBack = DataStorage.Mebibytes.toBytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9.876e+6,9.418487548828","6.4e+6,6.103515625","3.3e+6,3.147125244141" })
+	public void testConvertKnownBytesToMebibytes(double input, double expectation) {
+		final double result = DataStorage.Bytes.toMebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBytesToGigabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bytes.toGigabytes(value);
+		final double convertBack = DataStorage.Gigabytes.toBytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.999e+9,1.999","2.5e+9,2.5","4.5e+9,4.5" })
+	public void testConvertKnownBytesToGigabytes(double input, double expectation) {
+		final double result = DataStorage.Bytes.toGigabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBytesToGibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bytes.toGibibytes(value);
+		final double convertBack = DataStorage.Gibibytes.toBytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.89e+9,7.348135113716","1.5e+9,1.396983861923","1.234e+9,1.149252057076" })
+	public void testConvertKnownBytesToGibibytes(double input, double expectation) {
+		final double result = DataStorage.Bytes.toGibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBytesToTerabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bytes.toTerabytes(value);
+		final double convertBack = DataStorage.Terabytes.toBytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.3e+12,3.3","5.08e+12,5.08","1.5e+12,1.5" })
+	public void testConvertKnownBytesToTerabytes(double input, double expectation) {
+		final double result = DataStorage.Bytes.toTerabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBytesToTebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bytes.toTebibytes(value);
+		final double convertBack = DataStorage.Tebibytes.toBytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7e+12,6.093614501879","9.09e+12,8.267306839116","3.3e+12,3.001332515851" })
+	public void testConvertKnownBytesToTebibytes(double input, double expectation) {
+		final double result = DataStorage.Bytes.toTebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBytesToPetabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bytes.toPetabytes(value);
+		final double convertBack = DataStorage.Petabytes.toBytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.555e+15,5.555","9.876e+15,9.876","1.7e+15,1.7" })
+	public void testConvertKnownBytesToPetabytes(double input, double expectation) {
+		final double result = DataStorage.Bytes.toPetabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBytesToPebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Bytes.toPebibytes(value);
+		final double convertBack = DataStorage.Pebibytes.toBytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.4e+15,5.684341886081","8.1e+15,7.194245199571","1.5e+15,1.33226762955" })
+	public void testConvertKnownBytesToPebibytes(double input, double expectation) {
+		final double result = DataStorage.Bytes.toPebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsToBitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibits.toBits(value);
+		final double convertBack = DataStorage.Bits.toGibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0001,107374.182","0.838936027139,900800700.0","0.00033,354334.80192" })
+	public void testConvertKnownGibibitsToBits(double input, double expectation) {
+		final double result = DataStorage.Gibibits.toBits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsToKilobitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibits.toKilobits(value);
+		final double convertBack = DataStorage.Kilobits.toGibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.08381912485,90000.1","0.366,392989.507584","0.12,128849.01888" })
+	public void testConvertKnownGibibitsToKilobits(double input, double expectation) {
+		final double result = DataStorage.Gibibits.toKilobits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibits.toKibibits(value);
+		final double convertBack = DataStorage.Kibibits.toGibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.07,73400.32","0.25,262144.0","0.333,349175.808" })
+	public void testConvertKnownGibibitsToKibibits(double input, double expectation) {
+		final double result = DataStorage.Gibibits.toKibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsToMegabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibits.toMegabits(value);
+		final double convertBack = DataStorage.Megabits.toGibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.7,751.619","0.09,96.63676","6.7,7194.0702208" })
+	public void testConvertKnownGibibitsToMegabits(double input, double expectation) {
+		final double result = DataStorage.Gibibits.toMegabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibits.toMebibits(value);
+		final double convertBack = DataStorage.Mebibits.toGibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.1,102.4","2.9,2969.6","17.1,17510.4" })
+	public void testConvertKnownGibibitsToMebibits(double input, double expectation) {
+		final double result = DataStorage.Gibibits.toMebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsToGigabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibits.toGigabits(value);
+		final double convertBack = DataStorage.Gigabits.toGibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "17.1,18.36099","1.2,1.28849","10.0,10.7374" })
+	public void testConvertKnownGibibitsToGigabits(double input, double expectation) {
+		final double result = DataStorage.Gibibits.toGigabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsToTerabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibits.toTerabits(value);
+		final double convertBack = DataStorage.Terabits.toGibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "900.0,0.966368","7357.45,7.9","80.9,0.08686571" })
+	public void testConvertKnownGibibitsToTerabits(double input, double expectation) {
+		final double result = DataStorage.Gibibits.toTerabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsToTebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibits.toTebibits(value);
+		final double convertBack = DataStorage.Tebibits.toGibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "80.0,0.078125","100900.0,98.5351563","34304.0,33.5" })
+	public void testConvertKnownGibibitsToTebibits(double input, double expectation) {
+		final double result = DataStorage.Gibibits.toTebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsToPetabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibits.toPetabits(value);
+		final double convertBack = DataStorage.Petabits.toGibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "34304.0,0.03683364","20000.1,0.02147494385","745058.0,0.8" })
+	public void testConvertKnownGibibitsToPetabits(double input, double expectation) {
+		final double result = DataStorage.Gibibits.toPetabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsToPebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibits.toPebibits(value);
+		final double convertBack = DataStorage.Pebibits.toGibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "745058.0,0.710542679","2.202e+6,2.1","134900.0,0.128650665" })
+	public void testConvertKnownGibibitsToPebibits(double input, double expectation) {
+		final double result = DataStorage.Gibibits.toPebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsToBytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibits.toBytes(value);
+		final double convertBack = DataStorage.Bytes.toGibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.812790609896,109090909.0","0.06705522537,9000000.0","0.00081,108716.35968" })
+	public void testConvertKnownGibibitsToBytes(double input, double expectation) {
+		final double result = DataStorage.Gibibits.toBytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsToKilobytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibits.toKilobytes(value);
+		final double convertBack = DataStorage.Kilobytes.toGibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.789,105897.787392","4.2195,566331.703296","1.7,228170.1376" })
+	public void testConvertKnownGibibitsToKilobytes(double input, double expectation) {
+		final double result = DataStorage.Gibibits.toKilobytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsToKibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibits.toKibibytes(value);
+		final double convertBack = DataStorage.Kibibytes.toGibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.76981277466,100900.9","0.5,65536.0","1.5,196608.0" })
+	public void testConvertKnownGibibitsToKibibytes(double input, double expectation) {
+		final double result = DataStorage.Gibibits.toKibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsToMegabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibits.toMegabytes(value);
+		final double convertBack = DataStorage.Megabytes.toGibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.5,67.1089","2.9,389.231","0.09611249,12.9" })
+	public void testConvertKnownGibibitsToMegabytes(double input, double expectation) {
+		final double result = DataStorage.Gibibits.toMegabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsToMebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibits.toMebibytes(value);
+		final double convertBack = DataStorage.Mebibytes.toGibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7,857.6","90.9,11635.2","98.76,12641.28" })
+	public void testConvertKnownGibibitsToMebibytes(double input, double expectation) {
+		final double result = DataStorage.Gibibits.toMebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsToGigabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibits.toGigabytes(value);
+		final double convertBack = DataStorage.Gigabytes.toGibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "17.0,2.281701376","42.195,5.66331703296","25.0,3.3554432" })
+	public void testConvertKnownGibibitsToGigabytes(double input, double expectation) {
+		final double result = DataStorage.Gibibits.toGigabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsToGibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibits.toGibibytes(value);
+		final double convertBack = DataStorage.Gibibytes.toGibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "90.9,11.3625","42.195,5.274375","98.76,12.345" })
+	public void testConvertKnownGibibitsToGibibytes(double input, double expectation) {
+		final double result = DataStorage.Gibibits.toGibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsToTerabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibits.toTerabytes(value);
+		final double convertBack = DataStorage.Terabytes.toGibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "33000.0,4.429185024","15000.0,2.01326592","11000.0,1.476395008" })
+	public void testConvertKnownGibibitsToTerabytes(double input, double expectation) {
+		final double result = DataStorage.Gibibits.toTerabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsToTebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibits.toTebibytes(value);
+		final double convertBack = DataStorage.Tebibytes.toGibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "71300.0,8.70361328125","19990.0,2.440185546875","81250.0,9.918212890625" })
+	public void testConvertKnownGibibitsToTebibytes(double input, double expectation) {
+		final double result = DataStorage.Gibibits.toTebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsToPetabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibits.toPetabytes(value);
+		final double convertBack = DataStorage.Petabytes.toGibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5e+7,3.3554432","7.0e+7,9.39524096","1.2e+7,1.610612736" })
+	public void testConvertKnownGibibitsToPetabytes(double input, double expectation) {
+		final double result = DataStorage.Gibibits.toPetabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsToPebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibits.toPebibytes(value);
+		final double convertBack = DataStorage.Pebibytes.toGibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.4e+7,7.62939453125","7.13e+7,8.499622344971","42195000.0,5.030035972595" })
+	public void testConvertKnownGibibitsToPebibytes(double input, double expectation) {
+		final double result = DataStorage.Gibibits.toPebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesToBitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibytes.toBits(value);
+		final double convertBack = DataStorage.Bits.toGibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0000789,677745.8393088","0.000042195,362452.2901094","0.000012,103079.215104" })
+	public void testConvertKnownGibibytesToBits(double input, double expectation) {
+		final double result = DataStorage.Gibibytes.toBits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesToKilobitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibytes.toKilobits(value);
+		final double convertBack = DataStorage.Kilobits.toGibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.067,575525.617664","0.0508,436368.6772736","0.017,146028.888064" })
+	public void testConvertKnownGibibytesToKilobits(double input, double expectation) {
+		final double result = DataStorage.Gibibytes.toKilobits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibytes.toKibibits(value);
+		final double convertBack = DataStorage.Kibibits.toGibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.01999,167688.27392","0.01234,103515.42272","0.08125,681574.4" })
+	public void testConvertKnownGibibytesToKibibits(double input, double expectation) {
+		final double result = DataStorage.Gibibytes.toKibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesToMegabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibytes.toMegabits(value);
+		final double convertBack = DataStorage.Megabits.toGibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.7,6012.9542144","36.6,314391.6060672","55.55,477170.8665856" })
+	public void testConvertKnownGibibytesToMegabits(double input, double expectation) {
+		final double result = DataStorage.Gibibytes.toMegabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibytes.toMebibits(value);
+		final double convertBack = DataStorage.Mebibits.toGibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.89,64634.88","3.3,27033.6","55.55,455065.6" })
+	public void testConvertKnownGibibytesToMebibits(double input, double expectation) {
+		final double result = DataStorage.Gibibytes.toMebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesToGigabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibytes.toGigabits(value);
+		final double convertBack = DataStorage.Gigabits.toGibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5,21.47483648","812.5,6979.321856","8.1,69.5784701952" })
+	public void testConvertKnownGibibytesToGigabits(double input, double expectation) {
+		final double result = DataStorage.Gibibytes.toGigabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesToGibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibytes.toGibibits(value);
+		final double convertBack = DataStorage.Gibibits.toGibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "123.4,987.2","4.5,36.0","0.7,5.6" })
+	public void testConvertKnownGibibytesToGibibits(double input, double expectation) {
+		final double result = DataStorage.Gibibytes.toGibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesToTerabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibytes.toTerabits(value);
+		final double convertBack = DataStorage.Terabits.toGibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "508.0,4.363686772736","700.0,6.0129542144","789.0,6.777458393088" })
+	public void testConvertKnownGibibytesToTerabits(double input, double expectation) {
+		final double result = DataStorage.Gibibytes.toTerabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesToTebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibytes.toTebibits(value);
+		final double convertBack = DataStorage.Tebibits.toGibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1200.0,9.375","713.0,5.5703125","150.0,1.171875" })
+	public void testConvertKnownGibibytesToTebibits(double input, double expectation) {
+		final double result = DataStorage.Gibibytes.toTebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesToPetabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibytes.toPetabits(value);
+		final double convertBack = DataStorage.Petabits.toGibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "555500.0,4.771708665856","909000.0,7.808250544128","812500.0,6.979321856" })
+	public void testConvertKnownGibibytesToPetabits(double input, double expectation) {
+		final double result = DataStorage.Gibibytes.toPetabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesToPebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibytes.toPebibits(value);
+		final double convertBack = DataStorage.Pebibits.toGibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "508000.0,3.875732421875","909000.0,6.935119628906","1.1e+6,8.392333984375" })
+	public void testConvertKnownGibibytesToPebibits(double input, double expectation) {
+		final double result = DataStorage.Gibibytes.toPebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesToBytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibytes.toBytes(value);
+		final double convertBack = DataStorage.Bytes.toGibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.000713,765577.920512","0.00025,268435.456","0.00015,161061.2736" })
+	public void testConvertKnownGibibytesToBytes(double input, double expectation) {
+		final double result = DataStorage.Gibibytes.toBytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesToKilobytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibytes.toKilobytes(value);
+		final double convertBack = DataStorage.Kilobytes.toGibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.81,869730.87744","0.1999,214640.9906176","0.909,976031.318016" })
+	public void testConvertKnownGibibytesToKilobytes(double input, double expectation) {
+		final double result = DataStorage.Gibibytes.toKilobytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesToKibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibytes.toKibibytes(value);
+		final double convertBack = DataStorage.Kibibytes.toGibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.17,178257.92","0.25,262144.0","0.09876,103557.36576" })
+	public void testConvertKnownGibibytesToKibibytes(double input, double expectation) {
+		final double result = DataStorage.Gibibytes.toKibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesToMegabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibytes.toMegabytes(value);
+		final double convertBack = DataStorage.Megabytes.toGibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "19.99,21464.09906176","3.3,3543.3480192","42.195,45306.53626368" })
+	public void testConvertKnownGibibytesToMegabytes(double input, double expectation) {
+		final double result = DataStorage.Gibibytes.toMegabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesToMebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibytes.toMebibytes(value);
+		final double convertBack = DataStorage.Mebibytes.toGibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7,6860.8","8.1,8294.4","17.0,17408.0" })
+	public void testConvertKnownGibibytesToMebibytes(double input, double expectation) {
+		final double result = DataStorage.Gibibytes.toMebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesToGigabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibytes.toGigabytes(value);
+		final double convertBack = DataStorage.Gigabytes.toGibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.1,1.1811160064","17.0,18.253611008","19.99,21.46409906176" })
+	public void testConvertKnownGibibytesToGigabytes(double input, double expectation) {
+		final double result = DataStorage.Gibibytes.toGigabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesToTerabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibytes.toTerabytes(value);
+		final double convertBack = DataStorage.Terabytes.toGibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3660.0,3.92989507584","9090.0,9.76031318016","4500.0,4.831838208" })
+	public void testConvertKnownGibibytesToTerabytes(double input, double expectation) {
+		final double result = DataStorage.Gibibytes.toTerabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesToTebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibytes.toTebibytes(value);
+		final double convertBack = DataStorage.Tebibytes.toGibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9876.0,9.64453125","6400.0,6.25","1999.0,1.9521484375" })
+	public void testConvertKnownGibibytesToTebibytes(double input, double expectation) {
+		final double result = DataStorage.Gibibytes.toTebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesToPetabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibytes.toPetabytes(value);
+		final double convertBack = DataStorage.Petabytes.toGibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9.09e+6,9.76031318016","6.7e+6,7.1940702208","2.5e+6,2.68435456" })
+	public void testConvertKnownGibibytesToPetabytes(double input, double expectation) {
+		final double result = DataStorage.Gibibytes.toPetabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesToPebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gibibytes.toPebibytes(value);
+		final double convertBack = DataStorage.Pebibytes.toGibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7e+6,6.389617919922","1.7e+6,1.621246337891","8.1e+6,7.724761962891" })
+	public void testConvertKnownGibibytesToPebibytes(double input, double expectation) {
+		final double result = DataStorage.Gibibytes.toPebibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -183,6 +1219,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromGigabitsToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabits.toKibibits(value);
+		final double convertBack = DataStorage.Kibibits.toGigabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.1026048,100200.0","0.8,781250.0","0.012,11718.75","0.002,1953.125" })
+	public void testConvertKnownGigabitsToKibibits(double input, double expectation) {
+		final double result = DataStorage.Gigabits.toKibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromGigabitsToMegabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Gigabits.toMegabits(value);
 		final double convertBack = DataStorage.Megabits.toGigabits(convertTo);
@@ -193,90 +1243,6 @@ public class DataStorageTests {
 	@CsvSource({ "6.1,6100.0","0.961,961.0","1.2e-3,1.2" })
 	public void testConvertKnownGigabitsToMegabits(double input, double expectation) {
 		final double result = DataStorage.Gigabits.toMegabits(input);
-		assertEquals(expectation, result, 0.01);
-	}
-
-	@Property(tries = 100)
-	public void testFromGigabitsToTerabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
-		final double convertTo = DataStorage.Gigabits.toTerabits(value);
-		final double convertBack = DataStorage.Terabits.toGigabits(convertTo);
-		assertEquals(value, convertBack, 0.01);
-	}
-
-	@ParameterizedTest
-	@CsvSource({ "1200.0,1.2","90012.0,90.012","8000.0,8.0" })
-	public void testConvertKnownGigabitsToTerabits(double input, double expectation) {
-		final double result = DataStorage.Gigabits.toTerabits(input);
-		assertEquals(expectation, result, 0.01);
-	}
-
-	@Property(tries = 100)
-	public void testFromGigabitsToKilobytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
-		final double convertTo = DataStorage.Gigabits.toKilobytes(value);
-		final double convertBack = DataStorage.Kilobytes.toGigabits(convertTo);
-		assertEquals(value, convertBack, 0.01);
-	}
-
-	@ParameterizedTest
-	@CsvSource({ "1.2,150000.0","0.9,112500.0","0.001,125.0" })
-	public void testConvertKnownGigabitsToKilobytes(double input, double expectation) {
-		final double result = DataStorage.Gigabits.toKilobytes(input);
-		assertEquals(expectation, result, 0.01);
-	}
-
-	@Property(tries = 100)
-	public void testFromGigabitsToMegabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
-		final double convertTo = DataStorage.Gigabits.toMegabytes(value);
-		final double convertBack = DataStorage.Megabytes.toGigabits(convertTo);
-		assertEquals(value, convertBack, 0.01);
-	}
-
-	@ParameterizedTest
-	@CsvSource({ "0.9,112.5","1.2,150.0","80.1,10012.5" })
-	public void testConvertKnownGigabitsToMegabytes(double input, double expectation) {
-		final double result = DataStorage.Gigabits.toMegabytes(input);
-		assertEquals(expectation, result, 0.01);
-	}
-
-	@Property(tries = 100)
-	public void testFromGigabitsToGigabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
-		final double convertTo = DataStorage.Gigabits.toGigabytes(value);
-		final double convertBack = DataStorage.Gigabytes.toGigabits(convertTo);
-		assertEquals(value, convertBack, 0.01);
-	}
-
-	@ParameterizedTest
-	@CsvSource({ "99.0,12.375","123.123,15.390375","8000.9,1000.1125" })
-	public void testConvertKnownGigabitsToGigabytes(double input, double expectation) {
-		final double result = DataStorage.Gigabits.toGigabytes(input);
-		assertEquals(expectation, result, 0.01);
-	}
-
-	@Property(tries = 100)
-	public void testFromGigabitsToTerabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
-		final double convertTo = DataStorage.Gigabits.toTerabytes(value);
-		final double convertBack = DataStorage.Terabytes.toGigabits(convertTo);
-		assertEquals(value, convertBack, 0.01);
-	}
-
-	@ParameterizedTest
-	@CsvSource({ "9000.0,1.125","1234567.0,154.320875","613.0,0.076625" })
-	public void testConvertKnownGigabitsToTerabytes(double input, double expectation) {
-		final double result = DataStorage.Gigabits.toTerabytes(input);
-		assertEquals(expectation, result, 0.01);
-	}
-
-	@Property(tries = 100)
-	public void testFromGigabitsToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
-		final double convertTo = DataStorage.Gigabits.toKibibits(value);
-		final double convertBack = DataStorage.Kibibits.toGigabits(convertTo);
-		assertEquals(value, convertBack, 0.01);
-	}
-
-	@ParameterizedTest
-	@CsvSource({ "0.8,781250.0","0.012,11718.75","0.002,1953.125" })
-	public void testConvertKnownGigabitsToKibibits(double input, double expectation) {
-		final double result = DataStorage.Gigabits.toKibibits(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -295,6 +1261,230 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromGigabitsToGibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabits.toGibibits(value);
+		final double convertBack = DataStorage.Gibibits.toGigabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4.5,4.19095158577","98.76,91.97741746902","333.0,310.130417347" })
+	public void testConvertKnownGigabitsToGibibits(double input, double expectation) {
+		final double result = DataStorage.Gigabits.toGibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigabitsToTerabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabits.toTerabits(value);
+		final double convertBack = DataStorage.Terabits.toGigabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1200.0,1.2","90012.0,90.012","8000.0,8.0" })
+	public void testConvertKnownGigabitsToTerabits(double input, double expectation) {
+		final double result = DataStorage.Gigabits.toTerabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigabitsToTebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabits.toTebibits(value);
+		final double convertBack = DataStorage.Tebibits.toGigabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "600.5,0.54615157","1319.41,1.2","900.0,0.818545" })
+	public void testConvertKnownGigabitsToTebibits(double input, double expectation) {
+		final double result = DataStorage.Gigabits.toTebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigabitsToPetabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabits.toPetabits(value);
+		final double convertBack = DataStorage.Petabits.toGigabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "90000.0,0.09","1234567.0,1.234567","2.4e+6,2.4" })
+	public void testConvertKnownGigabitsToPetabits(double input, double expectation) {
+		final double result = DataStorage.Gigabits.toPetabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigabitsToPebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabits.toPebibits(value);
+		final double convertBack = DataStorage.Pebibits.toGigabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4000099.0,3.552801608","123456.0,0.109650955","1.7e+6,1.50990331349" })
+	public void testConvertKnownGigabitsToPebibits(double input, double expectation) {
+		final double result = DataStorage.Gigabits.toPebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigabitsToBytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabits.toBytes(value);
+		final double convertBack = DataStorage.Bytes.toGigabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.44e-8,1.8","0.98765,123456250.0","11.1,1.3875e+9" })
+	public void testConvertKnownGigabitsToBytes(double input, double expectation) {
+		final double result = DataStorage.Gigabits.toBytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigabitsToKilobytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabits.toKilobytes(value);
+		final double convertBack = DataStorage.Kilobytes.toGigabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.2,150000.0","0.9,112500.0","0.001,125.0" })
+	public void testConvertKnownGigabitsToKilobytes(double input, double expectation) {
+		final double result = DataStorage.Gigabits.toKilobytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigabitsToKibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabits.toKibibytes(value);
+		final double convertBack = DataStorage.Kibibytes.toGigabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5,305175.78125","3.66,446777.34375","6.4,781250.0" })
+	public void testConvertKnownGigabitsToKibibytes(double input, double expectation) {
+		final double result = DataStorage.Gigabits.toKibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigabitsToMegabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabits.toMegabytes(value);
+		final double convertBack = DataStorage.Megabytes.toGigabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.9,112.5","1.2,150.0","80.1,10012.5" })
+	public void testConvertKnownGigabitsToMegabytes(double input, double expectation) {
+		final double result = DataStorage.Gigabits.toMegabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigabitsToMebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabits.toMebibytes(value);
+		final double convertBack = DataStorage.Mebibytes.toGigabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0562037,6.7","2.3,274.181","14.8,1764.297" })
+	public void testConvertKnownGigabitsToMebibytes(double input, double expectation) {
+		final double result = DataStorage.Gigabits.toMebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigabitsToGigabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabits.toGigabytes(value);
+		final double convertBack = DataStorage.Gigabytes.toGigabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "99.0,12.375","123.123,15.390375","8000.9,1000.1125" })
+	public void testConvertKnownGigabitsToGigabytes(double input, double expectation) {
+		final double result = DataStorage.Gigabits.toGigabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigabitsToGibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabits.toGibibytes(value);
+		final double convertBack = DataStorage.Gibibytes.toGigabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "56.9,6.624032","123.0,14.3191","7730.94,900.0" })
+	public void testConvertKnownGigabitsToGibibytes(double input, double expectation) {
+		final double result = DataStorage.Gigabits.toGibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigabitsToTerabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabits.toTerabytes(value);
+		final double convertBack = DataStorage.Terabytes.toGigabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9000.0,1.125","1234567.0,154.320875","613.0,0.076625" })
+	public void testConvertKnownGigabitsToTerabytes(double input, double expectation) {
+		final double result = DataStorage.Gigabits.toTerabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigabitsToTebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabits.toTebibytes(value);
+		final double convertBack = DataStorage.Tebibytes.toGigabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7730.0,0.8787993","800.0,0.0909495","10555.3,1.2" })
+	public void testConvertKnownGigabitsToTebibytes(double input, double expectation) {
+		final double result = DataStorage.Gigabits.toTebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigabitsToPetabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabits.toPetabytes(value);
+		final double convertBack = DataStorage.Petabytes.toGigabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.6e+6,0.2","480909.5,0.0601136875","900890.0,0.11261125" })
+	public void testConvertKnownGigabitsToPetabytes(double input, double expectation) {
+		final double result = DataStorage.Gigabits.toPetabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigabitsToPebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabits.toPebibytes(value);
+		final double convertBack = DataStorage.Pebibytes.toGigabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "900890.0,0.100018882","100200300.0,11.1244680134","810648.0,0.09" })
+	public void testConvertKnownGigabitsToPebibytes(double input, double expectation) {
+		final double result = DataStorage.Gigabits.toPebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromGigabytesToBitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Gigabytes.toBits(value);
 		final double convertBack = DataStorage.Bits.toGigabytes(convertTo);
@@ -302,7 +1492,7 @@ public class DataStorageTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.004,32000000.0","0.012,96000000.0","3e-9,24.0" })
+	@CsvSource({ "0.004,32000000.0","0.012,96000000.0","3.0e-9,24.0" })
 	public void testConvertKnownGigabytesToBits(double input, double expectation) {
 		final double result = DataStorage.Gigabytes.toBits(input);
 		assertEquals(expectation, result, 0.01);
@@ -323,6 +1513,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromGigabytesToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabytes.toKibibits(value);
+		final double convertBack = DataStorage.Kibibits.toGigabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.05,390625.0","0.008,62500.0","0.00123,9609.375" })
+	public void testConvertKnownGigabytesToKibibits(double input, double expectation) {
+		final double result = DataStorage.Gigabytes.toKibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromGigabytesToMegabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Gigabytes.toMegabits(value);
 		final double convertBack = DataStorage.Megabits.toGigabytes(convertTo);
@@ -333,6 +1537,20 @@ public class DataStorageTests {
 	@CsvSource({ "0.0078,62.4","0.01,80.0","0.001234,9.872" })
 	public void testConvertKnownGigabytesToMegabits(double input, double expectation) {
 		final double result = DataStorage.Gigabytes.toMegabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigabytesToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabytes.toMebibits(value);
+		final double convertBack = DataStorage.Mebibits.toGigabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.009,68.66451","15.0,114440.9179688","5.08,38757.32421875" })
+	public void testConvertKnownGigabytesToMebibits(double input, double expectation) {
+		final double result = DataStorage.Gigabytes.toMebibits(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -351,6 +1569,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromGigabytesToGibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabytes.toGibibits(value);
+		final double convertBack = DataStorage.Gibibits.toGigabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.3,24.58691596985","5.08,37.84894943237","7.89,58.78508090973" })
+	public void testConvertKnownGigabytesToGibibits(double input, double expectation) {
+		final double result = DataStorage.Gigabytes.toGibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromGigabytesToTerabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Gigabytes.toTerabits(value);
 		final double convertBack = DataStorage.Terabits.toGigabytes(convertTo);
@@ -361,6 +1593,62 @@ public class DataStorageTests {
 	@CsvSource({ "70.0,0.56","9001.0,72.008","768123.9,6144.9912" })
 	public void testConvertKnownGigabytesToTerabits(double input, double expectation) {
 		final double result = DataStorage.Gigabytes.toTerabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigabytesToTebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabytes.toTebibits(value);
+		final double convertBack = DataStorage.Tebibits.toGigabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "713.0,5.187757778913","909.0,6.613845471293","1200.0,8.73114913702" })
+	public void testConvertKnownGigabytesToTebibits(double input, double expectation) {
+		final double result = DataStorage.Gigabytes.toTebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigabytesToPetabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabytes.toPetabits(value);
+		final double convertBack = DataStorage.Petabits.toGigabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "250000.0,2.0","366000.0,2.928","421950.0,3.3756" })
+	public void testConvertKnownGigabytesToPetabits(double input, double expectation) {
+		final double result = DataStorage.Gigabytes.toPetabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigabytesToPebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabytes.toPebibits(value);
+		final double convertBack = DataStorage.Pebibits.toGigabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "713000.0,5.06616970597","508000.0,3.609557097661","670000.0,4.760636329593" })
+	public void testConvertKnownGigabytesToPebibits(double input, double expectation) {
+		final double result = DataStorage.Gigabytes.toPebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigabytesToBytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabytes.toBytes(value);
+		final double convertBack = DataStorage.Bytes.toGigabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00012,120000.0","0.000333,333000.0","0.000508,508000.0" })
+	public void testConvertKnownGigabytesToBytes(double input, double expectation) {
+		final double result = DataStorage.Gigabytes.toBytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -379,6 +1667,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromGigabytesToKibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabytes.toKibibytes(value);
+		final double convertBack = DataStorage.Kibibytes.toGigabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.15,146484.375","0.17,166015.625","0.789,770507.8125" })
+	public void testConvertKnownGigabytesToKibibytes(double input, double expectation) {
+		final double result = DataStorage.Gigabytes.toKibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromGigabytesToMegabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Gigabytes.toMegabytes(value);
 		final double convertBack = DataStorage.Megabytes.toGigabytes(convertTo);
@@ -389,6 +1691,34 @@ public class DataStorageTests {
 	@CsvSource({ "0.9,900.0","12.0,12000.0","35.6,35600.0" })
 	public void testConvertKnownGigabytesToMegabytes(double input, double expectation) {
 		final double result = DataStorage.Gigabytes.toMegabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigabytesToMebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabytes.toMebibytes(value);
+		final double convertBack = DataStorage.Mebibytes.toGigabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5,2384.185791016","17.0,16212.46337891","8.1,7724.761962891" })
+	public void testConvertKnownGigabytesToMebibytes(double input, double expectation) {
+		final double result = DataStorage.Gigabytes.toMebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigabytesToGibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabytes.toGibibytes(value);
+		final double convertBack = DataStorage.Gibibytes.toGigabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "812.5,756.6995918751","55.55,51.73496901989","90.9,84.65722203255" })
+	public void testConvertKnownGigabytesToGibibytes(double input, double expectation) {
+		final double result = DataStorage.Gigabytes.toGibibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -407,30 +1737,44 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
-	public void testFromGigabytesToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
-		final double convertTo = DataStorage.Gigabytes.toKibibits(value);
-		final double convertBack = DataStorage.Kibibits.toGigabytes(convertTo);
+	public void testFromGigabytesToTebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabytes.toTebibytes(value);
+		final double convertBack = DataStorage.Tebibytes.toGigabytes(convertTo);
 		assertEquals(value, convertBack, 0.01);
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.05,390625.0","0.008,62500.0","0.00123,9609.375" })
-	public void testConvertKnownGigabytesToKibibits(double input, double expectation) {
-		final double result = DataStorage.Gigabytes.toKibibits(input);
+	@CsvSource({ "7000.0,6.36646291241","3330.0,3.028617356904","4219.5,3.837612894131" })
+	public void testConvertKnownGigabytesToTebibytes(double input, double expectation) {
+		final double result = DataStorage.Gigabytes.toTebibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
-	public void testFromGigabytesToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
-		final double convertTo = DataStorage.Gigabytes.toMebibits(value);
-		final double convertBack = DataStorage.Mebibits.toGigabytes(convertTo);
+	public void testFromGigabytesToPetabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabytes.toPetabytes(value);
+		final double convertBack = DataStorage.Petabytes.toGigabytes(convertTo);
 		assertEquals(value, convertBack, 0.01);
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.009,68.66451","1.2,9155.268","19.2,146484.288" })
-	public void testConvertKnownGigabytesToMebibits(double input, double expectation) {
-		final double result = DataStorage.Gigabytes.toMebibits(input);
+	@CsvSource({ "3.3e+6,3.3","1.5e+6,1.5","1.7e+6,1.7" })
+	public void testConvertKnownGigabytesToPetabytes(double input, double expectation) {
+		final double result = DataStorage.Gigabytes.toPetabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigabytesToPebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Gigabytes.toPebibytes(value);
+		final double convertBack = DataStorage.Pebibytes.toGigabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.555e+6,4.933831121434","3.3e+6,2.93098878501","7.0e+6,6.217248937901" })
+	public void testConvertKnownGigabytesToPebibytes(double input, double expectation) {
+		final double result = DataStorage.Gigabytes.toPebibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -477,6 +1821,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromKibibitsToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibits.toMebibits(value);
+		final double convertBack = DataStorage.Mebibits.toKibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "454.4,0.44375","90.1,0.08798828","2969.6,2.9" })
+	public void testConvertKnownKibibitsToMebibits(double input, double expectation) {
+		final double result = DataStorage.Kibibits.toMebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromKibibitsToGigabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Kibibits.toGigabits(value);
 		final double convertBack = DataStorage.Gigabits.toKibibits(convertTo);
@@ -487,6 +1845,20 @@ public class DataStorageTests {
 	@CsvSource({ "123456.0,0.126418944","8000000.0,8.192","1276876.0,1.307521024" })
 	public void testConvertKnownKibibitsToGigabits(double input, double expectation) {
 		final double result = DataStorage.Kibibits.toGigabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibitsToGibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibits.toGibibits(value);
+		final double convertBack = DataStorage.Gibibits.toKibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "900900.0,0.859165192","838861.0,0.8","1020304.0,0.9730377197" })
+	public void testConvertKnownKibibitsToGibibits(double input, double expectation) {
+		final double result = DataStorage.Kibibits.toGibibits(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -505,6 +1877,62 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromKibibitsToTebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibits.toTebibits(value);
+		final double convertBack = DataStorage.Tebibits.toKibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "23456789.0,0.021845837124","9.6637e+7,0.09","123456789.0,0.114978094585" })
+	public void testConvertKnownKibibitsToTebibits(double input, double expectation) {
+		final double result = DataStorage.Kibibits.toTebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibitsToPetabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibits.toPetabits(value);
+		final double convertBack = DataStorage.Petabits.toKibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "100200300400.0,0.1026051076096","9988776.0,1.02285066e-5","986190828767.0,1.00985940865741" })
+	public void testConvertKnownKibibitsToPetabits(double input, double expectation) {
+		final double result = DataStorage.Kibibits.toPetabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibitsToPebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibits.toPebibits(value);
+		final double convertBack = DataStorage.Pebibits.toKibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "986190828767.0,0.896935333700643","50090010.0,4.555659871e-5","123490087657.0,0.112313580445516" })
+	public void testConvertKnownKibibitsToPebibits(double input, double expectation) {
+		final double result = DataStorage.Kibibits.toPebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibitsToBytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibits.toBytes(value);
+		final double convertBack = DataStorage.Bytes.toKibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "900.0,115200.0","8.9,1139.2","1.6,204.8" })
+	public void testConvertKnownKibibitsToBytes(double input, double expectation) {
+		final double result = DataStorage.Kibibits.toBytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromKibibitsToKilobytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Kibibits.toKilobytes(value);
 		final double convertBack = DataStorage.Kilobytes.toKibibits(convertTo);
@@ -515,6 +1943,20 @@ public class DataStorageTests {
 	@CsvSource({ "919.0,117.632","77.4,9.9072","109.109,13.965952" })
 	public void testConvertKnownKibibitsToKilobytes(double input, double expectation) {
 		final double result = DataStorage.Kibibits.toKilobytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibitsToKibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibits.toKibibytes(value);
+		final double convertBack = DataStorage.Kibibytes.toKibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "90.12,11.265","45.6,5.7","900.0,112.5" })
+	public void testConvertKnownKibibitsToKibibytes(double input, double expectation) {
+		final double result = DataStorage.Kibibits.toKibibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -533,6 +1975,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromKibibitsToMebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibits.toMebibytes(value);
+		final double convertBack = DataStorage.Mebibytes.toKibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "900.0,0.109863","500.9,0.06114502","8000.8,0.976660156" })
+	public void testConvertKnownKibibitsToMebibytes(double input, double expectation) {
+		final double result = DataStorage.Kibibits.toMebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromKibibitsToGigabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Kibibits.toGigabytes(value);
 		final double convertBack = DataStorage.Gigabytes.toKibibits(convertTo);
@@ -540,9 +1996,23 @@ public class DataStorageTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "12345678.0,1.580347926","8e12,1024000.00","1.2e5,0.01536" })
+	@CsvSource({ "12345678.0,1.580347926","8.0e12,1024000.00","1.2e5,0.01536" })
 	public void testConvertKnownKibibitsToGigabytes(double input, double expectation) {
 		final double result = DataStorage.Kibibits.toGigabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibitsToGibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibits.toGibibytes(value);
+		final double convertBack = DataStorage.Gibibytes.toKibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "900000.0,0.107288361","5.872e+6,0.7","1234567.0,0.147171855" })
+	public void testConvertKnownKibibitsToGibibytes(double input, double expectation) {
+		final double result = DataStorage.Kibibits.toGibibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -554,23 +2024,345 @@ public class DataStorageTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "120000000.0,0.01536","88e12,11264.0","9000000.0,0.001152" })
+	@CsvSource({ "120000000.0,0.01536","88.0e12,11264.0","9000000.0,0.001152" })
 	public void testConvertKnownKibibitsToTerabytes(double input, double expectation) {
 		final double result = DataStorage.Kibibits.toTerabytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
-	public void testFromKibibitsToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
-		final double convertTo = DataStorage.Kibibits.toMebibits(value);
-		final double convertBack = DataStorage.Mebibits.toKibibits(convertTo);
+	public void testFromKibibitsToTebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibits.toTebibytes(value);
+		final double convertBack = DataStorage.Tebibytes.toKibibits(convertTo);
 		assertEquals(value, convertBack, 0.01);
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "600.0,0.5859375","12345.0,12.055664","101.0,0.0986328" })
-	public void testConvertKnownKibibitsToMebibits(double input, double expectation) {
-		final double result = DataStorage.Kibibits.toMebibits(input);
+	@CsvSource({ "90000000.0,0.010477378964","77309411.0,0.009","123456.0,1.437217e-5" })
+	public void testConvertKnownKibibitsToTebibytes(double input, double expectation) {
+		final double result = DataStorage.Kibibits.toTebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibitsToPetabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibits.toPetabytes(value);
+		final double convertBack = DataStorage.Petabytes.toKibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "900080007000.0,0.115210240896","90001000888.0,0.011520128113664","5.08e+13,6.5024" })
+	public void testConvertKnownKibibitsToPetabytes(double input, double expectation) {
+		final double result = DataStorage.Kibibits.toPetabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibitsToPebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibits.toPebibytes(value);
+		final double convertBack = DataStorage.Pebibytes.toKibibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "90001000888.0,0.010231929182737","7.036874e+9,0.0008","5679183278655678.0,645.6483877918433336" })
+	public void testConvertKnownKibibitsToPebibytes(double input, double expectation) {
+		final double result = DataStorage.Kibibits.toPebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesToBitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibytes.toBits(value);
+		final double convertBack = DataStorage.Bits.toKibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "12.0,98304.0","15.0,122880.0","1.1,9011.2" })
+	public void testConvertKnownKibibytesToBits(double input, double expectation) {
+		final double result = DataStorage.Kibibytes.toBits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesToKilobitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibytes.toKilobits(value);
+		final double convertBack = DataStorage.Kilobits.toKibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "333.0,2727.936","36.6,299.8272","150.0,1228.8" })
+	public void testConvertKnownKibibytesToKilobits(double input, double expectation) {
+		final double result = DataStorage.Kibibytes.toKilobits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibytes.toKibibits(value);
+		final double convertBack = DataStorage.Kibibits.toKibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "12.0,96.0","8.1,64.8","150.0,1200.0" })
+	public void testConvertKnownKibibytesToKibibits(double input, double expectation) {
+		final double result = DataStorage.Kibibytes.toKibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesToMegabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibytes.toMegabits(value);
+		final double convertBack = DataStorage.Megabits.toKibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1100.0,9.0112","450.0,3.6864","640.0,5.24288" })
+	public void testConvertKnownKibibytesToMegabits(double input, double expectation) {
+		final double result = DataStorage.Kibibytes.toMegabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibytes.toMebibits(value);
+		final double convertBack = DataStorage.Mebibits.toKibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "508.0,3.96875","450.0,3.515625","199.9,1.56171875" })
+	public void testConvertKnownKibibytesToMebibits(double input, double expectation) {
+		final double result = DataStorage.Kibibytes.toMebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesToGigabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibytes.toGigabits(value);
+		final double convertBack = DataStorage.Gigabits.toKibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "150000.0,1.2288","250000.0,2.048","330000.0,2.70336" })
+	public void testConvertKnownKibibytesToGigabits(double input, double expectation) {
+		final double result = DataStorage.Kibibytes.toGigabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesToGibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibytes.toGibibits(value);
+		final double convertBack = DataStorage.Gibibits.toKibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "450000.0,3.433227539063","150000.0,1.144409179688","1.234e+6,9.414672851563" })
+	public void testConvertKnownKibibytesToGibibits(double input, double expectation) {
+		final double result = DataStorage.Kibibytes.toGibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesToTerabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibytes.toTerabits(value);
+		final double convertBack = DataStorage.Terabits.toKibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9.876e+8,8.0904192","3.33e+8,2.727936","3.3e+8,2.70336" })
+	public void testConvertKnownKibibytesToTerabits(double input, double expectation) {
+		final double result = DataStorage.Kibibytes.toTerabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesToTebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibytes.toTebibits(value);
+		final double convertBack = DataStorage.Tebibits.toKibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.7e+8,1.266598701477","6.7e+8,4.991888999939","1.234e+9,9.194016456604" })
+	public void testConvertKnownKibibytesToTebibits(double input, double expectation) {
+		final double result = DataStorage.Kibibytes.toTebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesToPetabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibytes.toPetabits(value);
+		final double convertBack = DataStorage.Petabits.toKibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "421950000000.0,3.4566144","6.7e+11,5.48864","9.09e+11,7.446528" })
+	public void testConvertKnownKibibytesToPetabits(double input, double expectation) {
+		final double result = DataStorage.Kibibytes.toPetabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesToPebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibytes.toPebibits(value);
+		final double convertBack = DataStorage.Pebibits.toKibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.1e+11,5.893525667489","7.0e+11,5.093170329928","2.5e+11,1.818989403546" })
+	public void testConvertKnownKibibytesToPebibits(double input, double expectation) {
+		final double result = DataStorage.Kibibytes.toPebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesToBytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibytes.toBytes(value);
+		final double convertBack = DataStorage.Bytes.toKibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "19.99,20469.76","12.0,12288.0","98.76,101130.24" })
+	public void testConvertKnownKibibytesToBytes(double input, double expectation) {
+		final double result = DataStorage.Kibibytes.toBytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesToKilobytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibytes.toKilobytes(value);
+		final double convertBack = DataStorage.Kilobytes.toKibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.0,7.168","64.0,65.536","333.0,340.992" })
+	public void testConvertKnownKibibytesToKilobytes(double input, double expectation) {
+		final double result = DataStorage.Kibibytes.toKilobytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesToMegabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibytes.toMegabytes(value);
+		final double convertBack = DataStorage.Megabytes.toKibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5555.0,5.68832","4500.0,4.608","987.6,1.0113024" })
+	public void testConvertKnownKibibytesToMegabytes(double input, double expectation) {
+		final double result = DataStorage.Kibibytes.toMegabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesToMebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibytes.toMebibytes(value);
+		final double convertBack = DataStorage.Mebibytes.toKibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3300.0,3.22265625","7000.0,6.8359375","1700.0,1.66015625" })
+	public void testConvertKnownKibibytesToMebibytes(double input, double expectation) {
+		final double result = DataStorage.Kibibytes.toMebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesToGigabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibytes.toGigabytes(value);
+		final double convertBack = DataStorage.Gigabytes.toKibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.33e+6,3.40992","5.555e+6,5.68832","7.89e+6,8.07936" })
+	public void testConvertKnownKibibytesToGigabytes(double input, double expectation) {
+		final double result = DataStorage.Kibibytes.toGigabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesToGibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibytes.toGibibytes(value);
+		final double convertBack = DataStorage.Gibibytes.toKibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.0e+6,6.675720214844","9.09e+6,8.668899536133","4219500.0,4.024028778076" })
+	public void testConvertKnownKibibytesToGibibytes(double input, double expectation) {
+		final double result = DataStorage.Kibibytes.toGibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesToTerabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibytes.toTerabytes(value);
+		final double convertBack = DataStorage.Terabytes.toKibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.7e+9,1.7408","9.876e+8,1.0113024","1.234e+9,1.263616" })
+	public void testConvertKnownKibibytesToTerabytes(double input, double expectation) {
+		final double result = DataStorage.Kibibytes.toTerabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesToTebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibytes.toTebibytes(value);
+		final double convertBack = DataStorage.Tebibytes.toKibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.4e+9,5.960464477539","4219500000.0,3.92971560359","3.33e+9,3.10130417347" })
+	public void testConvertKnownKibibytesToTebibytes(double input, double expectation) {
+		final double result = DataStorage.Kibibytes.toTebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesToPetabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibytes.toPetabytes(value);
+		final double convertBack = DataStorage.Petabytes.toKibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.08e+12,5.20192","2.5e+12,2.56","1.5e+12,1.536" })
+	public void testConvertKnownKibibytesToPetabytes(double input, double expectation) {
+		final double result = DataStorage.Kibibytes.toPetabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesToPebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kibibytes.toPebibytes(value);
+		final double convertBack = DataStorage.Pebibytes.toKibibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9.09e+12,8.267306839116","3.3e+12,3.001332515851","7.0e+12,6.36646291241" })
+	public void testConvertKnownKibibytesToPebibytes(double input, double expectation) {
+		final double result = DataStorage.Kibibytes.toPebibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -589,6 +2381,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromKilobitsToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobits.toKibibits(value);
+		final double convertBack = DataStorage.Kibibits.toKilobits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.0,5.85938","0.9,0.878906","1.23,1.201172" })
+	public void testConvertKnownKilobitsToKibibits(double input, double expectation) {
+		final double result = DataStorage.Kilobits.toKibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromKilobitsToMegabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Kilobits.toMegabits(value);
 		final double convertBack = DataStorage.Megabits.toKilobits(convertTo);
@@ -599,6 +2405,20 @@ public class DataStorageTests {
 	@CsvSource({ "900.0,0.9","12345.0,12.345","9988.0,9.988" })
 	public void testConvertKnownKilobitsToMegabits(double input, double expectation) {
 		final double result = DataStorage.Kilobits.toMegabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilobitsToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobits.toMebibits(value);
+		final double convertBack = DataStorage.Mebibits.toKilobits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1234.0,1.176834","943.718,0.9","80.0,0.0762939" })
+	public void testConvertKnownKilobitsToMebibits(double input, double expectation) {
+		final double result = DataStorage.Kilobits.toMebibits(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -617,6 +2437,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromKilobitsToGibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobits.toGibibits(value);
+		final double convertBack = DataStorage.Gibibits.toKilobits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "128849.0,0.12","800900.0,0.74589625","837.5186227,0.00078" })
+	public void testConvertKnownKilobitsToGibibits(double input, double expectation) {
+		final double result = DataStorage.Kilobits.toGibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromKilobitsToTerabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Kilobits.toTerabits(value);
 		final double convertBack = DataStorage.Terabits.toKilobits(convertTo);
@@ -627,6 +2461,62 @@ public class DataStorageTests {
 	@CsvSource({ "191987578.0,0.191987578","9010081903.0,9.010081903","123456789.0,0.123456789" })
 	public void testConvertKnownKilobitsToTerabits(double input, double expectation) {
 		final double result = DataStorage.Kilobits.toTerabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilobitsToTebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobits.toTebibits(value);
+		final double convertBack = DataStorage.Tebibits.toKilobits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "989560.465,0.0009","123456789.123,0.1122832956052662","135679735.0,0.1234" })
+	public void testConvertKnownKilobitsToTebibits(double input, double expectation) {
+		final double result = DataStorage.Kilobits.toTebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilobitsToPetabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobits.toPetabits(value);
+		final double convertBack = DataStorage.Petabits.toKilobits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "900800700600.0,0.9008007006","12345678900.0,0.0123456789","90000000.0,0.00009" })
+	public void testConvertKnownKilobitsToPetabits(double input, double expectation) {
+		final double result = DataStorage.Kilobits.toPetabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilobitsToPebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobits.toPebibits(value);
+		final double convertBack = DataStorage.Pebibits.toKilobits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "900900900900.0,0.800160738467784","100000999001.0,0.0888187292611423","50090060.0,4.448891033e-5" })
+	public void testConvertKnownKilobitsToPebibits(double input, double expectation) {
+		final double result = DataStorage.Kilobits.toPebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilobitsToBytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobits.toBytes(value);
+		final double convertBack = DataStorage.Bytes.toKilobits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.0,1000.0","0.9,112.5","77.9,9737.5" })
+	public void testConvertKnownKilobitsToBytes(double input, double expectation) {
+		final double result = DataStorage.Kilobits.toBytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -645,6 +2535,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromKilobitsToKibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobits.toKibibytes(value);
+		final double convertBack = DataStorage.Kibibytes.toKilobits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "100.0,12.207","1.2,0.146484","7.3728,0.9" })
+	public void testConvertKnownKilobitsToKibibytes(double input, double expectation) {
+		final double result = DataStorage.Kilobits.toKibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromKilobitsToMegabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Kilobits.toMegabytes(value);
 		final double convertBack = DataStorage.Megabytes.toKilobits(convertTo);
@@ -655,6 +2559,20 @@ public class DataStorageTests {
 	@CsvSource({ "123456.0,15.432","998877.0,124.859625","10090.0,1.26125" })
 	public void testConvertKnownKilobitsToMegabytes(double input, double expectation) {
 		final double result = DataStorage.Kilobits.toMegabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilobitsToMebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobits.toMebibytes(value);
+		final double convertBack = DataStorage.Mebibytes.toKilobits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "600.6,0.071597099","6710.89,0.8","24327.0,2.9" })
+	public void testConvertKnownKilobitsToMebibytes(double input, double expectation) {
+		final double result = DataStorage.Kilobits.toMebibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -673,6 +2591,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromKilobitsToGibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobits.toGibibytes(value);
+		final double convertBack = DataStorage.Gibibytes.toKilobits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "24326.0,0.00283191910","687194.8,0.08","60009.0,0.006985967" })
+	public void testConvertKnownKilobitsToGibibytes(double input, double expectation) {
+		final double result = DataStorage.Kilobits.toGibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromKilobitsToTerabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Kilobits.toTerabytes(value);
 		final double convertBack = DataStorage.Terabytes.toKilobits(convertTo);
@@ -687,30 +2619,44 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
-	public void testFromKilobitsToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
-		final double convertTo = DataStorage.Kilobits.toKibibits(value);
-		final double convertBack = DataStorage.Kibibits.toKilobits(convertTo);
+	public void testFromKilobitsToTebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobits.toTebibytes(value);
+		final double convertBack = DataStorage.Tebibytes.toKilobits(convertTo);
 		assertEquals(value, convertBack, 0.01);
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "89.1,87.01172","7.1,6.93359","438.0,427.734" })
-	public void testConvertKnownKilobitsToKibibits(double input, double expectation) {
-		final double result = DataStorage.Kilobits.toKibibits(input);
+	@CsvSource({ "79164837.0,0.009","900000000.0,0.102318153949","8796093.0,0.001" })
+	public void testConvertKnownKilobitsToTebibytes(double input, double expectation) {
+		final double result = DataStorage.Kilobits.toTebibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
-	public void testFromKilobitsToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
-		final double convertTo = DataStorage.Kilobits.toMebibits(value);
-		final double convertBack = DataStorage.Mebibits.toKilobits(convertTo);
+	public void testFromKilobitsToPetabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobits.toPetabytes(value);
+		final double convertBack = DataStorage.Petabytes.toKilobits(convertTo);
 		assertEquals(value, convertBack, 0.01);
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "77790.0,74.186325","123456.0,117.736816","23972.0,22.861481" })
-	public void testConvertKnownKilobitsToMebibits(double input, double expectation) {
-		final double result = DataStorage.Kilobits.toMebibits(input);
+	@CsvSource({ "100900700800.0,0.0126125876","7920000000.0,0.00099","112233445566.0,0.01402918069575" })
+	public void testConvertKnownKilobitsToPetabytes(double input, double expectation) {
+		final double result = DataStorage.Kilobits.toPetabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilobitsToPebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobits.toPebibytes(value);
+		final double convertBack = DataStorage.Pebibytes.toKilobits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.0e+13,7.771561172376","1.999e+13,2.219335826226","2.5e+13,2.775557561563" })
+	public void testConvertKnownKilobitsToPebibytes(double input, double expectation) {
+		final double result = DataStorage.Kilobits.toPebibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -743,6 +2689,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromKilobytesToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobytes.toKibibits(value);
+		final double convertBack = DataStorage.Kibibits.toKilobytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.009,0.0703125","6.0e+3,46875.0","1.23,9.609375" })
+	public void testConvertKnownKilobytesToKibibits(double input, double expectation) {
+		final double result = DataStorage.Kilobytes.toKibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromKilobytesToMegabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Kilobytes.toMegabits(value);
 		final double convertBack = DataStorage.Megabits.toKilobytes(convertTo);
@@ -753,6 +2713,20 @@ public class DataStorageTests {
 	@CsvSource({ "88.1,0.7048","7.1,0.0568","12.8,0.1024" })
 	public void testConvertKnownKilobytesToMegabits(double input, double expectation) {
 		final double result = DataStorage.Kilobytes.toMegabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilobytesToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobytes.toMebibits(value);
+		final double convertBack = DataStorage.Mebibits.toKilobytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "70.0,0.534058","9.0,0.0686646","10022.0,76.461792" })
+	public void testConvertKnownKilobytesToMebibits(double input, double expectation) {
+		final double result = DataStorage.Kilobytes.toMebibits(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -771,6 +2745,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromKilobytesToGibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobytes.toGibibits(value);
+		final double convertBack = DataStorage.Gibibits.toKilobytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "812500.0,6.053596735001","987600.0,7.358193397522","250000.0,1.862645149231" })
+	public void testConvertKnownKilobytesToGibibits(double input, double expectation) {
+		final double result = DataStorage.Kilobytes.toGibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromKilobytesToTerabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Kilobytes.toTerabits(value);
 		final double convertBack = DataStorage.Terabits.toKilobytes(convertTo);
@@ -781,6 +2769,76 @@ public class DataStorageTests {
 	@CsvSource({ "9009000.0,0.072072","7.2e9,57.6","100100100900.0,800.8008072" })
 	public void testConvertKnownKilobytesToTerabits(double input, double expectation) {
 		final double result = DataStorage.Kilobytes.toTerabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilobytesToTebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobytes.toTebibits(value);
+		final double convertBack = DataStorage.Tebibits.toKilobytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9.876e+8,7.185735739768","7.13e+8,5.187757778913","1.2e+9,8.73114913702" })
+	public void testConvertKnownKilobytesToTebibits(double input, double expectation) {
+		final double result = DataStorage.Kilobytes.toTebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilobytesToPetabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobytes.toPetabits(value);
+		final double convertBack = DataStorage.Petabits.toKilobytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5e+11,2.0","3.33e+11,2.664","8.1e+11,6.48" })
+	public void testConvertKnownKilobytesToPetabits(double input, double expectation) {
+		final double result = DataStorage.Kilobytes.toPetabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilobytesToPebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobytes.toPebibits(value);
+		final double convertBack = DataStorage.Pebibits.toKilobytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9.09e+11,6.458833468059","3.66e+11,2.600586412882","9.876e+11,7.017320058367" })
+	public void testConvertKnownKilobytesToPebibits(double input, double expectation) {
+		final double result = DataStorage.Kilobytes.toPebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilobytesToBytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobytes.toBytes(value);
+		final double convertBack = DataStorage.Bytes.toKilobytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "64.0,64000.0","812.5,812500.0","36.6,36600.0" })
+	public void testConvertKnownKilobytesToBytes(double input, double expectation) {
+		final double result = DataStorage.Kilobytes.toBytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilobytesToKibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobytes.toKibibytes(value);
+		final double convertBack = DataStorage.Kibibytes.toKilobytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "71.3,69.62890625","123.4,120.5078125","8.1,7.91015625" })
+	public void testConvertKnownKilobytesToKibibytes(double input, double expectation) {
+		final double result = DataStorage.Kilobytes.toKibibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -799,6 +2857,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromKilobytesToMebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobytes.toMebibytes(value);
+		final double convertBack = DataStorage.Mebibytes.toKilobytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1100.0,1.049041748047","3660.0,3.490447998047","1700.0,1.621246337891" })
+	public void testConvertKnownKilobytesToMebibytes(double input, double expectation) {
+		final double result = DataStorage.Kilobytes.toMebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromKilobytesToGigabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Kilobytes.toGigabytes(value);
 		final double convertBack = DataStorage.Gigabytes.toKilobytes(convertTo);
@@ -813,6 +2885,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromKilobytesToGibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobytes.toGibibytes(value);
+		final double convertBack = DataStorage.Gibibytes.toKilobytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7e+6,6.239861249924","3.33e+6,3.10130417347","5.08e+6,4.731118679047" })
+	public void testConvertKnownKilobytesToGibibytes(double input, double expectation) {
+		final double result = DataStorage.Kilobytes.toGibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromKilobytesToTerabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Kilobytes.toTerabytes(value);
 		final double convertBack = DataStorage.Terabytes.toKilobytes(convertTo);
@@ -820,37 +2906,51 @@ public class DataStorageTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.9,9e-10","140000000.0,0.14","7.0,7e-9" })
+	@CsvSource({ "0.9,9.0e-10","140000000.0,0.14","7.0,7.0e-9" })
 	public void testConvertKnownKilobytesToTerabytes(double input, double expectation) {
 		final double result = DataStorage.Kilobytes.toTerabytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
-	public void testFromKilobytesToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
-		final double convertTo = DataStorage.Kilobytes.toKibibits(value);
-		final double convertBack = DataStorage.Kibibits.toKilobytes(convertTo);
+	public void testFromKilobytesToTebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobytes.toTebibytes(value);
+		final double convertBack = DataStorage.Tebibytes.toKilobytes(convertTo);
 		assertEquals(value, convertBack, 0.01);
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.009,0.0703125","6e+3,46875.0","1.23,9.609375" })
-	public void testConvertKnownKilobytesToKibibits(double input, double expectation) {
-		final double result = DataStorage.Kilobytes.toKibibits(input);
+	@CsvSource({ "3.33e+9,3.028617356904","4.5e+9,4.092726157978","1.2e+9,1.091393642128" })
+	public void testConvertKnownKilobytesToTebibytes(double input, double expectation) {
+		final double result = DataStorage.Kilobytes.toTebibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
-	public void testFromKilobytesToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
-		final double convertTo = DataStorage.Kilobytes.toMebibits(value);
-		final double convertBack = DataStorage.Mebibits.toKilobytes(convertTo);
+	public void testFromKilobytesToPetabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobytes.toPetabytes(value);
+		final double convertBack = DataStorage.Petabytes.toKilobytes(convertTo);
 		assertEquals(value, convertBack, 0.01);
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "70.0,0.534058","9.0,0.0686646","10022.0,76.461792" })
-	public void testConvertKnownKilobytesToMebibits(double input, double expectation) {
-		final double result = DataStorage.Kilobytes.toMebibits(input);
+	@CsvSource({ "8.1e+12,8.1","2.5e+12,2.5","8.125e+12,8.125" })
+	public void testConvertKnownKilobytesToPetabytes(double input, double expectation) {
+		final double result = DataStorage.Kilobytes.toPetabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilobytesToPebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Kilobytes.toPebibytes(value);
+		final double convertBack = DataStorage.Pebibytes.toKilobytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.234e+12,1.09601216991","5.08e+12,4.511946372077","8.1e+12,7.194245199571" })
+	public void testConvertKnownKilobytesToPebibytes(double input, double expectation) {
+		final double result = DataStorage.Kilobytes.toPebibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -883,6 +2983,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromMebibitsToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibits.toKibibits(value);
+		final double convertBack = DataStorage.Kibibits.toMebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.9,921.6","67.1,68710.4","7.625977,7809.0" })
+	public void testConvertKnownMebibitsToKibibits(double input, double expectation) {
+		final double result = DataStorage.Mebibits.toKibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromMebibitsToMegabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Mebibits.toMegabits(value);
 		final double convertBack = DataStorage.Megabits.toMebibits(convertTo);
@@ -911,6 +3025,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromMebibitsToGibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibits.toGibibits(value);
+		final double convertBack = DataStorage.Gibibits.toMebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7270.4,7.1","800.0,0.78125","9318.4,9.1" })
+	public void testConvertKnownMebibitsToGibibits(double input, double expectation) {
+		final double result = DataStorage.Mebibits.toGibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromMebibitsToTerabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Mebibits.toTerabits(value);
 		final double convertBack = DataStorage.Terabits.toMebibits(convertTo);
@@ -921,6 +3049,62 @@ public class DataStorageTests {
 	@CsvSource({ "100009.0,0.104867037","9876543.0,10.35630595","1000900.0,1.049519718" })
 	public void testConvertKnownMebibitsToTerabits(double input, double expectation) {
 		final double result = DataStorage.Mebibits.toTerabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibitsToTebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibits.toTebibits(value);
+		final double convertBack = DataStorage.Tebibits.toMebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "943718.0,0.9","900100.0,0.858402252","1234567.0,1.17737484" })
+	public void testConvertKnownMebibitsToTebibits(double input, double expectation) {
+		final double result = DataStorage.Mebibits.toTebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibitsToPetabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibits.toPetabits(value);
+		final double convertBack = DataStorage.Petabits.toMebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "900100900.0,0.943824201318","8583068.8,0.009","5.555e+9,5.82483968" })
+	public void testConvertKnownMebibitsToPetabits(double input, double expectation) {
+		final double result = DataStorage.Mebibits.toPetabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibitsToPebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibits.toPebibits(value);
+		final double convertBack = DataStorage.Pebibits.toMebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "900100900.0,0.838284287602","8589934.6,0.008","98765432.0,0.091982476413" })
+	public void testConvertKnownMebibitsToPebibits(double input, double expectation) {
+		final double result = DataStorage.Mebibits.toPebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibitsToBytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibits.toBytes(value);
+		final double convertBack = DataStorage.Bytes.toMebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.87332153,900900.0","5.08,665845.76","0.9876,129446.7072" })
+	public void testConvertKnownMebibitsToBytes(double input, double expectation) {
+		final double result = DataStorage.Mebibits.toBytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -939,6 +3123,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromMebibitsToKibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibits.toKibibytes(value);
+		final double convertBack = DataStorage.Kibibytes.toMebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.2,153.6","0.8,102.4","109.0,13952.0" })
+	public void testConvertKnownMebibitsToKibibytes(double input, double expectation) {
+		final double result = DataStorage.Mebibits.toKibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromMebibitsToMegabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Mebibits.toMegabytes(value);
 		final double convertBack = DataStorage.Megabytes.toMebibits(convertTo);
@@ -949,6 +3147,20 @@ public class DataStorageTests {
 	@CsvSource({ "109.0,14.2868","55.67,7.2967782","45678.0,5987.1068" })
 	public void testConvertKnownMebibitsToMegabytes(double input, double expectation) {
 		final double result = DataStorage.Mebibits.toMegabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibitsToMebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibits.toMebibytes(value);
+		final double convertBack = DataStorage.Mebibytes.toMebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "109.0,13.625","8001.0,1000.125","123.456,15.432" })
+	public void testConvertKnownMebibitsToMebibytes(double input, double expectation) {
+		final double result = DataStorage.Mebibits.toMebibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -967,6 +3179,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromMebibitsToGibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibits.toGibibytes(value);
+		final double convertBack = DataStorage.Gibibytes.toMebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9000.0,1.098633","49152.0,6.0","80123.0,9.7806396" })
+	public void testConvertKnownMebibitsToGibibytes(double input, double expectation) {
+		final double result = DataStorage.Mebibits.toGibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromMebibitsToTerabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Mebibits.toTerabytes(value);
 		final double convertBack = DataStorage.Terabytes.toMebibits(convertTo);
@@ -981,16 +3207,338 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
-	public void testFromMebibitsToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
-		final double convertTo = DataStorage.Mebibits.toKibibits(value);
-		final double convertBack = DataStorage.Kibibits.toMebibits(convertTo);
+	public void testFromMebibitsToTebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibits.toTebibytes(value);
+		final double convertBack = DataStorage.Tebibytes.toMebibits(convertTo);
 		assertEquals(value, convertBack, 0.01);
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "5.0,5120.0","1234.56,1264189.44","505.0,517120.0" })
-	public void testConvertKnownMebibitsToKibibits(double input, double expectation) {
-		final double result = DataStorage.Mebibits.toKibibits(input);
+	@CsvSource({ "754974.7,0.09","910839.1,0.10858048201","11223344.0,1.3379268646" })
+	public void testConvertKnownMebibitsToTebibytes(double input, double expectation) {
+		final double result = DataStorage.Mebibits.toTebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibitsToPetabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibits.toPetabytes(value);
+		final double convertBack = DataStorage.Petabytes.toMebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "68664551.0,0.009","12345678.9,0.001618172824781","7.6294e+7,0.01" })
+	public void testConvertKnownMebibitsToPetabytes(double input, double expectation) {
+		final double result = DataStorage.Mebibits.toPetabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibitsToPebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibits.toPebibytes(value);
+		final double convertBack = DataStorage.Pebibytes.toMebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1009009987.0,0.1174642223632","999888777.0,0.116402373766","1.718e+9,0.2" })
+	public void testConvertKnownMebibitsToPebibytes(double input, double expectation) {
+		final double result = DataStorage.Mebibits.toPebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesToBitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibytes.toBits(value);
+		final double convertBack = DataStorage.Bits.toMebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.033,276824.064","0.0909,762524.4672","0.09876,828458.92608" })
+	public void testConvertKnownMebibytesToBits(double input, double expectation) {
+		final double result = DataStorage.Mebibytes.toBits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesToKilobitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibytes.toKilobits(value);
+		final double convertBack = DataStorage.Kilobits.toMebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "55.55,465987.1744","12.34,103515.42272","71.3,598107.7504" })
+	public void testConvertKnownMebibytesToKilobits(double input, double expectation) {
+		final double result = DataStorage.Mebibytes.toKilobits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibytes.toKibibits(value);
+		final double convertBack = DataStorage.Kibibits.toMebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "90.9,744652.8","55.55,455065.6","19.99,163758.08" })
+	public void testConvertKnownMebibytesToKibibits(double input, double expectation) {
+		final double result = DataStorage.Mebibytes.toKibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesToMegabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibytes.toMegabits(value);
+		final double convertBack = DataStorage.Megabits.toMebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.1,67.9477248","90.9,762.5244672","98.76,828.45892608" })
+	public void testConvertKnownMebibytesToMegabits(double input, double expectation) {
+		final double result = DataStorage.Mebibytes.toMegabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibytes.toMebibits(value);
+		final double convertBack = DataStorage.Mebibits.toMebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "98.76,790.08","7.89,63.12","71.3,570.4" })
+	public void testConvertKnownMebibytesToMebibits(double input, double expectation) {
+		final double result = DataStorage.Mebibytes.toMebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesToGigabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibytes.toGigabits(value);
+		final double convertBack = DataStorage.Gigabits.toMebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "150.0,1.2582912","909.0,7.625244672","700.0,5.8720256" })
+	public void testConvertKnownMebibytesToGigabits(double input, double expectation) {
+		final double result = DataStorage.Mebibytes.toGigabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesToGibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibytes.toGibibits(value);
+		final double convertBack = DataStorage.Gibibits.toMebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "670.0,5.234375","700.0,5.46875","199.9,1.56171875" })
+	public void testConvertKnownMebibytesToGibibits(double input, double expectation) {
+		final double result = DataStorage.Mebibytes.toGibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesToTerabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibytes.toTerabits(value);
+		final double convertBack = DataStorage.Terabits.toMebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "555500.0,4.659871744","508000.0,4.261412864","812500.0,6.815744" })
+	public void testConvertKnownMebibytesToTerabits(double input, double expectation) {
+		final double result = DataStorage.Mebibytes.toTerabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesToTebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibytes.toTebibits(value);
+		final double convertBack = DataStorage.Tebibits.toMebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "909000.0,6.935119628906","1.2e+6,9.1552734375","366000.0,2.792358398438" })
+	public void testConvertKnownMebibytesToTebibits(double input, double expectation) {
+		final double result = DataStorage.Mebibytes.toTebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesToPetabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibytes.toPetabits(value);
+		final double convertBack = DataStorage.Petabits.toMebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.234e+8,1.0351542272","9.876e+8,8.2845892608","2.5e+8,2.097152" })
+	public void testConvertKnownMebibytesToPetabits(double input, double expectation) {
+		final double result = DataStorage.Mebibytes.toPetabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesToPebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibytes.toPebibits(value);
+		final double convertBack = DataStorage.Pebibits.toMebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.4e+8,4.768371582031","3.66e+8,2.726912498474","1.1e+9,8.195638656616" })
+	public void testConvertKnownMebibytesToPebibits(double input, double expectation) {
+		final double result = DataStorage.Mebibytes.toPebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesToBytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibytes.toBytes(value);
+		final double convertBack = DataStorage.Bytes.toMebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.67,702545.92","0.09876,103557.36576","0.15,157286.4" })
+	public void testConvertKnownMebibytesToBytes(double input, double expectation) {
+		final double result = DataStorage.Mebibytes.toBytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesToKilobytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibytes.toKilobytes(value);
+		final double convertBack = DataStorage.Kilobytes.toMebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.1,1153.4336","6.7,7025.4592","36.6,38377.8816" })
+	public void testConvertKnownMebibytesToKilobytes(double input, double expectation) {
+		final double result = DataStorage.Mebibytes.toKilobytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesToKibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibytes.toKibibytes(value);
+		final double convertBack = DataStorage.Kibibytes.toMebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "98.76,101130.24","7.89,8079.36","71.3,73011.2" })
+	public void testConvertKnownMebibytesToKibibytes(double input, double expectation) {
+		final double result = DataStorage.Mebibytes.toKibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesToMegabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibytes.toMegabytes(value);
+		final double convertBack = DataStorage.Megabytes.toMebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.3,3.4603008","8.1,8.4934656","42.195,44.24466432" })
+	public void testConvertKnownMebibytesToMegabytes(double input, double expectation) {
+		final double result = DataStorage.Mebibytes.toMegabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesToGigabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibytes.toGigabytes(value);
+		final double convertBack = DataStorage.Gigabytes.toMebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6700.0,7.0254592","1999.0,2.096103424","9090.0,9.53155584" })
+	public void testConvertKnownMebibytesToGigabytes(double input, double expectation) {
+		final double result = DataStorage.Mebibytes.toGigabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesToGibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibytes.toGibibytes(value);
+		final double convertBack = DataStorage.Gibibytes.toMebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9876.0,9.64453125","1500.0,1.46484375","4500.0,4.39453125" })
+	public void testConvertKnownMebibytesToGibibytes(double input, double expectation) {
+		final double result = DataStorage.Mebibytes.toGibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesToTerabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibytes.toTerabytes(value);
+		final double convertBack = DataStorage.Terabytes.toMebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5e+6,2.62144","5.555e+6,5.82483968","7.0e+6,7.340032" })
+	public void testConvertKnownMebibytesToTerabytes(double input, double expectation) {
+		final double result = DataStorage.Mebibytes.toTerabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesToTebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibytes.toTebibytes(value);
+		final double convertBack = DataStorage.Tebibytes.toMebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4.5e+6,4.291534423828","5.08e+6,4.844665527344","1.7e+6,1.621246337891" })
+	public void testConvertKnownMebibytesToTebibytes(double input, double expectation) {
+		final double result = DataStorage.Mebibytes.toTebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesToPetabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibytes.toPetabytes(value);
+		final double convertBack = DataStorage.Petabytes.toMebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9.09e+9,9.53155584","1.999e+9,2.096103424","9.876e+8,1.0355736576" })
+	public void testConvertKnownMebibytesToPetabytes(double input, double expectation) {
+		final double result = DataStorage.Mebibytes.toPetabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesToPebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Mebibytes.toPebibytes(value);
+		final double convertBack = DataStorage.Pebibytes.toMebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.08e+9,4.731118679047","4.5e+9,4.19095158577","2.5e+9,2.328306436539" })
+	public void testConvertKnownMebibytesToPebibytes(double input, double expectation) {
+		final double result = DataStorage.Mebibytes.toPebibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -1023,6 +3571,34 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromMegabitsToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabits.toKibibits(value);
+		final double convertBack = DataStorage.Kibibits.toMegabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "150.0,146484.375","17.0,16601.5625","5.08,4960.9375" })
+	public void testConvertKnownMegabitsToKibibits(double input, double expectation) {
+		final double result = DataStorage.Megabits.toKibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegabitsToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabits.toMebibits(value);
+		final double convertBack = DataStorage.Mebibits.toMegabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "80.9,77.15225","12.34,11.768341","900.0,858.307" })
+	public void testConvertKnownMegabitsToMebibits(double input, double expectation) {
+		final double result = DataStorage.Megabits.toMebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromMegabitsToGigabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Megabits.toGigabits(value);
 		final double convertBack = DataStorage.Gigabits.toMegabits(convertTo);
@@ -1033,6 +3609,20 @@ public class DataStorageTests {
 	@CsvSource({ "900.0,0.9","12345.0,12.345","189.1,0.1891" })
 	public void testConvertKnownMegabitsToGigabits(double input, double expectation) {
 		final double result = DataStorage.Megabits.toGigabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegabitsToGibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabits.toGibibits(value);
+		final double convertBack = DataStorage.Gibibits.toMegabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "90.0,0.083819","100.4,0.093504786","1288.49,1.2" })
+	public void testConvertKnownMegabitsToGibibits(double input, double expectation) {
+		final double result = DataStorage.Megabits.toGibibits(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -1051,6 +3641,62 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromMegabitsToTebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabits.toTebibits(value);
+		final double convertBack = DataStorage.Tebibits.toMegabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "18990.0,0.017271304","600900.0,0.546515366","989560.0,0.9" })
+	public void testConvertKnownMegabitsToTebibits(double input, double expectation) {
+		final double result = DataStorage.Megabits.toTebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegabitsToPetabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabits.toPetabits(value);
+		final double convertBack = DataStorage.Petabits.toMegabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "10090000.0,0.01009","100900666.0,0.100900666","8.1e+9,8.1" })
+	public void testConvertKnownMegabitsToPetabits(double input, double expectation) {
+		final double result = DataStorage.Megabits.toPetabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegabitsToPebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabits.toPebibits(value);
+		final double convertBack = DataStorage.Pebibits.toMegabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "100900666.0,0.0896177940746","50012345.0,0.044419885548","3.33e+9,2.957634137601" })
+	public void testConvertKnownMegabitsToPebibits(double input, double expectation) {
+		final double result = DataStorage.Megabits.toPebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegabitsToBytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabits.toBytes(value);
+		final double convertBack = DataStorage.Bytes.toMegabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.2,150000.0","0.3,37500.0","0.0987664,12345.8" })
+	public void testConvertKnownMegabitsToBytes(double input, double expectation) {
+		final double result = DataStorage.Megabits.toBytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromMegabitsToKilobytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Megabits.toKilobytes(value);
 		final double convertBack = DataStorage.Kilobytes.toMegabits(convertTo);
@@ -1061,6 +3707,20 @@ public class DataStorageTests {
 	@CsvSource({ "9.0,1125.0","1.23,153.75","98.1,12262.5" })
 	public void testConvertKnownMegabitsToKilobytes(double input, double expectation) {
 		final double result = DataStorage.Megabits.toKilobytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegabitsToKibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabits.toKibibytes(value);
+		final double convertBack = DataStorage.Kibibytes.toMegabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.09876639999999999,12.0564453125","3.2,390.625","5.08,620.1171875" })
+	public void testConvertKnownMegabitsToKibibytes(double input, double expectation) {
+		final double result = DataStorage.Megabits.toKibibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -1079,6 +3739,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromMegabitsToMebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabits.toMebibytes(value);
+		final double convertBack = DataStorage.Mebibytes.toMegabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "90.1,10.74076","123.0,14.6627","800.0,95.3674" })
+	public void testConvertKnownMegabitsToMebibytes(double input, double expectation) {
+		final double result = DataStorage.Megabits.toMebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromMegabitsToGigabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Megabits.toGigabytes(value);
 		final double convertBack = DataStorage.Gigabytes.toMegabits(convertTo);
@@ -1089,6 +3763,20 @@ public class DataStorageTests {
 	@CsvSource({ "900.0,0.1125","10123.0,1.265375","9988.0,1.2485" })
 	public void testConvertKnownMegabitsToGigabytes(double input, double expectation) {
 		final double result = DataStorage.Megabits.toGigabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegabitsToGibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabits.toGibibytes(value);
+		final double convertBack = DataStorage.Gibibytes.toMegabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1002.0,0.1166482","1717.99,0.2","900.0,0.104774" })
+	public void testConvertKnownMegabitsToGibibytes(double input, double expectation) {
+		final double result = DataStorage.Megabits.toGibibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -1107,30 +3795,44 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
-	public void testFromMegabitsToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
-		final double convertTo = DataStorage.Megabits.toKibibits(value);
-		final double convertBack = DataStorage.Kibibits.toMegabits(convertTo);
+	public void testFromMegabitsToTebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabits.toTebibytes(value);
+		final double convertBack = DataStorage.Tebibytes.toMegabits(convertTo);
 		assertEquals(value, convertBack, 0.01);
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "12.0,11718.756","0.9,878.906","1.23,1201.172" })
-	public void testConvertKnownMegabitsToKibibits(double input, double expectation) {
-		final double result = DataStorage.Megabits.toKibibits(input);
+	@CsvSource({ "100900.0,0.0114710019","90.0,1.0232e-5","703687.4,0.08" })
+	public void testConvertKnownMegabitsToTebibytes(double input, double expectation) {
+		final double result = DataStorage.Megabits.toTebibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
-	public void testFromMegabitsToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
-		final double convertTo = DataStorage.Megabits.toMebibits(value);
-		final double convertBack = DataStorage.Mebibits.toMegabits(convertTo);
+	public void testFromMegabitsToPetabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabits.toPetabytes(value);
+		final double convertBack = DataStorage.Petabytes.toMegabits(convertTo);
 		assertEquals(value, convertBack, 0.01);
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "4.5,4.29153","0.8,0.762939","900.0,858.307" })
-	public void testConvertKnownMegabitsToMebibits(double input, double expectation) {
-		final double result = DataStorage.Megabits.toMebibits(input);
+	@CsvSource({ "90000800.0,0.0112501","123456789.0,0.015432098625","64000000.0,0.008" })
+	public void testConvertKnownMegabitsToPetabytes(double input, double expectation) {
+		final double result = DataStorage.Megabits.toPetabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegabitsToPebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabits.toPebibytes(value);
+		final double convertBack = DataStorage.Pebibytes.toMegabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "640000000.0,0.071054273576","81064793.0,0.009","9201232876.0,1.021542059387" })
+	public void testConvertKnownMegabitsToPebibytes(double input, double expectation) {
+		final double result = DataStorage.Megabits.toPebibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -1142,7 +3844,7 @@ public class DataStorageTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.04,320000.0","0.0091,72800.0","3e-5,240.0" })
+	@CsvSource({ "0.04,320000.0","0.0091,72800.0","3.0e-5,240.0" })
 	public void testConvertKnownMegabytesToBits(double input, double expectation) {
 		final double result = DataStorage.Megabytes.toBits(input);
 		assertEquals(expectation, result, 0.01);
@@ -1163,6 +3865,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromMegabytesToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabytes.toKibibits(value);
+		final double convertBack = DataStorage.Kibibits.toMegabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.0,46875.0","0.9,7031.25","0.03,234.375" })
+	public void testConvertKnownMegabytesToKibibits(double input, double expectation) {
+		final double result = DataStorage.Megabytes.toKibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromMegabytesToMegabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Megabytes.toMegabits(value);
 		final double convertBack = DataStorage.Megabits.toMegabytes(convertTo);
@@ -1173,6 +3889,20 @@ public class DataStorageTests {
 	@CsvSource({ "3.0,24.0","0.9,7.2","13.0,104.0" })
 	public void testConvertKnownMegabytesToMegabits(double input, double expectation) {
 		final double result = DataStorage.Megabytes.toMegabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegabytesToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabytes.toMebibits(value);
+		final double convertBack = DataStorage.Mebibits.toMegabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.03,0.2288818","4.5,34.3323","80.1,611.1145" })
+	public void testConvertKnownMegabytesToMebibits(double input, double expectation) {
+		final double result = DataStorage.Megabytes.toMebibits(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -1191,6 +3921,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromMegabytesToGibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabytes.toGibibits(value);
+		final double convertBack = DataStorage.Gibibits.toMegabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "250.0,1.862645149231","987.6,7.358193397522","330.0,2.458691596985" })
+	public void testConvertKnownMegabytesToGibibits(double input, double expectation) {
+		final double result = DataStorage.Megabytes.toGibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromMegabytesToTerabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Megabytes.toTerabits(value);
 		final double convertBack = DataStorage.Terabits.toMegabytes(convertTo);
@@ -1198,9 +3942,65 @@ public class DataStorageTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "18000.0,0.144","9718290.0,77.74632","9e12,72000000.0" })
+	@CsvSource({ "18000.0,0.144","9718290.0,77.74632","9.0e12,72000000.0" })
 	public void testConvertKnownMegabytesToTerabits(double input, double expectation) {
 		final double result = DataStorage.Megabytes.toTerabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegabytesToTebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabytes.toTebibits(value);
+		final double convertBack = DataStorage.Tebibits.toMegabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "700000.0,5.093170329928","1.234e+6,8.978531695902","1.2e+6,8.73114913702" })
+	public void testConvertKnownMegabytesToTebibits(double input, double expectation) {
+		final double result = DataStorage.Megabytes.toTebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegabytesToPetabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabytes.toPetabits(value);
+		final double convertBack = DataStorage.Petabits.toMegabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.89e+8,6.312","2.5e+8,2.0","7.0e+8,5.6" })
+	public void testConvertKnownMegabytesToPetabits(double input, double expectation) {
+		final double result = DataStorage.Megabytes.toPetabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegabytesToPebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabytes.toPebibits(value);
+		final double convertBack = DataStorage.Pebibits.toMegabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9.876e+8,7.017320058367","8.1e+8,5.755396159657","8.125e+8,5.773159728051" })
+	public void testConvertKnownMegabytesToPebibits(double input, double expectation) {
+		final double result = DataStorage.Megabytes.toPebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegabytesToBytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabytes.toBytes(value);
+		final double convertBack = DataStorage.Bytes.toMegabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.64,640000.0","0.1234,123400.0","0.5555,555500.0" })
+	public void testConvertKnownMegabytesToBytes(double input, double expectation) {
+		final double result = DataStorage.Megabytes.toBytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -1219,6 +4019,34 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromMegabytesToKibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabytes.toKibibytes(value);
+		final double convertBack = DataStorage.Kibibytes.toMegabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "36.6,35742.1875","8.1,7910.15625","90.9,88769.53125" })
+	public void testConvertKnownMegabytesToKibibytes(double input, double expectation) {
+		final double result = DataStorage.Megabytes.toKibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegabytesToMebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabytes.toMebibytes(value);
+		final double convertBack = DataStorage.Mebibytes.toMegabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.89,7.524490356445","333.0,317.5735473633","7.0,6.675720214844" })
+	public void testConvertKnownMegabytesToMebibytes(double input, double expectation) {
+		final double result = DataStorage.Megabytes.toMebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromMegabytesToGigabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Megabytes.toGigabytes(value);
 		final double convertBack = DataStorage.Gigabytes.toMegabytes(convertTo);
@@ -1226,9 +4054,23 @@ public class DataStorageTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "123.4,0.1234","900.0,0.9","8e6,8000.0" })
+	@CsvSource({ "123.4,0.1234","900.0,0.9","8.0e6,8000.0" })
 	public void testConvertKnownMegabytesToGigabytes(double input, double expectation) {
 		final double result = DataStorage.Megabytes.toGigabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegabytesToGibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabytes.toGibibytes(value);
+		final double convertBack = DataStorage.Gibibytes.toMegabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1700.0,1.583248376846","1500.0,1.396983861923","4219.5,3.92971560359" })
+	public void testConvertKnownMegabytesToGibibytes(double input, double expectation) {
+		final double result = DataStorage.Megabytes.toGibibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -1247,30 +4089,1808 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
-	public void testFromMegabytesToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
-		final double convertTo = DataStorage.Megabytes.toKibibits(value);
-		final double convertBack = DataStorage.Kibibits.toMegabytes(convertTo);
+	public void testFromMegabytesToTebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabytes.toTebibytes(value);
+		final double convertBack = DataStorage.Tebibytes.toMegabytes(convertTo);
 		assertEquals(value, convertBack, 0.01);
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "6.0,46875.0","0.9,7031.25","0.03,234.375" })
-	public void testConvertKnownMegabytesToKibibits(double input, double expectation) {
-		final double result = DataStorage.Megabytes.toKibibits(input);
+	@CsvSource({ "7.89e+6,7.175913196988","5.08e+6,4.620233085006","1.7e+6,1.546140993014" })
+	public void testConvertKnownMegabytesToTebibytes(double input, double expectation) {
+		final double result = DataStorage.Megabytes.toTebibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
-	public void testFromMegabytesToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
-		final double convertTo = DataStorage.Megabytes.toMebibits(value);
-		final double convertBack = DataStorage.Mebibits.toMegabytes(convertTo);
+	public void testFromMegabytesToPetabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabytes.toPetabytes(value);
+		final double convertBack = DataStorage.Petabytes.toMegabytes(convertTo);
 		assertEquals(value, convertBack, 0.01);
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.03,0.2288818","4.5,34.3323","80.1,611.1145" })
-	public void testConvertKnownMegabytesToMebibits(double input, double expectation) {
-		final double result = DataStorage.Megabytes.toMebibits(input);
+	@CsvSource({ "4.5e+9,4.5","3.33e+9,3.33","1.5e+9,1.5" })
+	public void testConvertKnownMegabytesToPetabytes(double input, double expectation) {
+		final double result = DataStorage.Megabytes.toPetabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegabytesToPebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Megabytes.toPebibytes(value);
+		final double convertBack = DataStorage.Pebibytes.toMegabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.66e+9,3.250733016102","1.1e+10,9.769962616701","1.234e+9,1.09601216991" })
+	public void testConvertKnownMegabytesToPebibytes(double input, double expectation) {
+		final double result = DataStorage.Megabytes.toPebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsToBitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibits.toBits(value);
+		final double convertBack = DataStorage.Bits.toPebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.125e-10,914793.6743096","9.09e-11,102344.301532","3.33e-10,374924.6689786" })
+	public void testConvertKnownPebibitsToBits(double input, double expectation) {
+		final double result = DataStorage.Pebibits.toBits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsToKilobitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibits.toKilobits(value);
+		final double convertBack = DataStorage.Kilobits.toPebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.555e-7,625437.3982511","1.999e-7,225067.3913778","1.2e-7,135107.9888211" })
+	public void testConvertKnownPebibitsToKilobits(double input, double expectation) {
+		final double result = DataStorage.Pebibits.toKilobits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibits.toKibibits(value);
+		final double convertBack = DataStorage.Kibibits.toPebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.555e-7,610778.7092296","4.2195e-7,463938.9313401","7.13e-7,783951.7906043" })
+	public void testConvertKnownPebibitsToKibibits(double input, double expectation) {
+		final double result = DataStorage.Pebibits.toKibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsToMegabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibits.toMegabits(value);
+		final double convertBack = DataStorage.Megabits.toPebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0001999,225067.3913778","0.00025,281474.9767107","0.0007,788129.9347898" })
+	public void testConvertKnownPebibitsToMegabits(double input, double expectation) {
+		final double result = DataStorage.Pebibits.toMegabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibits.toMebibits(value);
+		final double convertBack = DataStorage.Mebibits.toPebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00009876,106042.7425382","0.0008125,872415.232","0.00025,268435.456" })
+	public void testConvertKnownPebibitsToMebibits(double input, double expectation) {
+		final double result = DataStorage.Pebibits.toMebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsToGigabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibits.toGigabits(value);
+		final double convertBack = DataStorage.Gigabits.toPebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.366,412079.3659044","0.25,281474.9767107","0.67,754352.9375846" })
+	public void testConvertKnownPebibitsToGigabits(double input, double expectation) {
+		final double result = DataStorage.Pebibits.toGigabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsToGibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibits.toGibibits(value);
+		final double convertBack = DataStorage.Gibibits.toPebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.5555,582483.968","0.508,532676.608","0.789,827326.464" })
+	public void testConvertKnownPebibitsToGibibits(double input, double expectation) {
+		final double result = DataStorage.Pebibits.toGibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsToTerabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibits.toTerabits(value);
+		final double convertBack = DataStorage.Terabits.toPebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7,7543.529375846","12.0,13510.79888211","71.3,80276.66335788" })
+	public void testConvertKnownPebibitsToTerabits(double input, double expectation) {
+		final double result = DataStorage.Pebibits.toTerabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsToTebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibits.toTebibits(value);
+		final double convertBack = DataStorage.Tebibits.toPebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.08,5201.92","7.89,8079.36","71.3,73011.2" })
+	public void testConvertKnownPebibitsToTebibits(double input, double expectation) {
+		final double result = DataStorage.Pebibits.toTebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsToPetabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibits.toPetabits(value);
+		final double convertBack = DataStorage.Petabits.toPebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4.5,5.066549580792","55.55,62.54373982511","98.76,111.1938747998" })
+	public void testConvertKnownPebibitsToPetabits(double input, double expectation) {
+		final double result = DataStorage.Pebibits.toPetabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsToBytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibits.toBytes(value);
+		final double convertBack = DataStorage.Bytes.toPebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.5e-9,211106.232533","2.5e-9,351843.7208883","9.09e-10,127930.376915" })
+	public void testConvertKnownPebibitsToBytes(double input, double expectation) {
+		final double result = DataStorage.Pebibits.toBytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsToKilobytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibits.toKilobytes(value);
+		final double convertBack = DataStorage.Kilobytes.toPebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.000001234,173670.0606305","0.0000042195,593841.8321153","7.13e-7,100345.8291973" })
+	public void testConvertKnownPebibitsToKilobytes(double input, double expectation) {
+		final double result = DataStorage.Pebibits.toKilobytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsToKibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibits.toKibibytes(value);
+		final double convertBack = DataStorage.Kibibytes.toPebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00000333,457671.7150618","0.0000012,164926.7441664","0.0000064,879609.3022208" })
+	public void testConvertKnownPebibitsToKibibytes(double input, double expectation) {
+		final double result = DataStorage.Pebibits.toKibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsToMegabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibits.toMegabytes(value);
+		final double convertBack = DataStorage.Megabytes.toPebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.007,985162.4184873","0.0017,239253.7302041","0.0025,351843.7208883" })
+	public void testConvertKnownPebibitsToMegabytes(double input, double expectation) {
+		final double result = DataStorage.Pebibits.toMegabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsToMebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibits.toMebibytes(value);
+		final double convertBack = DataStorage.Mebibytes.toPebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00081,108716.35968","0.0045,603979.776","0.0064,858993.4592" })
+	public void testConvertKnownPebibitsToMebibytes(double input, double expectation) {
+		final double result = DataStorage.Pebibits.toMebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsToGigabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibits.toGigabytes(value);
+		final double convertBack = DataStorage.Gigabytes.toPebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.4,900719.9254741","2.5,351843.7208883","4.5,633318.697599" })
+	public void testConvertKnownPebibitsToGigabytes(double input, double expectation) {
+		final double result = DataStorage.Pebibits.toGigabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsToGibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibits.toGibibytes(value);
+		final double convertBack = DataStorage.Gibibytes.toPebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.5,196608.0","3.66,479723.52","0.7,91750.4" })
+	public void testConvertKnownPebibitsToGibibytes(double input, double expectation) {
+		final double result = DataStorage.Pebibits.toGibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsToTerabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibits.toTerabytes(value);
+		final double convertBack = DataStorage.Terabytes.toPebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "42.195,5938.418321153","0.7,98.51624184873","17.0,2392.537302041" })
+	public void testConvertKnownPebibitsToTerabytes(double input, double expectation) {
+		final double result = DataStorage.Pebibits.toTerabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsToTebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibits.toTebibytes(value);
+		final double convertBack = DataStorage.Tebibytes.toPebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7,857.6","812.5,104000.0","333.0,42624.0" })
+	public void testConvertKnownPebibitsToTebibytes(double input, double expectation) {
+		final double result = DataStorage.Pebibits.toTebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsToPetabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibits.toPetabytes(value);
+		final double convertBack = DataStorage.Petabytes.toPebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "17.0,2.392537302041","25.0,3.518437208883","150.0,21.1106232533" })
+	public void testConvertKnownPebibitsToPetabytes(double input, double expectation) {
+		final double result = DataStorage.Pebibits.toPetabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsToPebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibits.toPebibytes(value);
+		final double convertBack = DataStorage.Pebibytes.toPebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "50.8,6.35","33.0,4.125","45.0,5.625" })
+	public void testConvertKnownPebibitsToPebibytes(double input, double expectation) {
+		final double result = DataStorage.Pebibits.toPebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesToBitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibytes.toBits(value);
+		final double convertBack = DataStorage.Bits.toPebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9.876e-11,889550.9983982","1.999e-11,180053.9131023","5.08e-11,457565.7221408" })
+	public void testConvertKnownPebibytesToBits(double input, double expectation) {
+		final double result = DataStorage.Pebibytes.toBits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesToKilobitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibytes.toKilobits(value);
+		final double convertBack = DataStorage.Kilobits.toPebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9.09e-8,818754.412256","9.876e-8,889550.9983982","4.2195e-8,380058.7725538" })
+	public void testConvertKnownPebibytesToKilobits(double input, double expectation) {
+		final double result = DataStorage.Pebibytes.toKilobits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibytes.toKibibits(value);
+		final double convertBack = DataStorage.Kibibits.toPebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.13e-8,627161.4324834","2.5e-8,219902.3255552","3.66e-8,321937.0046128" })
+	public void testConvertKnownPebibytesToKibibits(double input, double expectation) {
+		final double result = DataStorage.Pebibytes.toKibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesToMegabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibytes.toMegabits(value);
+		final double convertBack = DataStorage.Megabits.toPebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00005555,500349.9186009","0.0000713,642213.306863","0.0000909,818754.412256" })
+	public void testConvertKnownPebibytesToMegabits(double input, double expectation) {
+		final double result = DataStorage.Pebibytes.toMegabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibytes.toMebibits(value);
+		final double convertBack = DataStorage.Mebibits.toPebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0000789,677745.8393088","0.0000713,612462.3364096","0.000025,214748.3648" })
+	public void testConvertKnownPebibytesToMebibits(double input, double expectation) {
+		final double result = DataStorage.Pebibytes.toMebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesToGigabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibytes.toGigabits(value);
+		final double convertBack = DataStorage.Gigabits.toPebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0713,642213.306863","0.042195,380058.7725538","0.08125,731834.9394477" })
+	public void testConvertKnownPebibytesToGigabits(double input, double expectation) {
+		final double result = DataStorage.Pebibytes.toGigabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesToGibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibytes.toGibibits(value);
+		final double convertBack = DataStorage.Gibibits.toPebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.012,100663.296","0.017,142606.336","0.033,276824.064" })
+	public void testConvertKnownPebibytesToGibibits(double input, double expectation) {
+		final double result = DataStorage.Pebibytes.toGibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesToTerabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibytes.toTerabits(value);
+		final double convertBack = DataStorage.Terabits.toPebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.3,29723.75754065","0.7,6305.039478319","8.1,72958.3139634" })
+	public void testConvertKnownPebibytesToTerabits(double input, double expectation) {
+		final double result = DataStorage.Pebibytes.toTerabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesToTebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibytes.toTebibits(value);
+		final double convertBack = DataStorage.Tebibits.toPebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7,54886.4","33.3,272793.6","5.08,41615.36" })
+	public void testConvertKnownPebibytesToTebibits(double input, double expectation) {
+		final double result = DataStorage.Pebibytes.toTebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesToPetabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibytes.toPetabits(value);
+		final double convertBack = DataStorage.Petabits.toPebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "333.0,2999.397351829","98.76,889.5509983982","17.0,153.1223873306" })
+	public void testConvertKnownPebibytesToPetabits(double input, double expectation) {
+		final double result = DataStorage.Pebibytes.toPetabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesToPebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibytes.toPebibits(value);
+		final double convertBack = DataStorage.Pebibits.toPebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "98.76,790.08","55.55,444.4","90.9,727.2" })
+	public void testConvertKnownPebibytesToPebibits(double input, double expectation) {
+		final double result = DataStorage.Pebibytes.toPebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesToBytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibytes.toBytes(value);
+		final double convertBack = DataStorage.Bytes.toPebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4.2195e-10,475073.4656922","8.125e-10,914793.6743096","3.3e-10,371546.9692581" })
+	public void testConvertKnownPebibytesToBytes(double input, double expectation) {
+		final double result = DataStorage.Pebibytes.toBytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesToKilobytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibytes.toKilobytes(value);
+		final double convertBack = DataStorage.Kilobytes.toPebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5e-7,281474.9767107","1.2e-7,135107.9888211","6.7e-7,754352.9375846" })
+	public void testConvertKnownPebibytesToKilobytes(double input, double expectation) {
+		final double result = DataStorage.Pebibytes.toKilobytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesToKibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibytes.toKibibytes(value);
+		final double convertBack = DataStorage.Kibibytes.toPebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5e-7,274877.906944","9.876e-8,108587.7683592","5.555e-7,610778.7092296" })
+	public void testConvertKnownPebibytesToKibibytes(double input, double expectation) {
+		final double result = DataStorage.Pebibytes.toKibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesToMegabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibytes.toMegabytes(value);
+		final double convertBack = DataStorage.Megabytes.toPebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.000713,802766.6335788","0.000366,412079.3659044","0.000508,571957.1526761" })
+	public void testConvertKnownPebibytesToMegabytes(double input, double expectation) {
+		final double result = DataStorage.Pebibytes.toMegabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesToMebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibytes.toMebibytes(value);
+		final double convertBack = DataStorage.Mebibytes.toPebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00025,268435.456","0.00011,118111.60064","0.00012,128849.01888" })
+	public void testConvertKnownPebibytesToMebibytes(double input, double expectation) {
+		final double result = DataStorage.Pebibytes.toMebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesToGigabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibytes.toGigabytes(value);
+		final double convertBack = DataStorage.Gigabytes.toPebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.17,191402.9841632","0.1234,138936.0485044","0.508,571957.1526761" })
+	public void testConvertKnownPebibytesToGigabytes(double input, double expectation) {
+		final double result = DataStorage.Pebibytes.toGigabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesToGibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibytes.toGibibytes(value);
+		final double convertBack = DataStorage.Gibibytes.toPebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.64,671088.64","0.17,178257.92","0.25,262144.0" })
+	public void testConvertKnownPebibytesToGibibytes(double input, double expectation) {
+		final double result = DataStorage.Pebibytes.toGibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesToTerabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibytes.toTerabytes(value);
+		final double convertBack = DataStorage.Terabytes.toPebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "12.0,13510.79888211","64.0,72057.59403793","6.7,7543.529375846" })
+	public void testConvertKnownPebibytesToTerabytes(double input, double expectation) {
+		final double result = DataStorage.Pebibytes.toTerabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesToTebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibytes.toTebibytes(value);
+		final double convertBack = DataStorage.Tebibytes.toPebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.89,8079.36","0.7,716.8","333.0,340992.0" })
+	public void testConvertKnownPebibytesToTebibytes(double input, double expectation) {
+		final double result = DataStorage.Pebibytes.toTebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesToPetabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Pebibytes.toPetabytes(value);
+		final double convertBack = DataStorage.Petabytes.toPebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "333.0,374.9246689786","4.5,5.066549580792","17.0,19.14029841632" })
+	public void testConvertKnownPebibytesToPetabytes(double input, double expectation) {
+		final double result = DataStorage.Pebibytes.toPetabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabitsToBitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabits.toBits(value);
+		final double convertBack = DataStorage.Bits.toPetabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.08e-10,508000.0","4.2195e-10,421950.0","1.5e-10,150000.0" })
+	public void testConvertKnownPetabitsToBits(double input, double expectation) {
+		final double result = DataStorage.Petabits.toBits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabitsToKilobitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabits.toKilobits(value);
+		final double convertBack = DataStorage.Kilobits.toPetabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.1e-7,110000.0","8.1e-7,810000.0","5.555e-7,555500.0" })
+	public void testConvertKnownPetabitsToKilobits(double input, double expectation) {
+		final double result = DataStorage.Petabits.toKilobits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabitsToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabits.toKibibits(value);
+		final double convertBack = DataStorage.Kibibits.toPetabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.33e-7,325195.3125","9.876e-7,964453.125","3.3e-7,322265.625" })
+	public void testConvertKnownPetabitsToKibibits(double input, double expectation) {
+		final double result = DataStorage.Petabits.toKibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabitsToMegabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabits.toMegabits(value);
+		final double convertBack = DataStorage.Megabits.toPetabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00025,250000.0","0.00081,810000.0","0.00017,170000.0" })
+	public void testConvertKnownPetabitsToMegabits(double input, double expectation) {
+		final double result = DataStorage.Petabits.toMegabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabitsToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabits.toMebibits(value);
+		final double convertBack = DataStorage.Mebibits.toPetabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0001234,117683.4106445","0.00025,238418.5791016","0.000333,317573.5473633" })
+	public void testConvertKnownPetabitsToMebibits(double input, double expectation) {
+		final double result = DataStorage.Petabits.toMebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabitsToGigabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabits.toGigabits(value);
+		final double convertBack = DataStorage.Gigabits.toPetabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.909,909000.0","0.33,330000.0","0.1999,199900.0" })
+	public void testConvertKnownPetabitsToGigabits(double input, double expectation) {
+		final double result = DataStorage.Petabits.toGigabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabitsToGibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabits.toGibibits(value);
+		final double convertBack = DataStorage.Gibibits.toPetabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.1234,114925.2057076","0.333,310130.417347","0.42195,392971.560359" })
+	public void testConvertKnownPetabitsToGibibits(double input, double expectation) {
+		final double result = DataStorage.Petabits.toGibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabitsToTerabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabits.toTerabits(value);
+		final double convertBack = DataStorage.Terabits.toPetabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.7,700.0","71.3,71300.0","55.55,55550.0" })
+	public void testConvertKnownPetabitsToTerabits(double input, double expectation) {
+		final double result = DataStorage.Petabits.toTerabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabitsToTebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabits.toTebibits(value);
+		final double convertBack = DataStorage.Tebibits.toPetabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "71.3,64846.97223641","90.9,82673.06839116","12.0,10913.93642128" })
+	public void testConvertKnownPetabitsToTebibits(double input, double expectation) {
+		final double result = DataStorage.Petabits.toTebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabitsToPebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabits.toPebibits(value);
+		final double convertBack = DataStorage.Pebibits.toPetabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "333.0,295.7634137601","4.5,3.996802888651","98.76,87.71650072958" })
+	public void testConvertKnownPetabitsToPebibits(double input, double expectation) {
+		final double result = DataStorage.Petabits.toPebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabitsToBytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabits.toBytes(value);
+		final double convertBack = DataStorage.Bytes.toPetabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.33e-9,416250.0","1.7e-9,212500.0","3.3e-9,412500.0" })
+	public void testConvertKnownPetabitsToBytes(double input, double expectation) {
+		final double result = DataStorage.Petabits.toBytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabitsToKilobytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabits.toKilobytes(value);
+		final double convertBack = DataStorage.Kilobytes.toPetabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00000366,457500.0","0.0000015,187500.0","0.0000067,837500.0" })
+	public void testConvertKnownPetabitsToKilobytes(double input, double expectation) {
+		final double result = DataStorage.Petabits.toKilobytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabitsToKibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabits.toKibibytes(value);
+		final double convertBack = DataStorage.Kibibytes.toPetabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0000081,988769.53125","0.0000017,207519.53125","9.09e-7,110961.9140625" })
+	public void testConvertKnownPetabitsToKibibytes(double input, double expectation) {
+		final double result = DataStorage.Petabits.toKibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabitsToMegabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabits.toMegabytes(value);
+		final double convertBack = DataStorage.Megabytes.toPetabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0025,312500.0","0.007,875000.0","0.0042195,527437.5" })
+	public void testConvertKnownPetabitsToMegabytes(double input, double expectation) {
+		final double result = DataStorage.Petabits.toMegabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabitsToMebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabits.toMebibytes(value);
+		final double convertBack = DataStorage.Mebibytes.toPetabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.001234,147104.2633057","0.0009876,117731.0943604","0.0081,965595.2453613" })
+	public void testConvertKnownPetabitsToMebibytes(double input, double expectation) {
+		final double result = DataStorage.Petabits.toMebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabitsToGigabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabits.toGigabytes(value);
+		final double convertBack = DataStorage.Gigabytes.toPetabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.81,101250.0","1.2,150000.0","4.5,562500.0" })
+	public void testConvertKnownPetabitsToGigabytes(double input, double expectation) {
+		final double result = DataStorage.Petabits.toGigabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabitsToGibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabits.toGibibytes(value);
+		final double convertBack = DataStorage.Gibibytes.toPetabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.08,591389.8348808","2.5,291038.3045673","1.999,232714.228332" })
+	public void testConvertKnownPetabitsToGibibytes(double input, double expectation) {
+		final double result = DataStorage.Petabits.toGibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabitsToTerabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabits.toTerabytes(value);
+		final double convertBack = DataStorage.Terabytes.toPetabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "19.99,2498.75","150.0,18750.0","17.0,2125.0" })
+	public void testConvertKnownPetabitsToTerabytes(double input, double expectation) {
+		final double result = DataStorage.Petabits.toTerabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabitsToTebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabits.toTebibytes(value);
+		final double convertBack = DataStorage.Tebibytes.toPetabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.7,79.58078640513","7.89,896.9891496236","1.1,125.0555214938" })
+	public void testConvertKnownPetabitsToTebibytes(double input, double expectation) {
+		final double result = DataStorage.Petabits.toTebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabitsToPetabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabits.toPetabytes(value);
+		final double convertBack = DataStorage.Petabytes.toPetabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "19.99,2.49875","333.0,41.625","71.3,8.9125" })
+	public void testConvertKnownPetabitsToPetabytes(double input, double expectation) {
+		final double result = DataStorage.Petabits.toPetabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabitsToPebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabits.toPebibytes(value);
+		final double convertBack = DataStorage.Pebibytes.toPetabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "90.9,10.09192729384","70.0,7.771561172376","17.0,1.887379141863" })
+	public void testConvertKnownPetabitsToPebibytes(double input, double expectation) {
+		final double result = DataStorage.Petabits.toPebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabytesToBitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabytes.toBits(value);
+		final double convertBack = DataStorage.Bits.toPetabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.1e-10,880000.0","8.125e-11,650000.0","3.33e-11,266400.0" })
+	public void testConvertKnownPetabytesToBits(double input, double expectation) {
+		final double result = DataStorage.Petabytes.toBits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabytesToKilobitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabytes.toKilobits(value);
+		final double convertBack = DataStorage.Kilobits.toPetabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9.876e-8,790080.0","7.0e-8,560000.0","8.125e-8,650000.0" })
+	public void testConvertKnownPetabytesToKilobits(double input, double expectation) {
+		final double result = DataStorage.Petabytes.toKilobits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabytesToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabytes.toKibibits(value);
+		final double convertBack = DataStorage.Kibibits.toPetabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.66e-8,285937.5","6.4e-8,500000.0","2.5e-8,195312.5" })
+	public void testConvertKnownPetabytesToKibibits(double input, double expectation) {
+		final double result = DataStorage.Petabytes.toKibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabytesToMegabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabytes.toMegabits(value);
+		final double convertBack = DataStorage.Megabits.toPetabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00011,880000.0","0.0000333,266400.0","0.000025,200000.0" })
+	public void testConvertKnownPetabytesToMegabits(double input, double expectation) {
+		final double result = DataStorage.Petabytes.toMegabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabytesToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabytes.toMebibits(value);
+		final double convertBack = DataStorage.Mebibits.toPetabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00005555,423812.8662109","0.000017,129699.7070313","0.0000713,543975.8300781" })
+	public void testConvertKnownPetabytesToMebibits(double input, double expectation) {
+		final double result = DataStorage.Petabytes.toMebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabytesToGigabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabytes.toGigabits(value);
+		final double convertBack = DataStorage.Gigabits.toPetabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.12,960000.0","0.081,648000.0","0.042195,337560.0" })
+	public void testConvertKnownPetabytesToGigabits(double input, double expectation) {
+		final double result = DataStorage.Petabytes.toGigabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabytesToGibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabytes.toGibibits(value);
+		final double convertBack = DataStorage.Gibibits.toPetabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.081,603497.0283508","0.045,335276.1268616","0.017,126659.8701477" })
+	public void testConvertKnownPetabytesToGibibits(double input, double expectation) {
+		final double result = DataStorage.Petabytes.toGibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabytesToTerabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabytes.toTerabits(value);
+		final double convertBack = DataStorage.Terabits.toPetabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.1,64800.0","5.08,40640.0","7.89,63120.0" })
+	public void testConvertKnownPetabytesToTerabits(double input, double expectation) {
+		final double result = DataStorage.Petabytes.toTerabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabytesToTebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabytes.toTebibits(value);
+		final double convertBack = DataStorage.Tebibits.toPetabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "12.0,87311.4913702","0.7,5093.170329928","55.55,404179.4454679" })
+	public void testConvertKnownPetabytesToTebibits(double input, double expectation) {
+		final double result = DataStorage.Petabytes.toTebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabytesToPetabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabytes.toPetabits(value);
+		final double convertBack = DataStorage.Petabits.toPetabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.7,5.6","333.0,2664.0","98.76,790.08" })
+	public void testConvertKnownPetabytesToPetabits(double input, double expectation) {
+		final double result = DataStorage.Petabytes.toPetabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabytesToPebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabytes.toPebibits(value);
+		final double convertBack = DataStorage.Pebibits.toPetabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "98.76,701.7320058367","812.5,5773.159728051","17.0,120.7922650792" })
+	public void testConvertKnownPetabytesToPebibits(double input, double expectation) {
+		final double result = DataStorage.Petabytes.toPebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabytesToBytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabytes.toBytes(value);
+		final double convertBack = DataStorage.Bytes.toPetabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.999e-10,199900.0","7.0e-10,700000.0","3.3e-10,330000.0" })
+	public void testConvertKnownPetabytesToBytes(double input, double expectation) {
+		final double result = DataStorage.Petabytes.toBytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabytesToKilobytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabytes.toKilobytes(value);
+		final double convertBack = DataStorage.Kilobytes.toPetabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.125e-7,812500.0","6.4e-7,640000.0","3.33e-7,333000.0" })
+	public void testConvertKnownPetabytesToKilobytes(double input, double expectation) {
+		final double result = DataStorage.Petabytes.toKilobytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabytesToKibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabytes.toKibibytes(value);
+		final double convertBack = DataStorage.Kibibytes.toPetabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.89e-7,770507.8125","1.999e-7,195214.84375","8.125e-7,793457.03125" })
+	public void testConvertKnownPetabytesToKibibytes(double input, double expectation) {
+		final double result = DataStorage.Petabytes.toKibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabytesToMegabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabytes.toMegabytes(value);
+		final double convertBack = DataStorage.Megabytes.toPetabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0001999,199900.0","0.000333,333000.0","0.0008125,812500.0" })
+	public void testConvertKnownPetabytesToMegabytes(double input, double expectation) {
+		final double result = DataStorage.Petabytes.toMegabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabytesToMebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabytes.toMebibytes(value);
+		final double convertBack = DataStorage.Mebibytes.toPetabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00045,429153.4423828","0.000366,349044.7998047","0.00033,314712.5244141" })
+	public void testConvertKnownPetabytesToMebibytes(double input, double expectation) {
+		final double result = DataStorage.Petabytes.toMebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabytesToGigabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabytes.toGigabytes(value);
+		final double convertBack = DataStorage.Gigabytes.toPetabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.11,110000.0","0.789,789000.0","0.366,366000.0" })
+	public void testConvertKnownPetabytesToGigabytes(double input, double expectation) {
+		final double result = DataStorage.Petabytes.toGigabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabytesToGibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabytes.toGibibytes(value);
+		final double convertBack = DataStorage.Gibibytes.toPetabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.366,340864.0623093","0.8125,756699.5918751","0.909,846572.2203255" })
+	public void testConvertKnownPetabytesToGibibytes(double input, double expectation) {
+		final double result = DataStorage.Petabytes.toGibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabytesToTerabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabytes.toTerabytes(value);
+		final double convertBack = DataStorage.Terabytes.toPetabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5,2500.0","8.1,8100.0","90.9,90900.0" })
+	public void testConvertKnownPetabytesToTerabytes(double input, double expectation) {
+		final double result = DataStorage.Petabytes.toTerabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabytesToTebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabytes.toTebibytes(value);
+		final double convertBack = DataStorage.Tebibytes.toPetabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "98.76,89821.69674709","4.5,4092.726157978","1.1,1000.44417195" })
+	public void testConvertKnownPetabytesToTebibytes(double input, double expectation) {
+		final double result = DataStorage.Petabytes.toTebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetabytesToPebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Petabytes.toPebibytes(value);
+		final double convertBack = DataStorage.Pebibytes.toPetabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "333.0,295.7634137601","5.08,4.511946372077","55.55,49.33831121434" })
+	public void testConvertKnownPetabytesToPebibytes(double input, double expectation) {
+		final double result = DataStorage.Petabytes.toPebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsToBitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibits.toBits(value);
+		final double convertBack = DataStorage.Bits.toTebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0917687439132351,100900800999.0","0.00001,10995116.28","0.455293685081415,500600700800.0" })
+	public void testConvertKnownTebibitsToBits(double input, double expectation) {
+		final double result = DataStorage.Tebibits.toBits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsToKilobitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibits.toKilobits(value);
+		final double convertBack = DataStorage.Kilobits.toTebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0006,659706.977","0.000333,366137.3720494","0.0001999,219792.3743924" })
+	public void testConvertKnownTebibitsToKilobits(double input, double expectation) {
+		final double result = DataStorage.Tebibits.toKilobits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibits.toKibibits(value);
+		final double convertBack = DataStorage.Kibibits.toTebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00123,1320702.444","0.0006,644245.094","0.00012,128849.01888" })
+	public void testConvertKnownTebibitsToKibibits(double input, double expectation) {
+		final double result = DataStorage.Tebibits.toKibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsToMegabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibits.toMegabits(value);
+		final double convertBack = DataStorage.Megabits.toTebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.07,76965.81","0.0023,2528.87674","0.1234,135679.7348676" })
+	public void testConvertKnownTebibitsToMegabits(double input, double expectation) {
+		final double result = DataStorage.Tebibits.toMegabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibits.toMebibits(value);
+		final double convertBack = DataStorage.Mebibits.toTebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.09,94371.84","0.333,349175.808","0.909,953155.584" })
+	public void testConvertKnownTebibitsToMebibits(double input, double expectation) {
+		final double result = DataStorage.Tebibits.toMebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsToGigabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibits.toGigabits(value);
+		final double convertBack = DataStorage.Gigabits.toTebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.3,329.853","0.01,10.99512","2.3,2528.88" })
+	public void testConvertKnownTebibitsToGigabits(double input, double expectation) {
+		final double result = DataStorage.Tebibits.toGigabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsToGibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibits.toGibibits(value);
+		final double convertBack = DataStorage.Gibibits.toTebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.6,5734.4","0.8,819.2","12.4,12697.6" })
+	public void testConvertKnownTebibitsToGibibits(double input, double expectation) {
+		final double result = DataStorage.Tebibits.toGibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsToTerabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibits.toTerabits(value);
+		final double convertBack = DataStorage.Terabits.toTebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "23.0,25.2888","1.9,2.08907","2090.8,2298.85891" })
+	public void testConvertKnownTebibitsToTerabits(double input, double expectation) {
+		final double result = DataStorage.Tebibits.toTerabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsToPetabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibits.toPetabits(value);
+		final double convertBack = DataStorage.Petabits.toTebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6700.0,7.366728","1234.5,1.3573471","900.900,0.99055003" })
+	public void testConvertKnownTebibitsToPetabits(double input, double expectation) {
+		final double result = DataStorage.Tebibits.toPetabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsToPebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibits.toPebibits(value);
+		final double convertBack = DataStorage.Pebibits.toTebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "100.0,0.0976563","2048.0,2.0","199.3,0.19462891" })
+	public void testConvertKnownTebibitsToPebibits(double input, double expectation) {
+		final double result = DataStorage.Tebibits.toPebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsToBytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibits.toBytes(value);
+		final double convertBack = DataStorage.Bytes.toTebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0000011,151182.8488192","9.09e-7,124932.008706","0.0000025,343597.38368" })
+	public void testConvertKnownTebibitsToBytes(double input, double expectation) {
+		final double result = DataStorage.Tebibits.toBytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsToKilobytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibits.toKilobytes(value);
+		final double convertBack = DataStorage.Kilobytes.toTebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.001,137438.95","0.0078,1072023.84","0.00988,1357896.86" })
+	public void testConvertKnownTebibitsToKilobytes(double input, double expectation) {
+		final double result = DataStorage.Tebibits.toKilobytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsToKibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibits.toKibibytes(value);
+		final double convertBack = DataStorage.Kibibytes.toTebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.001234,165624.676352","0.00366,491236.88448","0.0011,147639.5008" })
+	public void testConvertKnownTebibitsToKibibytes(double input, double expectation) {
+		final double result = DataStorage.Tebibits.toKibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsToMegabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibits.toMegabytes(value);
+		final double convertBack = DataStorage.Megabytes.toTebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.234,169599.6685844","0.81,111325.5523123","6.7,920840.9882624" })
+	public void testConvertKnownTebibitsToMegabytes(double input, double expectation) {
+		final double result = DataStorage.Tebibits.toMegabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsToMebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibits.toMebibytes(value);
+		final double convertBack = DataStorage.Mebibytes.toTebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.08,10485.76","0.0002,26.2144","2.5,327680.0" })
+	public void testConvertKnownTebibitsToMebibytes(double input, double expectation) {
+		final double result = DataStorage.Tebibits.toMebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsToGigabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibits.toGigabytes(value);
+		final double convertBack = DataStorage.Gigabytes.toTebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0002,0.0274877907","3.4,467.292","1.9,261.134" })
+	public void testConvertKnownTebibitsToGigabytes(double input, double expectation) {
+		final double result = DataStorage.Tebibits.toGigabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsToGibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibits.toGibibytes(value);
+		final double convertBack = DataStorage.Gibibytes.toTebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "12.0,1536.0","900.1,115212.8","78.3,10022.4" })
+	public void testConvertKnownTebibitsToGibibytes(double input, double expectation) {
+		final double result = DataStorage.Tebibits.toGibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsToTerabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibits.toTerabytes(value);
+		final double convertBack = DataStorage.Terabytes.toTebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "78.3,10.76147","7.1,0.975817","12.9,1.772962" })
+	public void testConvertKnownTebibitsToTerabytes(double input, double expectation) {
+		final double result = DataStorage.Tebibits.toTerabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsToTebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibits.toTebibytes(value);
+		final double convertBack = DataStorage.Tebibytes.toTebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "233.0,29.125","9.1,1.1375","17.92,2.24" })
+	public void testConvertKnownTebibitsToTebibytes(double input, double expectation) {
+		final double result = DataStorage.Tebibits.toTebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsToPetabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibits.toPetabytes(value);
+		final double convertBack = DataStorage.Petabytes.toTebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "178.0,0.0244641","100.8,0.013853847","90000.7,12.36960202" })
+	public void testConvertKnownTebibitsToPetabytes(double input, double expectation) {
+		final double result = DataStorage.Tebibits.toPetabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsToPebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibits.toPebibytes(value);
+		final double convertBack = DataStorage.Pebibytes.toTebibits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "900.1,0.10987549","56000.0,6.8359375","1234.56,0.150703125" })
+	public void testConvertKnownTebibitsToPebibytes(double input, double expectation) {
+		final double result = DataStorage.Tebibits.toPebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesToBitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibytes.toBits(value);
+		final double convertBack = DataStorage.Bits.toTebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.89e-8,694011.7394522","7.0e-8,615726.5115546","5.08e-8,446841.5255282" })
+	public void testConvertKnownTebibytesToBits(double input, double expectation) {
+		final double result = DataStorage.Tebibytes.toBits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesToKilobitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibytes.toKilobits(value);
+		final double convertBack = DataStorage.Kilobits.toTebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00001234,108543.787894","0.000012,105553.1162665","0.0000713,627161.4324834" })
+	public void testConvertKnownTebibytesToKilobits(double input, double expectation) {
+		final double result = DataStorage.Tebibytes.toKilobits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibytes.toKibibits(value);
+		final double convertBack = DataStorage.Kibibits.toTebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.000012,103079.215104","0.00001234,105999.7928653","0.0000333,286044.8219136" })
+	public void testConvertKnownTebibytesToKibibits(double input, double expectation) {
+		final double result = DataStorage.Tebibytes.toKibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesToMegabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibytes.toMegabits(value);
+		final double convertBack = DataStorage.Megabits.toTebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.045,395824.1859994","0.07,615726.5115546","0.081,712483.5347988" })
+	public void testConvertKnownTebibytesToMegabits(double input, double expectation) {
+		final double result = DataStorage.Tebibytes.toMegabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibytes.toMebibits(value);
+		final double convertBack = DataStorage.Mebibits.toTebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0909,762524.4672","0.01234,103515.42272","0.0789,661861.1712" })
+	public void testConvertKnownTebibytesToMebibits(double input, double expectation) {
+		final double result = DataStorage.Tebibytes.toMebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesToGigabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibytes.toGigabits(value);
+		final double convertBack = DataStorage.Gigabits.toTebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4.5,39582.41859994","71.3,627161.4324834","55.55,488622.9673837" })
+	public void testConvertKnownTebibytesToGigabits(double input, double expectation) {
+		final double result = DataStorage.Tebibytes.toGigabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesToGibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibytes.toGibibits(value);
+		final double convertBack = DataStorage.Gibibits.toTebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "55.55,455065.6","81.25,665600.0","0.7,5734.4" })
+	public void testConvertKnownTebibytesToGibibits(double input, double expectation) {
+		final double result = DataStorage.Tebibytes.toGibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesToTerabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibytes.toTerabits(value);
+		final double convertBack = DataStorage.Terabits.toTebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.7,6.157265115546","98.76,868.7021468733","12.0,105.5531162665" })
+	public void testConvertKnownTebibytesToTerabits(double input, double expectation) {
+		final double result = DataStorage.Tebibytes.toTerabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesToTebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibytes.toTebibits(value);
+		final double convertBack = DataStorage.Tebibits.toTebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "333.0,2664.0","5.08,40.64","6.7,53.6" })
+	public void testConvertKnownTebibytesToTebibits(double input, double expectation) {
+		final double result = DataStorage.Tebibytes.toTebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesToPetabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibytes.toPetabits(value);
+		final double convertBack = DataStorage.Petabits.toTebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "987.6,8.687021468733","713.0,6.271614324834","199.9,1.758338995139" })
+	public void testConvertKnownTebibytesToPetabits(double input, double expectation) {
+		final double result = DataStorage.Tebibytes.toPetabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesToPebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibytes.toPebibits(value);
+		final double convertBack = DataStorage.Pebibits.toTebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "670.0,5.234375","1234.0,9.640625","250.0,1.953125" })
+	public void testConvertKnownTebibytesToPebibits(double input, double expectation) {
+		final double result = DataStorage.Tebibytes.toPebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesToBytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibytes.toBytes(value);
+		final double convertBack = DataStorage.Bytes.toTebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5e-7,274877.906944","7.0e-7,769658.1394432","9.09e-7,999456.0696484" })
+	public void testConvertKnownTebibytesToBytes(double input, double expectation) {
+		final double result = DataStorage.Tebibytes.toBytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesToKilobytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibytes.toKilobytes(value);
+		final double convertBack = DataStorage.Kilobytes.toTebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.000909,999456.0696484","0.00015,164926.7441664","0.000713,783951.7906043" })
+	public void testConvertKnownTebibytesToKilobytes(double input, double expectation) {
+		final double result = DataStorage.Tebibytes.toKilobytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesToKibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibytes.toKibibytes(value);
+		final double convertBack = DataStorage.Kibibytes.toTebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00012,128849.01888","0.0001234,132499.7410816","0.00067,719407.02208" })
+	public void testConvertKnownTebibytesToKibibytes(double input, double expectation) {
+		final double result = DataStorage.Tebibytes.toKibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesToMegabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibytes.toMegabytes(value);
+		final double convertBack = DataStorage.Megabytes.toTebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.366,402421.255766","0.67,736672.7906099","0.25,274877.906944" })
+	public void testConvertKnownTebibytesToMegabytes(double input, double expectation) {
+		final double result = DataStorage.Tebibytes.toMegabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesToMebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibytes.toMebibytes(value);
+		final double convertBack = DataStorage.Mebibytes.toTebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.7,734003.2","0.25,262144.0","0.909,953155.584" })
+	public void testConvertKnownTebibytesToMebibytes(double input, double expectation) {
+		final double result = DataStorage.Tebibytes.toMebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesToGigabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibytes.toGigabytes(value);
+		final double convertBack = DataStorage.Gigabytes.toTebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "55.55,61077.87092296","812.5,893353.197568","333.0,366137.3720494" })
+	public void testConvertKnownTebibytesToGigabytes(double input, double expectation) {
+		final double result = DataStorage.Tebibytes.toGigabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesToGibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibytes.toGibibytes(value);
+		final double convertBack = DataStorage.Gibibytes.toTebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "71.3,73011.2","7.89,8079.36","123.4,126361.6" })
+	public void testConvertKnownTebibytesToGibibytes(double input, double expectation) {
+		final double result = DataStorage.Tebibytes.toGibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesToTerabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibytes.toTerabytes(value);
+		final double convertBack = DataStorage.Terabytes.toTebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "42.195,46.39389313401","6.7,7.366727906099","17.0,18.69169767219" })
+	public void testConvertKnownTebibytesToTerabytes(double input, double expectation) {
+		final double result = DataStorage.Tebibytes.toTerabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesToPetabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibytes.toPetabytes(value);
+		final double convertBack = DataStorage.Petabytes.toTebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6700.0,7.366727906099","3660.0,4.02421255766","7890.0,8.675146743153" })
+	public void testConvertKnownTebibytesToPetabytes(double input, double expectation) {
+		final double result = DataStorage.Tebibytes.toPetabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesToPebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Tebibytes.toPebibytes(value);
+		final double convertBack = DataStorage.Pebibytes.toTebibytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9090.0,8.876953125","7130.0,6.962890625","1100.0,1.07421875" })
+	public void testConvertKnownTebibytesToPebibytes(double input, double expectation) {
+		final double result = DataStorage.Tebibytes.toPebibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -1303,6 +5923,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromTerabitsToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabits.toKibibits(value);
+		final double convertBack = DataStorage.Kibibits.toTerabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0009,878906.25","6.1e-6,5957.031","12.0e-9,11.71875" })
+	public void testConvertKnownTerabitsToKibibits(double input, double expectation) {
+		final double result = DataStorage.Terabits.toKibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromTerabitsToMegabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Terabits.toMegabits(value);
 		final double convertBack = DataStorage.Megabits.toTerabits(convertTo);
@@ -1313,6 +5947,20 @@ public class DataStorageTests {
 	@CsvSource({ "0.09,90000.0","3.5e-4,350.0","0.0123,12300.0" })
 	public void testConvertKnownTerabitsToMegabits(double input, double expectation) {
 		final double result = DataStorage.Terabits.toMegabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTerabitsToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabits.toMebibits(value);
+		final double convertBack = DataStorage.Mebibits.toTerabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4.6e-3,4386.9","0.00123,1173.0194092","0.1234,117683.4106445" })
+	public void testConvertKnownTerabitsToMebibits(double input, double expectation) {
+		final double result = DataStorage.Terabits.toMebibits(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -1331,6 +5979,76 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromTerabitsToGibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabits.toGibibits(value);
+		final double convertBack = DataStorage.Gibibits.toTerabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "812.5,756699.5918751","333.0,310130.417347","123.4,114925.2057076" })
+	public void testConvertKnownTerabitsToGibibits(double input, double expectation) {
+		final double result = DataStorage.Terabits.toGibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTerabitsToTebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabits.toTebibits(value);
+		final double convertBack = DataStorage.Tebibits.toTerabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.1,7.366907084361","36.6,33.28750608489","150.0,136.4242052659" })
+	public void testConvertKnownTerabitsToTebibits(double input, double expectation) {
+		final double result = DataStorage.Terabits.toTebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTerabitsToPetabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabits.toPetabits(value);
+		final double convertBack = DataStorage.Petabits.toTerabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5080.0,5.08","7130.0,7.13","3660.0,3.66" })
+	public void testConvertKnownTerabitsToPetabits(double input, double expectation) {
+		final double result = DataStorage.Terabits.toPetabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTerabitsToPebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabits.toPebibits(value);
+		final double convertBack = DataStorage.Pebibits.toTerabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7130.0,6.332712132462","3660.0,3.250733016102","1200.0,1.06581410364" })
+	public void testConvertKnownTerabitsToPebibits(double input, double expectation) {
+		final double result = DataStorage.Terabits.toPebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTerabitsToBytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabits.toBytes(value);
+		final double convertBack = DataStorage.Bytes.toTerabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.000005555,694375.0","0.00000333,416250.0","0.0000045,562500.0" })
+	public void testConvertKnownTerabitsToBytes(double input, double expectation) {
+		final double result = DataStorage.Terabits.toBytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromTerabitsToKilobytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Terabits.toKilobytes(value);
 		final double convertBack = DataStorage.Kilobytes.toTerabits(convertTo);
@@ -1341,6 +6059,20 @@ public class DataStorageTests {
 	@CsvSource({ "0.0009,112500.0","3.14e-6,392.5","0.001,125000.0" })
 	public void testConvertKnownTerabitsToKilobytes(double input, double expectation) {
 		final double result = DataStorage.Terabits.toKilobytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTerabitsToKibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabits.toKibibytes(value);
+		final double convertBack = DataStorage.Kibibytes.toTerabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.001234,150634.765625","0.0042195,515075.6835938","0.0017,207519.53125" })
+	public void testConvertKnownTerabitsToKibibytes(double input, double expectation) {
+		final double result = DataStorage.Terabits.toKibibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -1359,6 +6091,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromTerabitsToMebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabits.toMebibytes(value);
+		final double convertBack = DataStorage.Mebibytes.toTerabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.9876,117731.0943604","3.33,396966.9342041","1.999,238299.369812" })
+	public void testConvertKnownTerabitsToMebibytes(double input, double expectation) {
+		final double result = DataStorage.Terabits.toMebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromTerabitsToGigabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Terabits.toGigabytes(value);
 		final double convertBack = DataStorage.Gigabytes.toTerabits(convertTo);
@@ -1369,6 +6115,20 @@ public class DataStorageTests {
 	@CsvSource({ "0.009,1.125","0.00123,0.15375","8.1e-3,1.0125" })
 	public void testConvertKnownTerabitsToGigabytes(double input, double expectation) {
 		final double result = DataStorage.Terabits.toGigabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTerabitsToGibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabits.toGibibytes(value);
+		final double convertBack = DataStorage.Gibibytes.toTerabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7,779.9826562405","19.99,2327.14228332","90.9,10582.15275407" })
+	public void testConvertKnownTerabitsToGibibytes(double input, double expectation) {
+		final double result = DataStorage.Terabits.toGibibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -1387,30 +6147,44 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
-	public void testFromTerabitsToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
-		final double convertTo = DataStorage.Terabits.toKibibits(value);
-		final double convertBack = DataStorage.Kibibits.toTerabits(convertTo);
+	public void testFromTerabitsToTebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabits.toTebibytes(value);
+		final double convertBack = DataStorage.Tebibytes.toTerabits(convertTo);
 		assertEquals(value, convertBack, 0.01);
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.0009,878906.25","6.1e-6,5957.031","12e-9,11.71875" })
-	public void testConvertKnownTerabitsToKibibits(double input, double expectation) {
-		final double result = DataStorage.Terabits.toKibibits(input);
+	@CsvSource({ "50.8,5.775291356258","42.195,4.797016117664","36.6,4.160938260611" })
+	public void testConvertKnownTerabitsToTebibytes(double input, double expectation) {
+		final double result = DataStorage.Terabits.toTebibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
-	public void testFromTerabitsToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
-		final double convertTo = DataStorage.Terabits.toMebibits(value);
-		final double convertBack = DataStorage.Mebibits.toTerabits(convertTo);
+	public void testFromTerabitsToPetabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabits.toPetabytes(value);
+		final double convertBack = DataStorage.Petabytes.toTerabits(convertTo);
 		assertEquals(value, convertBack, 0.01);
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.9,858306.59999","4.6e-3,4386.9","0.00123,1173.0194092" })
-	public void testConvertKnownTerabitsToMebibits(double input, double expectation) {
-		final double result = DataStorage.Terabits.toMebibits(input);
+	@CsvSource({ "78900.0,9.8625","9876.0,1.2345","25000.0,3.125" })
+	public void testConvertKnownTerabitsToPetabytes(double input, double expectation) {
+		final double result = DataStorage.Terabits.toPetabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTerabitsToPebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabits.toPebibytes(value);
+		final double convertBack = DataStorage.Pebibytes.toTerabits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "12340.0,1.370015212387","64000.0,7.105427357601","81250.0,9.020562075079" })
+	public void testConvertKnownTerabitsToPebibytes(double input, double expectation) {
+		final double result = DataStorage.Terabits.toPebibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -1443,6 +6217,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromTerabytesToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabytes.toKibibits(value);
+		final double convertBack = DataStorage.Kibibits.toTerabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0009,7031250.0","1.23e-5,96093.75","0.0001,781250.0" })
+	public void testConvertKnownTerabytesToKibibits(double input, double expectation) {
+		final double result = DataStorage.Terabytes.toKibibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromTerabytesToMegabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Terabytes.toMegabits(value);
 		final double convertBack = DataStorage.Megabits.toTerabytes(convertTo);
@@ -1457,6 +6245,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromTerabytesToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabytes.toMebibits(value);
+		final double convertBack = DataStorage.Mebibits.toTerabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.008,61035.156","2.0,15258789.0625","0.067,511169.4335938" })
+	public void testConvertKnownTerabytesToMebibits(double input, double expectation) {
+		final double result = DataStorage.Terabytes.toMebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromTerabytesToGigabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Terabytes.toGigabits(value);
 		final double convertBack = DataStorage.Gigabits.toTerabytes(convertTo);
@@ -1464,9 +6266,23 @@ public class DataStorageTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.008,64.0","3e-7,0.0024","0.00023,1.84" })
+	@CsvSource({ "0.008,64.0","3.0e-7,0.0024","0.00023,1.84" })
 	public void testConvertKnownTerabytesToGigabits(double input, double expectation) {
 		final double result = DataStorage.Terabytes.toGigabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTerabytesToGibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabytes.toGibibits(value);
+		final double convertBack = DataStorage.Gibibits.toTerabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.3,24586.91596985","12.0,89406.96716309","2.5,18626.45149231" })
+	public void testConvertKnownTerabytesToGibibits(double input, double expectation) {
+		final double result = DataStorage.Terabytes.toGibibits(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -1485,6 +6301,62 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromTerabytesToTebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabytes.toTebibits(value);
+		final double convertBack = DataStorage.Tebibits.toTerabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4.5,32.74180926383","3.3,24.01066012681","0.7,5.093170329928" })
+	public void testConvertKnownTerabytesToTebibits(double input, double expectation) {
+		final double result = DataStorage.Terabytes.toTebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTerabytesToPetabitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabytes.toPetabits(value);
+		final double convertBack = DataStorage.Petabits.toTerabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1200.0,9.6","812.5,6.5","987.6,7.9008" })
+	public void testConvertKnownTerabytesToPetabits(double input, double expectation) {
+		final double result = DataStorage.Terabytes.toPetabits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTerabytesToPebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabytes.toPebibits(value);
+		final double convertBack = DataStorage.Pebibits.toTerabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "640.0,4.547473508865","1234.0,8.76809735928","199.9,1.420374928784" })
+	public void testConvertKnownTerabytesToPebibits(double input, double expectation) {
+		final double result = DataStorage.Terabytes.toPebibits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTerabytesToBytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabytes.toBytes(value);
+		final double convertBack = DataStorage.Bytes.toTerabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.13e-7,713000.0","4.5e-7,450000.0","2.5e-7,250000.0" })
+	public void testConvertKnownTerabytesToBytes(double input, double expectation) {
+		final double result = DataStorage.Terabytes.toBytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromTerabytesToKilobytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Terabytes.toKilobytes(value);
 		final double convertBack = DataStorage.Kilobytes.toTerabytes(convertTo);
@@ -1499,6 +6371,20 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromTerabytesToKibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabytes.toKibibytes(value);
+		final double convertBack = DataStorage.Kibibytes.toTerabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0001999,195214.84375","0.0001234,120507.8125","0.000789,770507.8125" })
+	public void testConvertKnownTerabytesToKibibytes(double input, double expectation) {
+		final double result = DataStorage.Terabytes.toKibibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromTerabytesToMegabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataStorage.Terabytes.toMegabytes(value);
 		final double convertBack = DataStorage.Megabytes.toTerabytes(convertTo);
@@ -1506,9 +6392,23 @@ public class DataStorageTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.009,9000.0","0.234,234000.0","2.0,2e+6" })
+	@CsvSource({ "0.009,9000.0","0.234,234000.0","2.0,2.0e+6" })
 	public void testConvertKnownTerabytesToMegabytes(double input, double expectation) {
 		final double result = DataStorage.Terabytes.toMegabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTerabytesToMebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabytes.toMebibytes(value);
+		final double convertBack = DataStorage.Mebibytes.toTerabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.25,238418.5791016","0.11,104904.1748047","0.909,866889.9536133" })
+	public void testConvertKnownTerabytesToMebibytes(double input, double expectation) {
+		final double result = DataStorage.Terabytes.toMebibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -1527,30 +6427,58 @@ public class DataStorageTests {
 	}
 
 	@Property(tries = 100)
-	public void testFromTerabytesToKibibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
-		final double convertTo = DataStorage.Terabytes.toKibibits(value);
-		final double convertBack = DataStorage.Kibibits.toTerabytes(convertTo);
+	public void testFromTerabytesToGibibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabytes.toGibibytes(value);
+		final double convertBack = DataStorage.Gibibytes.toTerabytes(convertTo);
 		assertEquals(value, convertBack, 0.01);
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.0009,7031250.0","1.23e-5,96093.75","0.0001,781250.0" })
-	public void testConvertKnownTerabytesToKibibits(double input, double expectation) {
-		final double result = DataStorage.Terabytes.toKibibits(input);
+	@CsvSource({ "123.4,114925.2057076","98.76,91977.41746902","8.1,7543.712854385" })
+	public void testConvertKnownTerabytesToGibibytes(double input, double expectation) {
+		final double result = DataStorage.Terabytes.toGibibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
 	@Property(tries = 100)
-	public void testFromTerabytesToMebibitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
-		final double convertTo = DataStorage.Terabytes.toMebibits(value);
-		final double convertBack = DataStorage.Mebibits.toTerabytes(convertTo);
+	public void testFromTerabytesToTebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabytes.toTebibytes(value);
+		final double convertBack = DataStorage.Tebibytes.toTerabytes(convertTo);
 		assertEquals(value, convertBack, 0.01);
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.01,76293.95","0.008,61035.156","2.0,15258789.0625" })
-	public void testConvertKnownTerabytesToMebibits(double input, double expectation) {
-		final double result = DataStorage.Terabytes.toMebibits(input);
+	@CsvSource({ "12.0,10.91393642128","5.08,4.620233085006","7.0,6.36646291241" })
+	public void testConvertKnownTerabytesToTebibytes(double input, double expectation) {
+		final double result = DataStorage.Terabytes.toTebibytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTerabytesToPetabytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabytes.toPetabytes(value);
+		final double convertBack = DataStorage.Petabytes.toTerabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9090.0,9.09","2500.0,2.5","3660.0,3.66" })
+	public void testConvertKnownTerabytesToPetabytes(double input, double expectation) {
+		final double result = DataStorage.Terabytes.toPetabytes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTerabytesToPebibytesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataStorage.Terabytes.toPebibytes(value);
+		final double convertBack = DataStorage.Pebibytes.toTerabytes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4500.0,3.996802888651","7130.0,6.332712132462","5555.0,4.933831121434" })
+	public void testConvertKnownTerabytesToPebibytes(double input, double expectation) {
+		final double result = DataStorage.Terabytes.toPebibytes(input);
 		assertEquals(expectation, result, 0.01);
 	}
 

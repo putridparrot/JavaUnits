@@ -71,6 +71,20 @@ public class DataTransferRateTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromBitsPerSecondToPetaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.BitsPerSecond.toPetaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBitsPerSecond.toBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.2e+15,1.2","7.13e+15,7.13","1.999e+15,1.999" })
+	public void testConvertKnownBitsPerSecondToPetaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.BitsPerSecond.toPetaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromBitsPerSecondToKiloBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataTransferRate.BitsPerSecond.toKiloBytesPerSecond(value);
 		final double convertBack = DataTransferRate.KiloBytesPerSecond.toBitsPerSecond(convertTo);
@@ -127,6 +141,20 @@ public class DataTransferRateTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromBitsPerSecondToPetaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.BitsPerSecond.toPetaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBytesPerSecond.toBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.66e+16,4.575","9.09e+15,1.13625","1.5e+16,1.875" })
+	public void testConvertKnownBitsPerSecondToPetaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.BitsPerSecond.toPetaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromBitsPerSecondToKibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataTransferRate.BitsPerSecond.toKibibitsPerSecond(value);
 		final double convertBack = DataTransferRate.KibibitsPerSecond.toBitsPerSecond(convertTo);
@@ -151,6 +179,678 @@ public class DataTransferRateTests {
 	@CsvSource({ "999888.0,0.953567505","1234567.0,1.17737484","900800.0,0.859069824" })
 	public void testConvertKnownBitsPerSecondToMebibitsPerSecond(double input, double expectation) {
 		final double result = DataTransferRate.BitsPerSecond.toMebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBitsPerSecondToGibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.BitsPerSecond.toGibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.GibibitsPerSecond.toBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.13e+9,6.640329957008","3.66e+9,3.408640623093","3.33e+9,3.10130417347" })
+	public void testConvertKnownBitsPerSecondToGibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.BitsPerSecond.toGibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBitsPerSecondToTebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.BitsPerSecond.toTebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.TebibitsPerSecond.toBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5e+12,2.273736754432","3.66e+12,3.328750608489","1.1e+12,1.00044417195" })
+	public void testConvertKnownBitsPerSecondToTebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.BitsPerSecond.toTebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBitsPerSecondToPebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.BitsPerSecond.toPebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.PebibitsPerSecond.toBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.0e+15,6.217248937901","2.5e+15,2.22044604925","8.125e+15,7.216449660064" })
+	public void testConvertKnownBitsPerSecondToPebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.BitsPerSecond.toPebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBitsPerSecondToKibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.BitsPerSecond.toKibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.KibibytesPerSecond.toBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "19990.0,2.440185546875","70000.0,8.544921875","67000.0,8.1787109375" })
+	public void testConvertKnownBitsPerSecondToKibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.BitsPerSecond.toKibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBitsPerSecondToMebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.BitsPerSecond.toMebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.MebibytesPerSecond.toBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4.5e+7,5.364418029785","8.1e+7,9.655952453613","7.0e+7,8.344650268555" })
+	public void testConvertKnownBitsPerSecondToMebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.BitsPerSecond.toMebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBitsPerSecondToGibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.BitsPerSecond.toGibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.GibibytesPerSecond.toBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.2e+10,1.396983861923","2.5e+10,2.910383045673","8.125e+10,9.458744898438" })
+	public void testConvertKnownBitsPerSecondToGibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.BitsPerSecond.toGibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBitsPerSecondToTebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.BitsPerSecond.toTebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.TebibytesPerSecond.toBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "42195000000000.0,4.797016117664","5.08e+13,5.775291356258","3.33e+13,3.78577169613" })
+	public void testConvertKnownBitsPerSecondToTebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.BitsPerSecond.toTebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBitsPerSecondToPebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.BitsPerSecond.toPebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.PebibytesPerSecond.toBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.5e+16,1.665334536938","2.5e+16,2.775557561563","7.13e+16,7.915890165577" })
+	public void testConvertKnownBitsPerSecondToPebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.BitsPerSecond.toPebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsPerSecondToBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibitsPerSecond.toBitsPerSecond(value);
+		final double convertBack = DataTransferRate.BitsPerSecond.toGibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00012,128849.01888","0.000366,392989.507584","0.000508,545460.846592" })
+	public void testConvertKnownGibibitsPerSecondToBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibitsPerSecond.toBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsPerSecondToKiloBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibitsPerSecond.toKiloBitsPerSecond(value);
+		final double convertBack = DataTransferRate.KiloBitsPerSecond.toGibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.42195,453065.3626368","0.8125,872415.232","0.25,268435.456" })
+	public void testConvertKnownGibibitsPerSecondToKiloBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibitsPerSecond.toKiloBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsPerSecondToMegaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibitsPerSecond.toMegaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.MegaBitsPerSecond.toGibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.3,3543.3480192","36.6,39298.9507584","12.0,12884.901888" })
+	public void testConvertKnownGibibitsPerSecondToMegaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibitsPerSecond.toMegaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsPerSecondToGigaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibitsPerSecond.toGigaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.GigaBitsPerSecond.toGibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "25.0,26.8435456","8.1,8.6973087744","7.89,8.47182299136" })
+	public void testConvertKnownGibibitsPerSecondToGigaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibitsPerSecond.toGigaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsPerSecondToTeraBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibitsPerSecond.toTeraBitsPerSecond(value);
+		final double convertBack = DataTransferRate.TeraBitsPerSecond.toGibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3660.0,3.92989507584","5555.0,5.96463583232","3300.0,3.5433480192" })
+	public void testConvertKnownGibibitsPerSecondToTeraBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibitsPerSecond.toTeraBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsPerSecondToPetaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibitsPerSecond.toPetaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBitsPerSecond.toGibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7e+6,7.1940702208","7.13e+6,7.65577920512","6.4e+6,6.8719476736" })
+	public void testConvertKnownGibibitsPerSecondToPetaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibitsPerSecond.toPetaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsPerSecondToKiloBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibitsPerSecond.toKiloBytesPerSecond(value);
+		final double convertBack = DataTransferRate.KiloBytesPerSecond.toGibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5,335544.32","3.33,446945.03424","6.4,858993.4592" })
+	public void testConvertKnownGibibitsPerSecondToKiloBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibitsPerSecond.toKiloBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsPerSecondToMegaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibitsPerSecond.toMegaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.MegaBytesPerSecond.toGibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.7,93.9524096","6.7,899.2587776","8.1,1087.1635968" })
+	public void testConvertKnownGibibitsPerSecondToMegaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibitsPerSecond.toMegaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsPerSecondToGigaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibitsPerSecond.toGigaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.GigaBytesPerSecond.toGibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "71.3,9.5697240064","50.8,6.8182605824","55.55,7.4557947904" })
+	public void testConvertKnownGibibitsPerSecondToGigaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibitsPerSecond.toGigaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsPerSecondToTeraBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibitsPerSecond.toTeraBytesPerSecond(value);
+		final double convertBack = DataTransferRate.TeraBytesPerSecond.toGibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9876.0,1.325534281728","17000.0,2.281701376","67000.0,8.992587776" })
+	public void testConvertKnownGibibitsPerSecondToTeraBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibitsPerSecond.toTeraBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsPerSecondToPetaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibitsPerSecond.toPetaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBytesPerSecond.toGibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.08e+7,6.8182605824","1.5e+7,2.01326592","6.4e+7,8.589934592" })
+	public void testConvertKnownGibibitsPerSecondToPetaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibitsPerSecond.toPetaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsPerSecondToKibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibitsPerSecond.toKibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.KibibitsPerSecond.toGibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.11,115343.36","0.09876,103557.36576","0.909,953155.584" })
+	public void testConvertKnownGibibitsPerSecondToKibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibitsPerSecond.toKibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsPerSecondToMebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibitsPerSecond.toMebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.MebibitsPerSecond.toGibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "64.0,65536.0","7.89,8079.36","90.9,93081.6" })
+	public void testConvertKnownGibibitsPerSecondToMebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibitsPerSecond.toMebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsPerSecondToTebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibitsPerSecond.toTebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.TebibitsPerSecond.toGibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5080.0,4.9609375","7130.0,6.962890625","1200.0,1.171875" })
+	public void testConvertKnownGibibitsPerSecondToTebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibitsPerSecond.toTebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsPerSecondToPebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibitsPerSecond.toPebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.PebibitsPerSecond.toGibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.999e+6,1.906394958496","3.33e+6,3.175735473633","3.3e+6,3.147125244141" })
+	public void testConvertKnownGibibitsPerSecondToPebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibitsPerSecond.toPebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsPerSecondToKibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibitsPerSecond.toKibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.KibibytesPerSecond.toGibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7,878182.4","3.33,436469.76","0.789,103415.808" })
+	public void testConvertKnownGibibitsPerSecondToKibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibitsPerSecond.toKibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsPerSecondToMebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibitsPerSecond.toMebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.MebibytesPerSecond.toGibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.08,650.24","0.7,89.6","812.5,104000.0" })
+	public void testConvertKnownGibibitsPerSecondToMebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibitsPerSecond.toMebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsPerSecondToGibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibitsPerSecond.toGibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.GibibytesPerSecond.toGibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "36.6,4.575","42.195,5.274375","25.0,3.125" })
+	public void testConvertKnownGibibitsPerSecondToGibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibitsPerSecond.toGibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsPerSecondToTebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibitsPerSecond.toTebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.TebibytesPerSecond.toGibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "71300.0,8.70361328125","25000.0,3.0517578125","67000.0,8.1787109375" })
+	public void testConvertKnownGibibitsPerSecondToTebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibitsPerSecond.toTebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibitsPerSecondToPebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibitsPerSecond.toPebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.PebibytesPerSecond.toGibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.0e+7,8.344650268555","8.125e+7,9.685754776001","2.5e+7,2.98023223877" })
+	public void testConvertKnownGibibitsPerSecondToPebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibitsPerSecond.toPebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesPerSecondToBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibytesPerSecond.toBitsPerSecond(value);
+		final double convertBack = DataTransferRate.BitsPerSecond.toGibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0000789,677745.8393088","0.000067,575525.617664","0.0000508,436368.6772736" })
+	public void testConvertKnownGibibytesPerSecondToBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibytesPerSecond.toBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesPerSecondToKiloBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibytesPerSecond.toKiloBitsPerSecond(value);
+		final double convertBack = DataTransferRate.KiloBitsPerSecond.toGibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.064,549755.813888","0.025,214748.3648","0.05555,477170.8665856" })
+	public void testConvertKnownGibibytesPerSecondToKiloBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibytesPerSecond.toKiloBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesPerSecondToMegaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibytesPerSecond.toMegaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.MegaBitsPerSecond.toGibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "71.3,612462.3364096","25.0,214748.3648","36.6,314391.6060672" })
+	public void testConvertKnownGibibytesPerSecondToMegaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibytesPerSecond.toMegaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesPerSecondToGigaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibytesPerSecond.toGigaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.GigaBitsPerSecond.toGibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "17.0,146.028888064","7.89,67.77458393088","64.0,549.755813888" })
+	public void testConvertKnownGibibytesPerSecondToGigaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibytesPerSecond.toGigaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesPerSecondToTeraBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibytesPerSecond.toTeraBitsPerSecond(value);
+		final double convertBack = DataTransferRate.TeraBitsPerSecond.toGibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "700.0,6.0129542144","450.0,3.8654705664","120.0,1.03079215104" })
+	public void testConvertKnownGibibytesPerSecondToTeraBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibytesPerSecond.toTeraBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesPerSecondToPetaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibytesPerSecond.toPetaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBitsPerSecond.toGibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.1e+6,9.4489280512","555500.0,4.771708665856","812500.0,6.979321856" })
+	public void testConvertKnownGibibytesPerSecondToPetaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibytesPerSecond.toPetaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesPerSecondToKiloBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibytesPerSecond.toKiloBytesPerSecond(value);
+		final double convertBack = DataTransferRate.KiloBytesPerSecond.toGibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.1234,132499.7410816","0.12,128849.01888","0.508,545460.846592" })
+	public void testConvertKnownGibibytesPerSecondToKiloBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibytesPerSecond.toKiloBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesPerSecondToMegaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibytesPerSecond.toMegaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.MegaBytesPerSecond.toGibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "71.3,76557.7920512","1.1,1181.1160064","17.0,18253.611008" })
+	public void testConvertKnownGibibytesPerSecondToMegaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibytesPerSecond.toMegaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesPerSecondToGigaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibytesPerSecond.toGigaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.GigaBytesPerSecond.toGibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "812.5,872.415232","4.5,4.831838208","36.6,39.2989507584" })
+	public void testConvertKnownGibibytesPerSecondToGigaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibytesPerSecond.toGigaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesPerSecondToTeraBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibytesPerSecond.toTeraBytesPerSecond(value);
+		final double convertBack = DataTransferRate.TeraBytesPerSecond.toGibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4500.0,4.831838208","7130.0,7.65577920512","6700.0,7.1940702208" })
+	public void testConvertKnownGibibytesPerSecondToTeraBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibytesPerSecond.toTeraBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesPerSecondToPetaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibytesPerSecond.toPetaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBytesPerSecond.toGibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4219500.0,4.530653626368","6.7e+6,7.1940702208","1.7e+6,1.8253611008" })
+	public void testConvertKnownGibibytesPerSecondToPetaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibytesPerSecond.toPetaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesPerSecondToKibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibytesPerSecond.toKibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.KibibitsPerSecond.toGibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0366,307023.0528","0.033,276824.064","0.015,125829.12" })
+	public void testConvertKnownGibibytesPerSecondToKibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibytesPerSecond.toKibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesPerSecondToMebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibytesPerSecond.toMebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.MebibitsPerSecond.toGibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "19.99,163758.08","12.34,101089.28","1.1,9011.2" })
+	public void testConvertKnownGibibytesPerSecondToMebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibytesPerSecond.toMebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesPerSecondToGibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibytesPerSecond.toGibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.GibibitsPerSecond.toGibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "333.0,2664.0","1.1,8.8","42.195,337.56" })
+	public void testConvertKnownGibibytesPerSecondToGibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibytesPerSecond.toGibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesPerSecondToTebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibytesPerSecond.toTebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.TebibitsPerSecond.toGibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "508.0,3.96875","700.0,5.46875","640.0,5.0" })
+	public void testConvertKnownGibibytesPerSecondToTebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibytesPerSecond.toTebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesPerSecondToPebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibytesPerSecond.toPebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.PebibitsPerSecond.toGibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "170000.0,1.296997070313","150000.0,1.144409179688","421950.0,3.219223022461" })
+	public void testConvertKnownGibibytesPerSecondToPebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibytesPerSecond.toPebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesPerSecondToKibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibytesPerSecond.toKibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.KibibytesPerSecond.toGibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.17,178257.92","0.333,349175.808","0.09876,103557.36576" })
+	public void testConvertKnownGibibytesPerSecondToKibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibytesPerSecond.toKibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesPerSecondToMebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibytesPerSecond.toMebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.MebibytesPerSecond.toGibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "812.5,832000.0","123.4,126361.6","5.08,5201.92" })
+	public void testConvertKnownGibibytesPerSecondToMebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibytesPerSecond.toMebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesPerSecondToTebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibytesPerSecond.toTebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.TebibytesPerSecond.toGibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5555.0,5.4248046875","8125.0,7.9345703125","1234.0,1.205078125" })
+	public void testConvertKnownGibibytesPerSecondToTebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibytesPerSecond.toTebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGibibytesPerSecondToPebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GibibytesPerSecond.toPebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.PebibytesPerSecond.toGibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4.5e+6,4.291534423828","7.89e+6,7.524490356445","1.234e+6,1.176834106445" })
+	public void testConvertKnownGibibytesPerSecondToPebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GibibytesPerSecond.toPebibytesPerSecond(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -211,6 +911,20 @@ public class DataTransferRateTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromGigaBitsPerSecondToPetaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GigaBitsPerSecond.toPetaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBitsPerSecond.toGigaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4.5e+6,4.5","6.7e+6,6.7","4219500.0,4.2195" })
+	public void testConvertKnownGigaBitsPerSecondToPetaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GigaBitsPerSecond.toPetaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromGigaBitsPerSecondToKiloBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataTransferRate.GigaBitsPerSecond.toKiloBytesPerSecond(value);
 		final double convertBack = DataTransferRate.KiloBytesPerSecond.toGigaBitsPerSecond(convertTo);
@@ -267,6 +981,20 @@ public class DataTransferRateTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromGigaBitsPerSecondToPetaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GigaBitsPerSecond.toPetaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBytesPerSecond.toGigaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.4e+7,8.0","1.2e+7,1.5","8.125e+6,1.015625" })
+	public void testConvertKnownGigaBitsPerSecondToPetaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GigaBitsPerSecond.toPetaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromGigaBitsPerSecondToKibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataTransferRate.GigaBitsPerSecond.toKibibitsPerSecond(value);
 		final double convertBack = DataTransferRate.KibibitsPerSecond.toGigaBitsPerSecond(convertTo);
@@ -295,6 +1023,118 @@ public class DataTransferRateTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromGigaBitsPerSecondToGibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GigaBitsPerSecond.toGibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.GibibitsPerSecond.toGigaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5,2.328306436539","6.7,6.239861249924","12.0,11.17587089539" })
+	public void testConvertKnownGigaBitsPerSecondToGibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GigaBitsPerSecond.toGibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigaBitsPerSecondToTebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GigaBitsPerSecond.toTebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.TebibitsPerSecond.toGigaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1500.0,1.364242052659","9876.0,8.982169674709","5555.0,5.052243068349" })
+	public void testConvertKnownGigaBitsPerSecondToTebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GigaBitsPerSecond.toTebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigaBitsPerSecondToPebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GigaBitsPerSecond.toPebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.PebibitsPerSecond.toGigaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5e+6,2.22044604925","4.5e+6,3.996802888651","9.09e+6,8.073541835074" })
+	public void testConvertKnownGigaBitsPerSecondToPebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GigaBitsPerSecond.toPebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigaBitsPerSecondToKibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GigaBitsPerSecond.toKibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.KibibytesPerSecond.toGigaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5,305175.78125","1.5,183105.46875","5.08,620117.1875" })
+	public void testConvertKnownGigaBitsPerSecondToKibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GigaBitsPerSecond.toKibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigaBitsPerSecondToMebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GigaBitsPerSecond.toMebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.MebibytesPerSecond.toGigaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "90.9,10836.12442017","25.0,2980.23223877","12.0,1430.511474609" })
+	public void testConvertKnownGigaBitsPerSecondToMebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GigaBitsPerSecond.toMebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigaBitsPerSecondToGibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GigaBitsPerSecond.toGibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.GibibytesPerSecond.toGigaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "64.0,7.450580596924","33.0,3.841705620289","78.9,9.185168892145" })
+	public void testConvertKnownGigaBitsPerSecondToGibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GigaBitsPerSecond.toGibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigaBitsPerSecondToTebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GigaBitsPerSecond.toTebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.TebibytesPerSecond.toGigaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "17000.0,1.932676241267","15000.0,1.705302565824","9876.0,1.122771209339" })
+	public void testConvertKnownGigaBitsPerSecondToTebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GigaBitsPerSecond.toTebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigaBitsPerSecondToPebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GigaBitsPerSecond.toPebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.PebibytesPerSecond.toGigaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.13e+7,7.915890165577","7.89e+7,8.759659664292","6.4e+7,7.105427357601" })
+	public void testConvertKnownGigaBitsPerSecondToPebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GigaBitsPerSecond.toPebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromGigaBytesPerSecondToBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataTransferRate.GigaBytesPerSecond.toBitsPerSecond(value);
 		final double convertBack = DataTransferRate.BitsPerSecond.toGigaBytesPerSecond(convertTo);
@@ -302,7 +1142,7 @@ public class DataTransferRateTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.004,32000000.0","0.012,96000000.0","3e-9,24.0" })
+	@CsvSource({ "0.004,32000000.0","0.012,96000000.0","3.0e-9,24.0" })
 	public void testConvertKnownGigaBytesPerSecondToBitsPerSecond(double input, double expectation) {
 		final double result = DataTransferRate.GigaBytesPerSecond.toBitsPerSecond(input);
 		assertEquals(expectation, result, 0.01);
@@ -365,6 +1205,20 @@ public class DataTransferRateTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromGigaBytesPerSecondToPetaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GigaBytesPerSecond.toPetaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBitsPerSecond.toGigaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "700000.0,5.6","330000.0,2.64","199900.0,1.5992" })
+	public void testConvertKnownGigaBytesPerSecondToPetaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GigaBytesPerSecond.toPetaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromGigaBytesPerSecondToKiloBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataTransferRate.GigaBytesPerSecond.toKiloBytesPerSecond(value);
 		final double convertBack = DataTransferRate.KiloBytesPerSecond.toGigaBytesPerSecond(convertTo);
@@ -407,6 +1261,20 @@ public class DataTransferRateTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromGigaBytesPerSecondToPetaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GigaBytesPerSecond.toPetaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBytesPerSecond.toGigaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9.09e+6,9.09","3.33e+6,3.33","1.999e+6,1.999" })
+	public void testConvertKnownGigaBytesPerSecondToPetaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GigaBytesPerSecond.toPetaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromGigaBytesPerSecondToKibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataTransferRate.GigaBytesPerSecond.toKibibitsPerSecond(value);
 		final double convertBack = DataTransferRate.KibibitsPerSecond.toGigaBytesPerSecond(convertTo);
@@ -428,9 +1296,121 @@ public class DataTransferRateTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.009,68.66451","1.2,9155.268","19.2,146484.288" })
+	@CsvSource({ "0.009,68.66451","17.0,129699.7070313","15.0,114440.9179688" })
 	public void testConvertKnownGigaBytesPerSecondToMebibitsPerSecond(double input, double expectation) {
 		final double result = DataTransferRate.GigaBytesPerSecond.toMebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigaBytesPerSecondToGibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GigaBytesPerSecond.toGibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.GibibitsPerSecond.toGigaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "64.0,476.8371582031","25.0,186.2645149231","123.4,919.4016456604" })
+	public void testConvertKnownGigaBytesPerSecondToGibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GigaBytesPerSecond.toGibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigaBytesPerSecondToTebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GigaBytesPerSecond.toTebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.TebibitsPerSecond.toGigaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "670.0,4.874891601503","640.0,4.656612873077","1234.0,8.978531695902" })
+	public void testConvertKnownGigaBytesPerSecondToTebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GigaBytesPerSecond.toTebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigaBytesPerSecondToPebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GigaBytesPerSecond.toPebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.PebibitsPerSecond.toGigaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "508000.0,3.609557097661","250000.0,1.7763568394","1.1e+6,7.815970093361" })
+	public void testConvertKnownGigaBytesPerSecondToPebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GigaBytesPerSecond.toPebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigaBytesPerSecondToKibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GigaBytesPerSecond.toKibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.KibibytesPerSecond.toGigaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.67,654296.875","0.9876,964453.125","0.25,244140.625" })
+	public void testConvertKnownGigaBytesPerSecondToKibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GigaBytesPerSecond.toKibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigaBytesPerSecondToMebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GigaBytesPerSecond.toMebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.MebibytesPerSecond.toGigaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "71.3,67996.97875977","150.0,143051.1474609","4.5,4291.534423828" })
+	public void testConvertKnownGigaBytesPerSecondToMebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GigaBytesPerSecond.toMebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigaBytesPerSecondToGibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GigaBytesPerSecond.toGibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.GibibytesPerSecond.toGigaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "150.0,139.6983861923","2.5,2.328306436539","4.5,4.19095158577" })
+	public void testConvertKnownGigaBytesPerSecondToGibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GigaBytesPerSecond.toGibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigaBytesPerSecondToTebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GigaBytesPerSecond.toTebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.TebibytesPerSecond.toGigaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4219.5,3.837612894131","2500.0,2.273736754432","1500.0,1.364242052659" })
+	public void testConvertKnownGigaBytesPerSecondToTebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GigaBytesPerSecond.toTebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGigaBytesPerSecondToPebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.GigaBytesPerSecond.toPebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.PebibytesPerSecond.toGigaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.33e+6,2.957634137601","1.234e+6,1.09601216991","1.7e+6,1.50990331349" })
+	public void testConvertKnownGigaBytesPerSecondToPebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.GigaBytesPerSecond.toPebibytesPerSecond(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -505,6 +1485,20 @@ public class DataTransferRateTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromKibibitsPerSecondToPetaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibitsPerSecond.toPetaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBitsPerSecond.toKibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.33e+12,3.40992","1.5e+12,1.536","4219500000000.0,4.320768" })
+	public void testConvertKnownKibibitsPerSecondToPetaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibitsPerSecond.toPetaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromKibibitsPerSecondToKiloBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataTransferRate.KibibitsPerSecond.toKiloBytesPerSecond(value);
 		final double convertBack = DataTransferRate.KiloBytesPerSecond.toKibibitsPerSecond(convertTo);
@@ -540,7 +1534,7 @@ public class DataTransferRateTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "12345678.0,1.580347926","8e12,1024000.00","1.2e5,0.01536" })
+	@CsvSource({ "12345678.0,1.580347926","8.0e12,1024000.00","1.2e5,0.01536" })
 	public void testConvertKnownKibibitsPerSecondToGigaBytesPerSecond(double input, double expectation) {
 		final double result = DataTransferRate.KibibitsPerSecond.toGigaBytesPerSecond(input);
 		assertEquals(expectation, result, 0.01);
@@ -554,9 +1548,23 @@ public class DataTransferRateTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "120000000.0,0.01536","88e12,11264.0","9000000.0,0.001152" })
+	@CsvSource({ "120000000.0,0.01536","88.0e12,11264.0","9000000.0,0.001152" })
 	public void testConvertKnownKibibitsPerSecondToTeraBytesPerSecond(double input, double expectation) {
 		final double result = DataTransferRate.KibibitsPerSecond.toTeraBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibitsPerSecondToPetaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibitsPerSecond.toPetaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBytesPerSecond.toKibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.0e+13,8.96","1.234e+13,1.57952","3.33e+13,4.2624" })
+	public void testConvertKnownKibibitsPerSecondToPetaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibitsPerSecond.toPetaBytesPerSecond(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -571,6 +1579,398 @@ public class DataTransferRateTests {
 	@CsvSource({ "600.0,0.5859375","12345.0,12.055664","101.0,0.0986328" })
 	public void testConvertKnownKibibitsPerSecondToMebibitsPerSecond(double input, double expectation) {
 		final double result = DataTransferRate.KibibitsPerSecond.toMebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibitsPerSecondToGibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibitsPerSecond.toGibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.GibibitsPerSecond.toKibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.13e+6,6.799697875977","1.999e+6,1.906394958496","7.89e+6,7.524490356445" })
+	public void testConvertKnownKibibitsPerSecondToGibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibitsPerSecond.toGibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibitsPerSecondToTebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibitsPerSecond.toTebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.TebibitsPerSecond.toKibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5e+9,2.328306436539","7.13e+9,6.640329957008","5.08e+9,4.731118679047" })
+	public void testConvertKnownKibibitsPerSecondToTebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibitsPerSecond.toTebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibitsPerSecondToPebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibitsPerSecond.toPebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.PebibitsPerSecond.toKibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.2e+12,1.091393642128","3.3e+12,3.001332515851","3.66e+12,3.328750608489" })
+	public void testConvertKnownKibibitsPerSecondToPebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibitsPerSecond.toPebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibitsPerSecondToKibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibitsPerSecond.toKibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.KibibytesPerSecond.toKibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "17.0,2.125","98.76,12.345","55.55,6.94375" })
+	public void testConvertKnownKibibitsPerSecondToKibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibitsPerSecond.toKibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibitsPerSecondToMebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibitsPerSecond.toMebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.MebibytesPerSecond.toKibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "50800.0,6.201171875","25000.0,3.0517578125","12000.0,1.46484375" })
+	public void testConvertKnownKibibitsPerSecondToMebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibitsPerSecond.toMebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibitsPerSecondToGibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibitsPerSecond.toGibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.GibibytesPerSecond.toKibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.13e+7,8.499622344971","2.5e+7,2.98023223877","8.1e+7,9.655952453613" })
+	public void testConvertKnownKibibitsPerSecondToGibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibitsPerSecond.toGibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibitsPerSecondToTebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibitsPerSecond.toTebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.TebibytesPerSecond.toKibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.999e+10,2.32714228332","7.89e+10,9.185168892145","42195000000.0,4.912144504488" })
+	public void testConvertKnownKibibitsPerSecondToTebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibitsPerSecond.toTebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibitsPerSecondToPebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibitsPerSecond.toPebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.PebibytesPerSecond.toKibibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.0e+13,7.958078640513","6.4e+13,7.275957614183","9.876e+12,1.122771209339" })
+	public void testConvertKnownKibibitsPerSecondToPebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibitsPerSecond.toPebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesPerSecondToBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibytesPerSecond.toBitsPerSecond(value);
+		final double convertBack = DataTransferRate.BitsPerSecond.toKibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.89,64634.88","64.0,524288.0","12.0,98304.0" })
+	public void testConvertKnownKibibytesPerSecondToBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibytesPerSecond.toBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesPerSecondToKiloBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibytesPerSecond.toKiloBitsPerSecond(value);
+		final double convertBack = DataTransferRate.KiloBitsPerSecond.toKibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "812.5,6656.0","150.0,1228.8","90.9,744.6528" })
+	public void testConvertKnownKibibytesPerSecondToKiloBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibytesPerSecond.toKiloBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesPerSecondToMegaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibytesPerSecond.toMegaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.MegaBitsPerSecond.toKibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "555.5,4.550656","150.0,1.2288","987.6,8.0904192" })
+	public void testConvertKnownKibibytesPerSecondToMegaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibytesPerSecond.toMegaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesPerSecondToGigaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibytesPerSecond.toGigaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.GigaBitsPerSecond.toKibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "199900.0,1.6375808","333000.0,2.727936","640000.0,5.24288" })
+	public void testConvertKnownKibibytesPerSecondToGigaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibytesPerSecond.toGigaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesPerSecondToTeraBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibytesPerSecond.toTeraBitsPerSecond(value);
+		final double convertBack = DataTransferRate.TeraBitsPerSecond.toKibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.234e+8,1.0108928","3.66e+8,2.998272","6.7e+8,5.48864" })
+	public void testConvertKnownKibibytesPerSecondToTeraBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibytesPerSecond.toTeraBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesPerSecondToPetaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibytesPerSecond.toPetaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBitsPerSecond.toKibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.3e+11,2.70336","1.5e+11,1.2288","421950000000.0,3.4566144" })
+	public void testConvertKnownKibibytesPerSecondToPetaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibytesPerSecond.toPetaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesPerSecondToKiloBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibytesPerSecond.toKiloBytesPerSecond(value);
+		final double convertBack = DataTransferRate.KiloBytesPerSecond.toKibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "123.4,126.3616","98.76,101.13024","55.55,56.8832" })
+	public void testConvertKnownKibibytesPerSecondToKiloBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibytesPerSecond.toKiloBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesPerSecondToMegaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibytesPerSecond.toMegaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.MegaBytesPerSecond.toKibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2500.0,2.56","8125.0,8.32","4219.5,4.320768" })
+	public void testConvertKnownKibibytesPerSecondToMegaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibytesPerSecond.toMegaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesPerSecondToGigaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibytesPerSecond.toGigaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.GigaBytesPerSecond.toKibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.555e+6,5.68832","6.7e+6,6.8608","1.7e+6,1.7408" })
+	public void testConvertKnownKibibytesPerSecondToGigaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibytesPerSecond.toGigaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesPerSecondToTeraBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibytesPerSecond.toTeraBytesPerSecond(value);
+		final double convertBack = DataTransferRate.TeraBytesPerSecond.toKibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.13e+9,7.30112","1.5e+9,1.536","9.876e+8,1.0113024" })
+	public void testConvertKnownKibibytesPerSecondToTeraBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibytesPerSecond.toTeraBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesPerSecondToPetaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibytesPerSecond.toPetaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBytesPerSecond.toKibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.0e+12,7.168","1.5e+12,1.536","5.08e+12,5.20192" })
+	public void testConvertKnownKibibytesPerSecondToPetaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibytesPerSecond.toPetaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesPerSecondToKibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibytesPerSecond.toKibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.KibibitsPerSecond.toKibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "25.0,200.0","150.0,1200.0","90.9,727.2" })
+	public void testConvertKnownKibibytesPerSecondToKibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibytesPerSecond.toKibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesPerSecondToMebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibytesPerSecond.toMebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.MebibitsPerSecond.toKibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "330.0,2.578125","450.0,3.515625","713.0,5.5703125" })
+	public void testConvertKnownKibibytesPerSecondToMebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibytesPerSecond.toMebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesPerSecondToGibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibytesPerSecond.toGibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.GibibitsPerSecond.toKibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "670000.0,5.111694335938","450000.0,3.433227539063","366000.0,2.792358398438" })
+	public void testConvertKnownKibibytesPerSecondToGibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibytesPerSecond.toGibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesPerSecondToTebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibytesPerSecond.toTebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.TebibitsPerSecond.toKibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.13e+8,5.312263965607","3.33e+8,2.481043338776","1.2e+9,8.940696716309" })
+	public void testConvertKnownKibibytesPerSecondToTebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibytesPerSecond.toTebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesPerSecondToPebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibytesPerSecond.toPebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.PebibitsPerSecond.toKibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.33e+11,2.422893885523","3.3e+11,2.401066012681","7.0e+11,5.093170329928" })
+	public void testConvertKnownKibibytesPerSecondToPebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibytesPerSecond.toPebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesPerSecondToMebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibytesPerSecond.toMebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.MebibytesPerSecond.toKibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3660.0,3.57421875","7890.0,7.705078125","6700.0,6.54296875" })
+	public void testConvertKnownKibibytesPerSecondToMebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibytesPerSecond.toMebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesPerSecondToGibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibytesPerSecond.toGibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.GibibytesPerSecond.toKibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.1e+6,7.724761962891","6.7e+6,6.389617919922","3.33e+6,3.175735473633" })
+	public void testConvertKnownKibibytesPerSecondToGibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibytesPerSecond.toGibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesPerSecondToTebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibytesPerSecond.toTebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.TebibytesPerSecond.toKibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.66e+9,3.408640623093","1.7e+9,1.583248376846","1.234e+9,1.149252057076" })
+	public void testConvertKnownKibibytesPerSecondToTebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibytesPerSecond.toTebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKibibytesPerSecondToPebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KibibytesPerSecond.toPebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.PebibytesPerSecond.toKibibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.66e+12,3.328750608489","6.4e+12,5.820766091347","4.5e+12,4.092726157978" })
+	public void testConvertKnownKibibytesPerSecondToPebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KibibytesPerSecond.toPebibytesPerSecond(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -631,6 +2031,20 @@ public class DataTransferRateTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromKiloBitsPerSecondToPetaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KiloBitsPerSecond.toPetaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBitsPerSecond.toKiloBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.2e+12,1.2","6.7e+12,6.7","8.125e+12,8.125" })
+	public void testConvertKnownKiloBitsPerSecondToPetaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KiloBitsPerSecond.toPetaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromKiloBitsPerSecondToKiloBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataTransferRate.KiloBitsPerSecond.toKiloBytesPerSecond(value);
 		final double convertBack = DataTransferRate.KiloBytesPerSecond.toKiloBitsPerSecond(convertTo);
@@ -687,6 +2101,20 @@ public class DataTransferRateTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromKiloBitsPerSecondToPetaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KiloBitsPerSecond.toPetaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBytesPerSecond.toKiloBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.33e+13,4.1625","6.7e+13,8.375","6.4e+13,8.0" })
+	public void testConvertKnownKiloBitsPerSecondToPetaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KiloBitsPerSecond.toPetaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromKiloBitsPerSecondToKibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataTransferRate.KiloBitsPerSecond.toKibibitsPerSecond(value);
 		final double convertBack = DataTransferRate.KibibitsPerSecond.toKiloBitsPerSecond(convertTo);
@@ -711,6 +2139,118 @@ public class DataTransferRateTests {
 	@CsvSource({ "77790.0,74.186325","123456.0,117.736816","23972.0,22.861481" })
 	public void testConvertKnownKiloBitsPerSecondToMebibitsPerSecond(double input, double expectation) {
 		final double result = DataTransferRate.KiloBitsPerSecond.toMebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKiloBitsPerSecondToGibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KiloBitsPerSecond.toGibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.GibibitsPerSecond.toKiloBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4219500.0,3.92971560359","6.7e+6,6.239861249924","7.89e+6,7.348135113716" })
+	public void testConvertKnownKiloBitsPerSecondToGibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KiloBitsPerSecond.toGibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKiloBitsPerSecondToTebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KiloBitsPerSecond.toTebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.TebibitsPerSecond.toKiloBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.1e+9,1.00044417195","3.3e+9,3.001332515851","7.89e+9,7.175913196988" })
+	public void testConvertKnownKiloBitsPerSecondToTebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KiloBitsPerSecond.toTebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKiloBitsPerSecondToPebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KiloBitsPerSecond.toPebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.PebibitsPerSecond.toKiloBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5e+12,2.22044604925","1.7e+12,1.50990331349","1.2e+12,1.06581410364" })
+	public void testConvertKnownKiloBitsPerSecondToPebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KiloBitsPerSecond.toPebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKiloBitsPerSecondToKibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KiloBitsPerSecond.toKibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.KibibytesPerSecond.toKiloBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "12.0,1.46484375","55.55,6.781005859375","33.0,4.0283203125" })
+	public void testConvertKnownKiloBitsPerSecondToKibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KiloBitsPerSecond.toKibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKiloBitsPerSecondToMebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KiloBitsPerSecond.toMebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.MebibytesPerSecond.toKiloBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "25000.0,2.98023223877","78900.0,9.405612945557","42195.0,5.030035972595" })
+	public void testConvertKnownKiloBitsPerSecondToMebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KiloBitsPerSecond.toMebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKiloBitsPerSecondToGibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KiloBitsPerSecond.toGibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.GibibytesPerSecond.toKiloBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.4e+7,7.450580596924","7.89e+7,9.185168892145","8.1e+7,9.429641067982" })
+	public void testConvertKnownKiloBitsPerSecondToGibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KiloBitsPerSecond.toGibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKiloBitsPerSecondToTebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KiloBitsPerSecond.toTebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.TebibytesPerSecond.toKiloBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.1e+10,9.208633855451","9.09e+9,1.033413354889","1.5e+10,1.705302565824" })
+	public void testConvertKnownKiloBitsPerSecondToTebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KiloBitsPerSecond.toTebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKiloBitsPerSecondToPebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KiloBitsPerSecond.toPebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.PebibytesPerSecond.toKiloBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.13e+13,7.915890165577","3.3e+13,3.663735981263","7.89e+13,8.759659664292" })
+	public void testConvertKnownKiloBitsPerSecondToPebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KiloBitsPerSecond.toPebibytesPerSecond(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -785,6 +2325,20 @@ public class DataTransferRateTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromKiloBytesPerSecondToPetaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KiloBytesPerSecond.toPetaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBitsPerSecond.toKiloBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.1e+12,8.8","9.876e+11,7.9008","5.08e+11,4.064" })
+	public void testConvertKnownKiloBytesPerSecondToPetaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KiloBytesPerSecond.toPetaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromKiloBytesPerSecondToMegaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataTransferRate.KiloBytesPerSecond.toMegaBytesPerSecond(value);
 		final double convertBack = DataTransferRate.MegaBytesPerSecond.toKiloBytesPerSecond(convertTo);
@@ -820,9 +2374,23 @@ public class DataTransferRateTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.9,9e-10","140000000.0,0.14","7.0,7e-9" })
+	@CsvSource({ "0.9,9.0e-10","140000000.0,0.14","7.0,7.0e-9" })
 	public void testConvertKnownKiloBytesPerSecondToTeraBytesPerSecond(double input, double expectation) {
 		final double result = DataTransferRate.KiloBytesPerSecond.toTeraBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKiloBytesPerSecondToPetaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KiloBytesPerSecond.toPetaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBytesPerSecond.toKiloBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7e+12,6.7","3.3e+12,3.3","7.89e+12,7.89" })
+	public void testConvertKnownKiloBytesPerSecondToPetaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KiloBytesPerSecond.toPetaBytesPerSecond(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -834,7 +2402,7 @@ public class DataTransferRateTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.009,0.0703125","6e+3,46875.0","1.23,9.609375" })
+	@CsvSource({ "0.009,0.0703125","6.0e+3,46875.0","1.23,9.609375" })
 	public void testConvertKnownKiloBytesPerSecondToKibibitsPerSecond(double input, double expectation) {
 		final double result = DataTransferRate.KiloBytesPerSecond.toKibibitsPerSecond(input);
 		assertEquals(expectation, result, 0.01);
@@ -851,6 +2419,118 @@ public class DataTransferRateTests {
 	@CsvSource({ "70.0,0.534058","9.0,0.0686646","10022.0,76.461792" })
 	public void testConvertKnownKiloBytesPerSecondToMebibitsPerSecond(double input, double expectation) {
 		final double result = DataTransferRate.KiloBytesPerSecond.toMebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKiloBytesPerSecondToGibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KiloBytesPerSecond.toGibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.GibibitsPerSecond.toKiloBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "987600.0,7.358193397522","250000.0,1.862645149231","810000.0,6.034970283508" })
+	public void testConvertKnownKiloBytesPerSecondToGibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KiloBytesPerSecond.toGibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKiloBytesPerSecondToTebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KiloBytesPerSecond.toTebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.TebibitsPerSecond.toKiloBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9.876e+8,7.185735739768","1.7e+8,1.236912794411","3.3e+8,2.401066012681" })
+	public void testConvertKnownKiloBytesPerSecondToTebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KiloBytesPerSecond.toTebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKiloBytesPerSecondToPebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KiloBytesPerSecond.toPebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.PebibitsPerSecond.toKiloBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.33e+11,2.366107310081","9.876e+11,7.017320058367","7.89e+11,5.606182185147" })
+	public void testConvertKnownKiloBytesPerSecondToPebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KiloBytesPerSecond.toPebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKiloBytesPerSecondToKibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KiloBytesPerSecond.toKibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.KibibytesPerSecond.toKiloBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.89,7.705078125","17.0,16.6015625","98.76,96.4453125" })
+	public void testConvertKnownKiloBytesPerSecondToKibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KiloBytesPerSecond.toKibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKiloBytesPerSecondToMebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KiloBytesPerSecond.toMebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.MebibytesPerSecond.toKiloBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9876.0,9.418487548828","7000.0,6.675720214844","9090.0,8.668899536133" })
+	public void testConvertKnownKiloBytesPerSecondToMebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KiloBytesPerSecond.toMebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKiloBytesPerSecondToGibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KiloBytesPerSecond.toGibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.GibibytesPerSecond.toKiloBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.125e+6,7.566995918751","5.555e+6,5.173496901989","8.1e+6,7.543712854385" })
+	public void testConvertKnownKiloBytesPerSecondToGibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KiloBytesPerSecond.toGibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKiloBytesPerSecondToTebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KiloBytesPerSecond.toTebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.TebibytesPerSecond.toKiloBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9.876e+9,8.982169674709","2.5e+9,2.273736754432","1.2e+9,1.091393642128" })
+	public void testConvertKnownKiloBytesPerSecondToTebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KiloBytesPerSecond.toTebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKiloBytesPerSecondToPebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.KiloBytesPerSecond.toPebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.PebibytesPerSecond.toKiloBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.555e+12,4.933831121434","1.7e+12,1.50990331349","1.1e+13,9.769962616701" })
+	public void testConvertKnownKiloBytesPerSecondToPebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.KiloBytesPerSecond.toPebibytesPerSecond(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -925,6 +2605,20 @@ public class DataTransferRateTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromMebibitsPerSecondToPetaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibitsPerSecond.toPetaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBitsPerSecond.toMebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.2e+9,1.2582912","3.66e+9,3.83778816","1.5e+9,1.572864" })
+	public void testConvertKnownMebibitsPerSecondToPetaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibitsPerSecond.toPetaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromMebibitsPerSecondToKiloBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataTransferRate.MebibitsPerSecond.toKiloBytesPerSecond(value);
 		final double convertBack = DataTransferRate.KiloBytesPerSecond.toMebibitsPerSecond(convertTo);
@@ -981,6 +2675,20 @@ public class DataTransferRateTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromMebibitsPerSecondToPetaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibitsPerSecond.toPetaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBytesPerSecond.toMebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5e+10,3.2768","9.09e+9,1.19144448","9.876e+9,1.294467072" })
+	public void testConvertKnownMebibitsPerSecondToPetaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibitsPerSecond.toPetaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromMebibitsPerSecondToKibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataTransferRate.MebibitsPerSecond.toKibibitsPerSecond(value);
 		final double convertBack = DataTransferRate.KibibitsPerSecond.toMebibitsPerSecond(convertTo);
@@ -991,6 +2699,398 @@ public class DataTransferRateTests {
 	@CsvSource({ "5.0,5120.0","1234.56,1264189.44","505.0,517120.0" })
 	public void testConvertKnownMebibitsPerSecondToKibibitsPerSecond(double input, double expectation) {
 		final double result = DataTransferRate.MebibitsPerSecond.toKibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibitsPerSecondToGibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibitsPerSecond.toGibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.GibibitsPerSecond.toMebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3300.0,3.22265625","7000.0,6.8359375","1200.0,1.171875" })
+	public void testConvertKnownMebibitsPerSecondToGibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibitsPerSecond.toGibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibitsPerSecondToTebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibitsPerSecond.toTebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.TebibitsPerSecond.toMebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.2e+6,1.144409179688","2.5e+6,2.384185791016","1.999e+6,1.906394958496" })
+	public void testConvertKnownMebibitsPerSecondToTebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibitsPerSecond.toTebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibitsPerSecondToPebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibitsPerSecond.toPebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.PebibitsPerSecond.toMebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5e+9,2.328306436539","9.09e+9,8.465722203255","1.7e+9,1.583248376846" })
+	public void testConvertKnownMebibitsPerSecondToPebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibitsPerSecond.toPebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibitsPerSecondToKibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibitsPerSecond.toKibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.KibibytesPerSecond.toMebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.3,422.4","333.0,42624.0","55.55,7110.4" })
+	public void testConvertKnownMebibitsPerSecondToKibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibitsPerSecond.toKibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibitsPerSecondToMebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibitsPerSecond.toMebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.MebibytesPerSecond.toMebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "90.9,11.3625","123.4,15.425","42.195,5.274375" })
+	public void testConvertKnownMebibitsPerSecondToMebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibitsPerSecond.toMebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibitsPerSecondToGibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibitsPerSecond.toGibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.GibibytesPerSecond.toMebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "25000.0,3.0517578125","42195.0,5.150756835938","78900.0,9.63134765625" })
+	public void testConvertKnownMebibitsPerSecondToGibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibitsPerSecond.toGibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibitsPerSecondToTebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibitsPerSecond.toTebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.TebibytesPerSecond.toMebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "42195000.0,5.030035972595","6.7e+7,7.987022399902","5.08e+7,6.05583190918" })
+	public void testConvertKnownMebibitsPerSecondToTebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibitsPerSecond.toTebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibitsPerSecondToPebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibitsPerSecond.toPebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.PebibytesPerSecond.toMebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.5e+10,1.746229827404","2.5e+10,2.910383045673","4.5e+10,5.238689482212" })
+	public void testConvertKnownMebibitsPerSecondToPebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibitsPerSecond.toPebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesPerSecondToBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibytesPerSecond.toBitsPerSecond(value);
+		final double convertBack = DataTransferRate.BitsPerSecond.toMebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.081,679477.248","0.0713,598107.7504","0.025,209715.2" })
+	public void testConvertKnownMebibytesPerSecondToBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibytesPerSecond.toBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesPerSecondToKiloBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibytesPerSecond.toKiloBitsPerSecond(value);
+		final double convertBack = DataTransferRate.KiloBitsPerSecond.toMebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "12.34,103515.42272","55.55,465987.1744","8.1,67947.7248" })
+	public void testConvertKnownMebibytesPerSecondToKiloBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibytesPerSecond.toKiloBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesPerSecondToMegaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibytesPerSecond.toMegaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.MegaBitsPerSecond.toMebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "25.0,209.7152","5.08,42.61412864","36.6,307.0230528" })
+	public void testConvertKnownMebibytesPerSecondToMegaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibytesPerSecond.toMegaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesPerSecondToGigaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibytesPerSecond.toGigaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.GigaBitsPerSecond.toMebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "333.0,2.793406464","987.6,8.2845892608","150.0,1.2582912" })
+	public void testConvertKnownMebibytesPerSecondToGigaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibytesPerSecond.toGigaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesPerSecondToTeraBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibytesPerSecond.toTeraBitsPerSecond(value);
+		final double convertBack = DataTransferRate.TeraBitsPerSecond.toMebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "713000.0,5.981077504","199900.0,1.6768827392","450000.0,3.7748736" })
+	public void testConvertKnownMebibytesPerSecondToTeraBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibytesPerSecond.toTeraBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesPerSecondToPetaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibytesPerSecond.toPetaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBitsPerSecond.toMebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.125e+8,6.815744","9.876e+8,8.2845892608","7.13e+8,5.981077504" })
+	public void testConvertKnownMebibytesPerSecondToPetaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibytesPerSecond.toPetaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesPerSecondToKiloBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibytesPerSecond.toKiloBytesPerSecond(value);
+		final double convertBack = DataTransferRate.KiloBytesPerSecond.toMebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "98.76,103557.36576","3.3,3460.3008","42.195,44244.66432" })
+	public void testConvertKnownMebibytesPerSecondToKiloBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibytesPerSecond.toKiloBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesPerSecondToMegaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibytesPerSecond.toMegaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.MegaBytesPerSecond.toMebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "90.9,95.3155584","36.6,38.3778816","3.3,3.4603008" })
+	public void testConvertKnownMebibytesPerSecondToMegaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibytesPerSecond.toMegaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesPerSecondToGigaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibytesPerSecond.toGigaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.GigaBytesPerSecond.toMebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3660.0,3.83778816","3330.0,3.49175808","1999.0,2.096103424" })
+	public void testConvertKnownMebibytesPerSecondToGigaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibytesPerSecond.toGigaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesPerSecondToTeraBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibytesPerSecond.toTeraBytesPerSecond(value);
+		final double convertBack = DataTransferRate.TeraBytesPerSecond.toMebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.4e+6,6.7108864","7.0e+6,7.340032","2.5e+6,2.62144" })
+	public void testConvertKnownMebibytesPerSecondToTeraBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibytesPerSecond.toTeraBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesPerSecondToPetaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibytesPerSecond.toPetaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBytesPerSecond.toMebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.999e+9,2.096103424","4219500000.0,4.424466432","2.5e+9,2.62144" })
+	public void testConvertKnownMebibytesPerSecondToPetaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibytesPerSecond.toPetaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesPerSecondToKibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibytesPerSecond.toKibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.KibibitsPerSecond.toMebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.89,64634.88","15.0,122880.0","4.5,36864.0" })
+	public void testConvertKnownMebibytesPerSecondToKibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibytesPerSecond.toKibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesPerSecondToMebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibytesPerSecond.toMebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.MebibitsPerSecond.toMebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "123.4,987.2","17.0,136.0","42.195,337.56" })
+	public void testConvertKnownMebibytesPerSecondToMebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibytesPerSecond.toMebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesPerSecondToGibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibytesPerSecond.toGibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.GibibitsPerSecond.toMebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "810.0,6.328125","330.0,2.578125","789.0,6.1640625" })
+	public void testConvertKnownMebibytesPerSecondToGibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibytesPerSecond.toGibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesPerSecondToTebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibytesPerSecond.toTebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.TebibitsPerSecond.toMebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "508000.0,3.875732421875","789000.0,6.019592285156","1.234e+6,9.414672851563" })
+	public void testConvertKnownMebibytesPerSecondToTebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibytesPerSecond.toTebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesPerSecondToPebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibytesPerSecond.toPebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.PebibitsPerSecond.toMebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.2e+9,8.940696716309","2.5e+8,1.862645149231","4.5e+8,3.352761268616" })
+	public void testConvertKnownMebibytesPerSecondToPebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibytesPerSecond.toPebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesPerSecondToKibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibytesPerSecond.toKibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.KibibytesPerSecond.toMebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.08,5201.92","98.76,101130.24","6.7,6860.8" })
+	public void testConvertKnownMebibytesPerSecondToKibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibytesPerSecond.toKibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesPerSecondToGibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibytesPerSecond.toGibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.GibibytesPerSecond.toMebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1700.0,1.66015625","4500.0,4.39453125","4219.5,4.12060546875" })
+	public void testConvertKnownMebibytesPerSecondToGibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibytesPerSecond.toGibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesPerSecondToTebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibytesPerSecond.toTebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.TebibytesPerSecond.toMebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.999e+6,1.906394958496","7.13e+6,6.799697875977","6.7e+6,6.389617919922" })
+	public void testConvertKnownMebibytesPerSecondToTebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibytesPerSecond.toTebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMebibytesPerSecondToPebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MebibytesPerSecond.toPebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.PebibytesPerSecond.toMebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.234e+9,1.149252057076","7.0e+9,6.519258022308","6.7e+9,6.239861249924" })
+	public void testConvertKnownMebibytesPerSecondToPebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MebibytesPerSecond.toPebibytesPerSecond(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -1051,6 +3151,20 @@ public class DataTransferRateTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromMegaBitsPerSecondToPetaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MegaBitsPerSecond.toPetaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBitsPerSecond.toMegaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.999e+9,1.999","3.66e+9,3.66","8.125e+9,8.125" })
+	public void testConvertKnownMegaBitsPerSecondToPetaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MegaBitsPerSecond.toPetaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromMegaBitsPerSecondToKiloBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataTransferRate.MegaBitsPerSecond.toKiloBytesPerSecond(value);
 		final double convertBack = DataTransferRate.KiloBytesPerSecond.toMegaBitsPerSecond(convertTo);
@@ -1107,6 +3221,20 @@ public class DataTransferRateTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromMegaBitsPerSecondToPetaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MegaBitsPerSecond.toPetaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBytesPerSecond.toMegaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.0e+10,8.75","1.1e+10,1.375","9.09e+9,1.13625" })
+	public void testConvertKnownMegaBitsPerSecondToPetaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MegaBitsPerSecond.toPetaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromMegaBitsPerSecondToKibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataTransferRate.MegaBitsPerSecond.toKibibitsPerSecond(value);
 		final double convertBack = DataTransferRate.KibibitsPerSecond.toMegaBitsPerSecond(convertTo);
@@ -1114,7 +3242,7 @@ public class DataTransferRateTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "12.0,11718.756","0.9,878.906","1.23,1201.172" })
+	@CsvSource({ "0.9,878.906","1.23,1201.172","25.0,24414.0625" })
 	public void testConvertKnownMegaBitsPerSecondToKibibitsPerSecond(double input, double expectation) {
 		final double result = DataTransferRate.MegaBitsPerSecond.toKibibitsPerSecond(input);
 		assertEquals(expectation, result, 0.01);
@@ -1135,6 +3263,118 @@ public class DataTransferRateTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromMegaBitsPerSecondToGibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MegaBitsPerSecond.toGibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.GibibitsPerSecond.toMegaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7000.0,6.519258022308","1999.0,1.861713826656","2500.0,2.328306436539" })
+	public void testConvertKnownMegaBitsPerSecondToGibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MegaBitsPerSecond.toGibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegaBitsPerSecondToTebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MegaBitsPerSecond.toTebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.TebibitsPerSecond.toMegaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.3e+6,3.001332515851","9.876e+6,8.982169674709","2.5e+6,2.273736754432" })
+	public void testConvertKnownMegaBitsPerSecondToTebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MegaBitsPerSecond.toTebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegaBitsPerSecondToPebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MegaBitsPerSecond.toPebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.PebibitsPerSecond.toMegaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5e+9,2.22044604925","5.555e+9,4.933831121434","1.7e+9,1.50990331349" })
+	public void testConvertKnownMegaBitsPerSecondToPebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MegaBitsPerSecond.toPebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegaBitsPerSecondToKibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MegaBitsPerSecond.toKibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.KibibytesPerSecond.toMegaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "812.5,99182.12890625","5.08,620.1171875","7.89,963.134765625" })
+	public void testConvertKnownMegaBitsPerSecondToKibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MegaBitsPerSecond.toKibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegaBitsPerSecondToMebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MegaBitsPerSecond.toMebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.MebibytesPerSecond.toMegaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "64.0,7.62939453125","42.195,5.030035972595","25.0,2.98023223877" })
+	public void testConvertKnownMegaBitsPerSecondToMebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MegaBitsPerSecond.toMebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegaBitsPerSecondToGibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MegaBitsPerSecond.toGibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.GibibytesPerSecond.toMegaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "67000.0,7.799826562405","9090.0,1.058215275407","81250.0,9.458744898438" })
+	public void testConvertKnownMegaBitsPerSecondToGibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MegaBitsPerSecond.toGibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegaBitsPerSecondToTebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MegaBitsPerSecond.toTebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.TebibytesPerSecond.toMegaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7e+7,7.617018127348","9.09e+6,1.033413354889","3.66e+7,4.160938260611" })
+	public void testConvertKnownMegaBitsPerSecondToTebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MegaBitsPerSecond.toTebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegaBitsPerSecondToPebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MegaBitsPerSecond.toPebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.PebibytesPerSecond.toMegaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.1e+10,1.221245327088","4.5e+10,4.996003610813","2.5e+10,2.775557561563" })
+	public void testConvertKnownMegaBitsPerSecondToPebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MegaBitsPerSecond.toPebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromMegaBytesPerSecondToBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataTransferRate.MegaBytesPerSecond.toBitsPerSecond(value);
 		final double convertBack = DataTransferRate.BitsPerSecond.toMegaBytesPerSecond(convertTo);
@@ -1142,7 +3382,7 @@ public class DataTransferRateTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.04,320000.0","0.0091,72800.0","3e-5,240.0" })
+	@CsvSource({ "0.04,320000.0","0.0091,72800.0","3.0e-5,240.0" })
 	public void testConvertKnownMegaBytesPerSecondToBitsPerSecond(double input, double expectation) {
 		final double result = DataTransferRate.MegaBytesPerSecond.toBitsPerSecond(input);
 		assertEquals(expectation, result, 0.01);
@@ -1198,9 +3438,23 @@ public class DataTransferRateTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "18000.0,0.144","9718290.0,77.74632","9e12,72000000.0" })
+	@CsvSource({ "18000.0,0.144","9718290.0,77.74632","9.0e12,72000000.0" })
 	public void testConvertKnownMegaBytesPerSecondToTeraBitsPerSecond(double input, double expectation) {
 		final double result = DataTransferRate.MegaBytesPerSecond.toTeraBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegaBytesPerSecondToPetaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MegaBytesPerSecond.toPetaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBitsPerSecond.toMegaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7e+8,5.36","1.1e+9,8.8","3.3e+8,2.64" })
+	public void testConvertKnownMegaBytesPerSecondToPetaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MegaBytesPerSecond.toPetaBitsPerSecond(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -1226,7 +3480,7 @@ public class DataTransferRateTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "123.4,0.1234","900.0,0.9","8e6,8000.0" })
+	@CsvSource({ "123.4,0.1234","900.0,0.9","8.0e6,8000.0" })
 	public void testConvertKnownMegaBytesPerSecondToGigaBytesPerSecond(double input, double expectation) {
 		final double result = DataTransferRate.MegaBytesPerSecond.toGigaBytesPerSecond(input);
 		assertEquals(expectation, result, 0.01);
@@ -1243,6 +3497,20 @@ public class DataTransferRateTests {
 	@CsvSource({ "80000.0,0.08","12345678.0,12.345678","900800.0,0.9008" })
 	public void testConvertKnownMegaBytesPerSecondToTeraBytesPerSecond(double input, double expectation) {
 		final double result = DataTransferRate.MegaBytesPerSecond.toTeraBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegaBytesPerSecondToPetaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MegaBytesPerSecond.toPetaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBytesPerSecond.toMegaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.3e+9,3.3","7.0e+9,7.0","1.1e+9,1.1" })
+	public void testConvertKnownMegaBytesPerSecondToPetaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MegaBytesPerSecond.toPetaBytesPerSecond(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -1271,6 +3539,1798 @@ public class DataTransferRateTests {
 	@CsvSource({ "0.03,0.2288818","4.5,34.3323","80.1,611.1145" })
 	public void testConvertKnownMegaBytesPerSecondToMebibitsPerSecond(double input, double expectation) {
 		final double result = DataTransferRate.MegaBytesPerSecond.toMebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegaBytesPerSecondToGibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MegaBytesPerSecond.toGibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.GibibitsPerSecond.toMegaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "508.0,3.784894943237","150.0,1.117587089539","713.0,5.312263965607" })
+	public void testConvertKnownMegaBytesPerSecondToGibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MegaBytesPerSecond.toGibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegaBytesPerSecondToTebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MegaBytesPerSecond.toTebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.TebibitsPerSecond.toMegaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "508000.0,3.696186468005","1.1e+6,8.003553375602","713000.0,5.187757778913" })
+	public void testConvertKnownMegaBytesPerSecondToTebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MegaBytesPerSecond.toTebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegaBytesPerSecondToPebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MegaBytesPerSecond.toPebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.PebibitsPerSecond.toMegaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4.5e+8,3.19744231092","6.4e+8,4.547473508865","2.5e+8,1.7763568394" })
+	public void testConvertKnownMegaBytesPerSecondToPebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MegaBytesPerSecond.toPebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegaBytesPerSecondToKibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MegaBytesPerSecond.toKibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.KibibytesPerSecond.toMegaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.08,4960.9375","150.0,146484.375","36.6,35742.1875" })
+	public void testConvertKnownMegaBytesPerSecondToKibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MegaBytesPerSecond.toKibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegaBytesPerSecondToMebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MegaBytesPerSecond.toMebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.MebibytesPerSecond.toMegaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.1,1.049041748047","7.0,6.675720214844","98.76,94.18487548828" })
+	public void testConvertKnownMegaBytesPerSecondToMebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MegaBytesPerSecond.toMebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegaBytesPerSecondToGibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MegaBytesPerSecond.toGibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.GibibytesPerSecond.toMegaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1999.0,1.861713826656","3330.0,3.10130417347","3300.0,3.073364496231" })
+	public void testConvertKnownMegaBytesPerSecondToGibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MegaBytesPerSecond.toGibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegaBytesPerSecondToTebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MegaBytesPerSecond.toTebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.TebibytesPerSecond.toMegaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.13e+6,6.484697223641","5.555e+6,5.052243068349","5.08e+6,4.620233085006" })
+	public void testConvertKnownMegaBytesPerSecondToTebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MegaBytesPerSecond.toTebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegaBytesPerSecondToPebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.MegaBytesPerSecond.toPebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.PebibytesPerSecond.toMegaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.2e+9,1.06581410364","1.999e+9,1.775468660981","8.1e+9,7.194245199571" })
+	public void testConvertKnownMegaBytesPerSecondToPebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.MegaBytesPerSecond.toPebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsPerSecondToBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibitsPerSecond.toBitsPerSecond(value);
+		final double convertBack = DataTransferRate.BitsPerSecond.toPebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.125e-10,914793.6743096","2.5e-10,281474.9767107","1.1e-10,123848.9897527" })
+	public void testConvertKnownPebibitsPerSecondToBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibitsPerSecond.toBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsPerSecondToKiloBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibitsPerSecond.toKiloBitsPerSecond(value);
+		final double convertBack = DataTransferRate.KiloBitsPerSecond.toPebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.1e-7,911978.9245425","1.1e-7,123848.9897527","7.0e-7,788129.9347898" })
+	public void testConvertKnownPebibitsPerSecondToKiloBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibitsPerSecond.toKiloBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsPerSecondToMegaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibitsPerSecond.toMegaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.MegaBitsPerSecond.toPebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00042195,475073.4656922","0.000366,412079.3659044","0.00025,281474.9767107" })
+	public void testConvertKnownPebibitsPerSecondToMegaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibitsPerSecond.toMegaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsPerSecondToGigaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibitsPerSecond.toGigaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.GigaBitsPerSecond.toPebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.25,281474.9767107","0.42195,475073.4656922","0.5555,625437.3982511" })
+	public void testConvertKnownPebibitsPerSecondToGigaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibitsPerSecond.toGigaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsPerSecondToTeraBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibitsPerSecond.toTeraBitsPerSecond(value);
+		final double convertBack = DataTransferRate.TeraBitsPerSecond.toPebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "333.0,374924.6689786","64.0,72057.59403793","812.5,914793.6743096" })
+	public void testConvertKnownPebibitsPerSecondToTeraBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibitsPerSecond.toTeraBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsPerSecondToPetaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibitsPerSecond.toPetaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBitsPerSecond.toPebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.3,3.715469692581","6.7,7.543529375846","36.6,41.20793659044" })
+	public void testConvertKnownPebibitsPerSecondToPetaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibitsPerSecond.toPetaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsPerSecondToKiloBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibitsPerSecond.toKiloBytesPerSecond(value);
+		final double convertBack = DataTransferRate.KiloBytesPerSecond.toPebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0000064,900719.9254741","0.0000017,239253.7302041","8.125e-7,114349.2092887" })
+	public void testConvertKnownPebibitsPerSecondToKiloBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibitsPerSecond.toKiloBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsPerSecondToMegaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibitsPerSecond.toMegaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.MegaBytesPerSecond.toPebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00366,515099.2073805","0.001234,173670.0606305","0.007,985162.4184873" })
+	public void testConvertKnownPebibitsPerSecondToMegaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibitsPerSecond.toMegaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsPerSecondToGigaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibitsPerSecond.toGigaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.GigaBytesPerSecond.toPebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.9876,138992.3434997","6.4,900719.9254741","4.5,633318.697599" })
+	public void testConvertKnownPebibitsPerSecondToGigaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibitsPerSecond.toGigaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsPerSecondToTeraBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibitsPerSecond.toTeraBytesPerSecond(value);
+		final double convertBack = DataTransferRate.TeraBytesPerSecond.toPebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.3,464.4337115726","333.0,46865.58362232","812.5,114349.2092887" })
+	public void testConvertKnownPebibitsPerSecondToTeraBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibitsPerSecond.toTeraBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsPerSecondToPetaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibitsPerSecond.toPetaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBytesPerSecond.toPebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "333.0,46.86558362232","17.0,2.392537302041","11.0,1.548112371909" })
+	public void testConvertKnownPebibitsPerSecondToPetaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibitsPerSecond.toPetaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsPerSecondToKibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibitsPerSecond.toKibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.KibibitsPerSecond.toPebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.1e-7,890604.4184986","7.0e-7,769658.1394432","3.66e-7,402421.255766" })
+	public void testConvertKnownPebibitsPerSecondToKibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibitsPerSecond.toKibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsPerSecondToMebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibitsPerSecond.toMebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.MebibitsPerSecond.toPebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00012,128849.01888","0.00009876,106042.7425382","0.000333,357556.027392" })
+	public void testConvertKnownPebibitsPerSecondToMebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibitsPerSecond.toMebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsPerSecondToGibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibitsPerSecond.toGibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.GibibitsPerSecond.toPebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.366,383778.816","0.508,532676.608","0.64,671088.64" })
+	public void testConvertKnownPebibitsPerSecondToGibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibitsPerSecond.toGibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsPerSecondToTebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibitsPerSecond.toTebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.TebibitsPerSecond.toPebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7,6860.8","8.1,8294.4","98.76,101130.24" })
+	public void testConvertKnownPebibitsPerSecondToTebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibitsPerSecond.toTebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsPerSecondToKibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibitsPerSecond.toKibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.KibibytesPerSecond.toPebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0000015,206158.430208","0.000005555,763473.386537","0.00000508,698189.8836378" })
+	public void testConvertKnownPebibitsPerSecondToKibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibitsPerSecond.toKibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsPerSecondToMebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibitsPerSecond.toMebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.MebibytesPerSecond.toPebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0045,603979.776","0.0067,899258.7776","0.0015,201326.592" })
+	public void testConvertKnownPebibitsPerSecondToMebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibitsPerSecond.toMebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsPerSecondToGibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibitsPerSecond.toGibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.GibibytesPerSecond.toPebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.66,479723.52","2.5,327680.0","6.4,838860.8" })
+	public void testConvertKnownPebibitsPerSecondToGibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibitsPerSecond.toGibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsPerSecondToTebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibitsPerSecond.toTebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.TebibytesPerSecond.toPebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "25.0,3200.0","1.1,140.8","42.195,5400.96" })
+	public void testConvertKnownPebibitsPerSecondToTebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibitsPerSecond.toTebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibitsPerSecondToPebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibitsPerSecond.toPebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.PebibytesPerSecond.toPebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "42.195,5.274375","67.0,8.375","812.5,101.5625" })
+	public void testConvertKnownPebibitsPerSecondToPebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibitsPerSecond.toPebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesPerSecondToBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibytesPerSecond.toBitsPerSecond(value);
+		final double convertBack = DataTransferRate.BitsPerSecond.toPebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.5e-11,135107.9888211","1.1e-10,990791.9180215","1.999e-11,180053.9131023" })
+	public void testConvertKnownPebibytesPerSecondToBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibytesPerSecond.toBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesPerSecondToKiloBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibytesPerSecond.toKiloBitsPerSecond(value);
+		final double convertBack = DataTransferRate.KiloBitsPerSecond.toPebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7e-8,603482.3500676","1.1e-7,990791.9180215","5.555e-8,500349.9186009" })
+	public void testConvertKnownPebibytesPerSecondToKiloBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibytesPerSecond.toKiloBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesPerSecondToMegaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibytesPerSecond.toMegaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.MegaBitsPerSecond.toPebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00001999,180053.9131023","0.0000333,299939.7351829","0.000067,603482.3500676" })
+	public void testConvertKnownPebibytesPerSecondToMegaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibytesPerSecond.toMegaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesPerSecondToGigaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibytesPerSecond.toGigaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.GigaBitsPerSecond.toPebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.015,135107.9888211","0.025,225179.9813685","0.08125,731834.9394477" })
+	public void testConvertKnownPebibytesPerSecondToGigaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibytesPerSecond.toGigaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesPerSecondToTeraBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibytesPerSecond.toTeraBitsPerSecond(value);
+		final double convertBack = DataTransferRate.TeraBitsPerSecond.toPebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "12.0,108086.3910569","36.6,329663.4927235","15.0,135107.9888211" })
+	public void testConvertKnownPebibytesPerSecondToTeraBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibytesPerSecond.toTeraBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesPerSecondToPetaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibytesPerSecond.toPetaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBitsPerSecond.toPebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "123.4,1111.488388035","0.7,6.305039478319","90.9,818.754412256" })
+	public void testConvertKnownPebibytesPerSecondToPetaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibytesPerSecond.toPetaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesPerSecondToKiloBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibytesPerSecond.toKiloBytesPerSecond(value);
+		final double convertBack = DataTransferRate.KiloBytesPerSecond.toPebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4.2195e-7,475073.4656922","8.1e-7,911978.9245425","2.5e-7,281474.9767107" })
+	public void testConvertKnownPebibytesPerSecondToKiloBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibytesPerSecond.toKiloBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesPerSecondToMegaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibytesPerSecond.toMegaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.MegaBytesPerSecond.toPebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00045,506654.9580792","0.000789,888335.0264988","0.00025,281474.9767107" })
+	public void testConvertKnownPebibytesPerSecondToMegaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibytesPerSecond.toMegaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesPerSecondToGigaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibytesPerSecond.toGigaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.GigaBytesPerSecond.toPebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.5555,625437.3982511","0.12,135107.9888211","0.81,911978.9245425" })
+	public void testConvertKnownPebibytesPerSecondToGigaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibytesPerSecond.toGigaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesPerSecondToTeraBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibytesPerSecond.toTeraBytesPerSecond(value);
+		final double convertBack = DataTransferRate.TeraBytesPerSecond.toPebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "25.0,28147.49767107","2.5,2814.749767107","150.0,168884.9860264" })
+	public void testConvertKnownPebibytesPerSecondToTeraBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibytesPerSecond.toTeraBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesPerSecondToPetaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibytesPerSecond.toPetaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBytesPerSecond.toPebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.0,7.881299347898","5.08,5.719571526761","7.89,8.883350264988" })
+	public void testConvertKnownPebibytesPerSecondToPetaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibytesPerSecond.toPetaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesPerSecondToKibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibytesPerSecond.toKibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.KibibitsPerSecond.toPebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.1e-8,712483.5347988","1.999e-8,175833.8995139","1.7e-8,149533.5813775" })
+	public void testConvertKnownPebibytesPerSecondToKibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibytesPerSecond.toKibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesPerSecondToMebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibytesPerSecond.toMebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.MebibitsPerSecond.toPebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.000025,214748.3648","0.00011,944892.80512","0.000081,695784.701952" })
+	public void testConvertKnownPebibytesPerSecondToMebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibytesPerSecond.toMebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesPerSecondToGibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibytesPerSecond.toGibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.GibibitsPerSecond.toPebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.11,922746.88","0.08125,681574.4","0.07,587202.56" })
+	public void testConvertKnownPebibytesPerSecondToGibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibytesPerSecond.toGibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesPerSecondToTebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibytesPerSecond.toTebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.TebibitsPerSecond.toPebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.3,27033.6","2.5,20480.0","25.0,204800.0" })
+	public void testConvertKnownPebibytesPerSecondToTebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibytesPerSecond.toTebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesPerSecondToPebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibytesPerSecond.toPebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.PebibitsPerSecond.toPebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "55.55,444.4","90.9,727.2","7.89,63.12" })
+	public void testConvertKnownPebibytesPerSecondToPebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibytesPerSecond.toPebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesPerSecondToKibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibytesPerSecond.toKibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.KibibytesPerSecond.toPebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.2e-7,131941.3953331","5.08e-7,558551.9069102","1.999e-7,219792.3743924" })
+	public void testConvertKnownPebibytesPerSecondToKibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibytesPerSecond.toKibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesPerSecondToMebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibytesPerSecond.toMebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.MebibytesPerSecond.toPebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00067,719407.02208","0.00009876,106042.7425382","0.0001999,214640.9906176" })
+	public void testConvertKnownPebibytesPerSecondToMebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibytesPerSecond.toMebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesPerSecondToGibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibytesPerSecond.toGibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.GibibytesPerSecond.toPebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.909,953155.584","0.67,702545.92","0.11,115343.36" })
+	public void testConvertKnownPebibytesPerSecondToGibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibytesPerSecond.toGibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPebibytesPerSecondToTebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PebibytesPerSecond.toTebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.TebibytesPerSecond.toPebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5,2560.0","150.0,153600.0","6.7,6860.8" })
+	public void testConvertKnownPebibytesPerSecondToTebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PebibytesPerSecond.toTebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBitsPerSecondToBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBitsPerSecond.toBitsPerSecond(value);
+		final double convertBack = DataTransferRate.BitsPerSecond.toPetaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.89e-10,789000.0","4.2195e-10,421950.0","3.66e-10,366000.0" })
+	public void testConvertKnownPetaBitsPerSecondToBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBitsPerSecond.toBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBitsPerSecondToKiloBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBitsPerSecond.toKiloBitsPerSecond(value);
+		final double convertBack = DataTransferRate.KiloBitsPerSecond.toPetaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.234e-7,123400.0","2.5e-7,250000.0","8.1e-7,810000.0" })
+	public void testConvertKnownPetaBitsPerSecondToKiloBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBitsPerSecond.toKiloBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBitsPerSecondToMegaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBitsPerSecond.toMegaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.MegaBitsPerSecond.toPetaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00045,450000.0","0.000713,713000.0","0.0009876,987600.0" })
+	public void testConvertKnownPetaBitsPerSecondToMegaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBitsPerSecond.toMegaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBitsPerSecondToGigaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBitsPerSecond.toGigaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.GigaBitsPerSecond.toPetaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.12,120000.0","0.25,250000.0","0.8125,812500.0" })
+	public void testConvertKnownPetaBitsPerSecondToGigaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBitsPerSecond.toGigaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBitsPerSecondToTeraBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBitsPerSecond.toTeraBitsPerSecond(value);
+		final double convertBack = DataTransferRate.TeraBitsPerSecond.toPetaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4.5,4500.0","98.76,98760.0","25.0,25000.0" })
+	public void testConvertKnownPetaBitsPerSecondToTeraBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBitsPerSecond.toTeraBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBitsPerSecondToKiloBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBitsPerSecond.toKiloBytesPerSecond(value);
+		final double convertBack = DataTransferRate.KiloBytesPerSecond.toPetaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0000017,212500.0","0.0000067,837500.0","0.0000012,150000.0" })
+	public void testConvertKnownPetaBitsPerSecondToKiloBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBitsPerSecond.toKiloBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBitsPerSecondToMegaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBitsPerSecond.toMegaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.MegaBytesPerSecond.toPetaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0017,212500.0","0.00081,101250.0","0.001234,154250.0" })
+	public void testConvertKnownPetaBitsPerSecondToMegaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBitsPerSecond.toMegaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBitsPerSecondToGigaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBitsPerSecond.toGigaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.GigaBytesPerSecond.toPetaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.89,986250.0","0.909,113625.0","0.7,87500.0" })
+	public void testConvertKnownPetaBitsPerSecondToGigaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBitsPerSecond.toGigaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBitsPerSecondToTeraBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBitsPerSecond.toTeraBytesPerSecond(value);
+		final double convertBack = DataTransferRate.TeraBytesPerSecond.toPetaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7,837.5","812.5,101562.5","150.0,18750.0" })
+	public void testConvertKnownPetaBitsPerSecondToTeraBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBitsPerSecond.toTeraBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBitsPerSecondToPetaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBitsPerSecond.toPetaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBytesPerSecond.toPetaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "36.6,4.575","45.0,5.625","70.0,8.75" })
+	public void testConvertKnownPetaBitsPerSecondToPetaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBitsPerSecond.toPetaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBitsPerSecondToKibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBitsPerSecond.toKibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.KibibitsPerSecond.toPetaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.999e-7,195214.84375","3.3e-7,322265.625","5.555e-7,542480.46875" })
+	public void testConvertKnownPetaBitsPerSecondToKibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBitsPerSecond.toKibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBitsPerSecondToMebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBitsPerSecond.toMebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.MebibitsPerSecond.toPetaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00025,238418.5791016","0.000789,752449.0356445","0.0008125,774860.3820801" })
+	public void testConvertKnownPetaBitsPerSecondToMebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBitsPerSecond.toMebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBitsPerSecondToGibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBitsPerSecond.toGibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.GibibitsPerSecond.toPetaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.1999,186171.3826656","0.333,310130.417347","0.713,664032.9957008" })
+	public void testConvertKnownPetaBitsPerSecondToGibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBitsPerSecond.toGibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBitsPerSecondToTebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBitsPerSecond.toTebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.TebibitsPerSecond.toPetaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.1,7366.907084361","5.08,4620.233085006","0.7,636.646291241" })
+	public void testConvertKnownPetaBitsPerSecondToTebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBitsPerSecond.toTebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBitsPerSecondToPebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBitsPerSecond.toPebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.PebibitsPerSecond.toPetaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.08,4.511946372077","150.0,133.226762955","7.89,7.007727731434" })
+	public void testConvertKnownPetaBitsPerSecondToPebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBitsPerSecond.toPebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBitsPerSecondToKibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBitsPerSecond.toKibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.KibibytesPerSecond.toPetaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9.876e-7,120556.640625","0.000008125,991821.2890625","0.0000015,183105.46875" })
+	public void testConvertKnownPetaBitsPerSecondToKibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBitsPerSecond.toKibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBitsPerSecondToMebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBitsPerSecond.toMebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.MebibytesPerSecond.toPetaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0009876,117731.0943604","0.0045,536441.8029785","0.0042195,503003.5972595" })
+	public void testConvertKnownPetaBitsPerSecondToMebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBitsPerSecond.toMebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBitsPerSecondToGibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBitsPerSecond.toGibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.GibibytesPerSecond.toPetaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7,779982.6562405","4.2195,491214.4504488","3.33,387663.0216837" })
+	public void testConvertKnownPetaBitsPerSecondToGibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBitsPerSecond.toGibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBitsPerSecondToTebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBitsPerSecond.toTebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.TebibytesPerSecond.toPetaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.08,577.5291356258","1.1,125.0555214938","812.5,92370.55564881" })
+	public void testConvertKnownPetaBitsPerSecondToTebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBitsPerSecond.toTebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBitsPerSecondToPebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBitsPerSecond.toPebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.PebibytesPerSecond.toPetaBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "90.9,10.09192729384","81.0,8.992806499464","11.0,1.221245327088" })
+	public void testConvertKnownPetaBitsPerSecondToPebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBitsPerSecond.toPebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBytesPerSecondToBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBytesPerSecond.toBitsPerSecond(value);
+		final double convertBack = DataTransferRate.BitsPerSecond.toPetaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.33e-11,266400.0","4.2195e-11,337560.0","2.5e-11,200000.0" })
+	public void testConvertKnownPetaBytesPerSecondToBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBytesPerSecond.toBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBytesPerSecondToKiloBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBytesPerSecond.toKiloBitsPerSecond(value);
+		final double convertBack = DataTransferRate.KiloBitsPerSecond.toPetaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.33e-8,266400.0","7.0e-8,560000.0","1.234e-7,987200.0" })
+	public void testConvertKnownPetaBytesPerSecondToKiloBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBytesPerSecond.toKiloBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBytesPerSecondToMegaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBytesPerSecond.toMegaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.MegaBitsPerSecond.toPetaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0000333,266400.0","0.00008125,650000.0","0.000025,200000.0" })
+	public void testConvertKnownPetaBytesPerSecondToMegaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBytesPerSecond.toMegaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBytesPerSecondToGigaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBytesPerSecond.toGigaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.GigaBitsPerSecond.toPetaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.067,536000.0","0.01999,159920.0","0.025,200000.0" })
+	public void testConvertKnownPetaBytesPerSecondToGigaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBytesPerSecond.toGigaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBytesPerSecondToTeraBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBytesPerSecond.toTeraBitsPerSecond(value);
+		final double convertBack = DataTransferRate.TeraBitsPerSecond.toPetaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "64.0,512000.0","5.08,40640.0","6.7,53600.0" })
+	public void testConvertKnownPetaBytesPerSecondToTeraBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBytesPerSecond.toTeraBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBytesPerSecondToPetaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBytesPerSecond.toPetaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBitsPerSecond.toPetaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "150.0,1200.0","333.0,2664.0","0.7,5.6" })
+	public void testConvertKnownPetaBytesPerSecondToPetaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBytesPerSecond.toPetaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBytesPerSecondToKiloBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBytesPerSecond.toKiloBytesPerSecond(value);
+		final double convertBack = DataTransferRate.KiloBytesPerSecond.toPetaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.13e-7,713000.0","5.08e-7,508000.0","7.89e-7,789000.0" })
+	public void testConvertKnownPetaBytesPerSecondToKiloBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBytesPerSecond.toKiloBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBytesPerSecondToMegaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBytesPerSecond.toMegaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.MegaBytesPerSecond.toPetaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00064,640000.0","0.00067,670000.0","0.000713,713000.0" })
+	public void testConvertKnownPetaBytesPerSecondToMegaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBytesPerSecond.toMegaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBytesPerSecondToGigaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBytesPerSecond.toGigaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.GigaBytesPerSecond.toPetaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.333,333000.0","0.9876,987600.0","0.45,450000.0" })
+	public void testConvertKnownPetaBytesPerSecondToGigaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBytesPerSecond.toGigaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBytesPerSecondToTeraBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBytesPerSecond.toTeraBytesPerSecond(value);
+		final double convertBack = DataTransferRate.TeraBytesPerSecond.toPetaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5,2500.0","25.0,25000.0","4.5,4500.0" })
+	public void testConvertKnownPetaBytesPerSecondToTeraBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBytesPerSecond.toTeraBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBytesPerSecondToKibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBytesPerSecond.toKibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.KibibitsPerSecond.toPetaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.4e-8,500000.0","8.1e-8,632812.5","2.5e-8,195312.5" })
+	public void testConvertKnownPetaBytesPerSecondToKibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBytesPerSecond.toKibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBytesPerSecondToMebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBytesPerSecond.toMebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.MebibitsPerSecond.toPetaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0001234,941467.2851563","0.000017,129699.7070313","0.000015,114440.9179688" })
+	public void testConvertKnownPetaBytesPerSecondToMebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBytesPerSecond.toMebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBytesPerSecondToGibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBytesPerSecond.toGibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.GibibitsPerSecond.toPetaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.064,476837.1582031","0.01999,148937.1061325","0.1234,919401.6456604" })
+	public void testConvertKnownPetaBytesPerSecondToGibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBytesPerSecond.toGibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBytesPerSecondToTebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBytesPerSecond.toTebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.TebibitsPerSecond.toPetaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4.5,32741.80926383","25.0,181898.9403546","1.1,8003.553375602" })
+	public void testConvertKnownPetaBytesPerSecondToTebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBytesPerSecond.toTebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBytesPerSecondToPebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBytesPerSecond.toPebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.PebibitsPerSecond.toPetaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "812.5,5773.159728051","2.5,17.763568394","150.0,1065.81410364" })
+	public void testConvertKnownPetaBytesPerSecondToPebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBytesPerSecond.toPebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBytesPerSecondToKibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBytesPerSecond.toKibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.KibibytesPerSecond.toPetaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.5e-7,146484.375","6.7e-7,654296.875","2.5e-7,244140.625" })
+	public void testConvertKnownPetaBytesPerSecondToKibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBytesPerSecond.toKibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBytesPerSecondToMebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBytesPerSecond.toMebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.MebibytesPerSecond.toPetaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00064,610351.5625","0.000909,866889.9536133","0.00011,104904.1748047" })
+	public void testConvertKnownPetaBytesPerSecondToMebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBytesPerSecond.toMebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBytesPerSecondToGibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBytesPerSecond.toGibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.GibibytesPerSecond.toPetaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.81,754371.2854385","0.5555,517349.6901989","0.17,158324.8376846" })
+	public void testConvertKnownPetaBytesPerSecondToGibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBytesPerSecond.toGibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBytesPerSecondToTebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBytesPerSecond.toTebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.TebibytesPerSecond.toPetaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7,6093.614501879","8.1,7366.907084361","2.5,2273.736754432" })
+	public void testConvertKnownPetaBytesPerSecondToTebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBytesPerSecond.toTebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPetaBytesPerSecondToPebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.PetaBytesPerSecond.toPebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.PebibytesPerSecond.toPetaBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "12.0,10.6581410364","90.9,80.73541835074","8.1,7.194245199571" })
+	public void testConvertKnownPetaBytesPerSecondToPebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.PetaBytesPerSecond.toPebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsPerSecondToBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibitsPerSecond.toBitsPerSecond(value);
+		final double convertBack = DataTransferRate.BitsPerSecond.toTebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.555e-7,610778.7092296","2.5e-7,274877.906944","3.66e-7,402421.255766" })
+	public void testConvertKnownTebibitsPerSecondToBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibitsPerSecond.toBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsPerSecondToKiloBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibitsPerSecond.toKiloBitsPerSecond(value);
+		final double convertBack = DataTransferRate.KiloBitsPerSecond.toTebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0008125,893353.197568","0.00067,736672.7906099","0.0007,769658.1394432" })
+	public void testConvertKnownTebibitsPerSecondToKiloBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibitsPerSecond.toKiloBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsPerSecondToMegaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibitsPerSecond.toMegaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.MegaBitsPerSecond.toTebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.909,999456.0696484","0.42195,463938.9313401","0.1234,135679.7348676" })
+	public void testConvertKnownTebibitsPerSecondToMegaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibitsPerSecond.toMegaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsPerSecondToGigaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibitsPerSecond.toGigaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.GigaBitsPerSecond.toTebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.1,8906.044184986","55.55,61077.87092296","64.0,70368.74417766" })
+	public void testConvertKnownTebibitsPerSecondToGigaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibitsPerSecond.toGigaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsPerSecondToTeraBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibitsPerSecond.toTeraBitsPerSecond(value);
+		final double convertBack = DataTransferRate.TeraBitsPerSecond.toTebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4.5,4.947802324992","3.3,3.628388371661","123.4,135.6797348676" })
+	public void testConvertKnownTebibitsPerSecondToTeraBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibitsPerSecond.toTeraBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsPerSecondToPetaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibitsPerSecond.toPetaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBitsPerSecond.toTebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8100.0,8.906044184986","9090.0,9.994560696484","5555.0,6.107787092296" })
+	public void testConvertKnownTebibitsPerSecondToPetaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibitsPerSecond.toPetaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsPerSecondToKiloBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibitsPerSecond.toKiloBytesPerSecond(value);
+		final double convertBack = DataTransferRate.KiloBytesPerSecond.toTebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0064,879609.3022208","0.0011,151182.8488192","0.0025,343597.38368" })
+	public void testConvertKnownTebibitsPerSecondToKiloBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibitsPerSecond.toKiloBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsPerSecondToMegaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibitsPerSecond.toMegaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.MegaBytesPerSecond.toTebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.33,457671.7150618","0.9876,135734.7104489","1.5,206158.430208" })
+	public void testConvertKnownTebibitsPerSecondToMegaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibitsPerSecond.toMegaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsPerSecondToGigaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibitsPerSecond.toGigaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.GigaBytesPerSecond.toTebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "19.99,2747.404679905","42.195,5799.236641751","2.5,343.59738368" })
+	public void testConvertKnownTebibitsPerSecondToGigaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibitsPerSecond.toGigaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsPerSecondToTeraBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibitsPerSecond.toTeraBytesPerSecond(value);
+		final double convertBack = DataTransferRate.TeraBytesPerSecond.toTebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.1,1.113255523123","12.0,1.649267441664","812.5,111.669149696" })
+	public void testConvertKnownTebibitsPerSecondToTeraBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibitsPerSecond.toTeraBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsPerSecondToPetaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibitsPerSecond.toPetaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBytesPerSecond.toTebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "55550.0,7.63473386537","33000.0,4.535485464576","42195.0,5.799236641751" })
+	public void testConvertKnownTebibitsPerSecondToPetaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibitsPerSecond.toPetaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsPerSecondToKibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibitsPerSecond.toKibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.KibibitsPerSecond.toTebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0001234,132499.7410816","0.00015,161061.2736","0.00025,268435.456" })
+	public void testConvertKnownTebibitsPerSecondToKibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibitsPerSecond.toKibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsPerSecondToMebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibitsPerSecond.toMebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.MebibitsPerSecond.toTebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.11,115343.36","0.45,471859.2","0.67,702545.92" })
+	public void testConvertKnownTebibitsPerSecondToMebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibitsPerSecond.toMebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsPerSecondToGibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibitsPerSecond.toGibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.GibibitsPerSecond.toTebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7,6860.8","333.0,340992.0","0.7,716.8" })
+	public void testConvertKnownTebibitsPerSecondToGibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibitsPerSecond.toGibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsPerSecondToPebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibitsPerSecond.toPebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.PebibitsPerSecond.toTebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2500.0,2.44140625","8125.0,7.9345703125","7000.0,6.8359375" })
+	public void testConvertKnownTebibitsPerSecondToPebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibitsPerSecond.toPebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsPerSecondToKibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibitsPerSecond.toKibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.KibibytesPerSecond.toTebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0033,442918.5024","0.007,939524.096","0.0067,899258.7776" })
+	public void testConvertKnownTebibitsPerSecondToKibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibitsPerSecond.toKibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsPerSecondToMebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibitsPerSecond.toMebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.MebibytesPerSecond.toTebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.234,161742.848","1.999,262012.928","1.2,157286.4" })
+	public void testConvertKnownTebibitsPerSecondToMebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibitsPerSecond.toMebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsPerSecondToGibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibitsPerSecond.toGibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.GibibytesPerSecond.toTebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.1,140.8","90.9,11635.2","71.3,9126.4" })
+	public void testConvertKnownTebibitsPerSecondToGibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibitsPerSecond.toGibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsPerSecondToTebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibitsPerSecond.toTebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.TebibytesPerSecond.toTebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "17.0,2.125","36.6,4.575","90.9,11.3625" })
+	public void testConvertKnownTebibitsPerSecondToTebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibitsPerSecond.toTebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibitsPerSecondToPebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibitsPerSecond.toPebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.PebibytesPerSecond.toTebibitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "55550.0,6.781005859375","67000.0,8.1787109375","81000.0,9.8876953125" })
+	public void testConvertKnownTebibitsPerSecondToPebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibitsPerSecond.toPebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesPerSecondToBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibytesPerSecond.toBitsPerSecond(value);
+		final double convertBack = DataTransferRate.BitsPerSecond.toTebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7e-8,589338.2324879","1.7e-8,149533.5813775","5.555e-8,488622.9673837" })
+	public void testConvertKnownTebibytesPerSecondToBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibytesPerSecond.toBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesPerSecondToKiloBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibytesPerSecond.toKiloBitsPerSecond(value);
+		final double convertBack = DataTransferRate.KiloBitsPerSecond.toTebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.000033,290271.0697329","0.000081,712483.5347988","0.000012,105553.1162665" })
+	public void testConvertKnownTebibytesPerSecondToKiloBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibytesPerSecond.toKiloBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesPerSecondToMegaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibytesPerSecond.toMegaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.MegaBitsPerSecond.toTebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.025,219902.3255552","0.067,589338.2324879","0.09876,868702.1468733" })
+	public void testConvertKnownTebibytesPerSecondToMegaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibytesPerSecond.toMegaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesPerSecondToGigaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibytesPerSecond.toGigaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.GigaBitsPerSecond.toTebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "15.0,131941.3953331","19.99,175833.8995139","4.5,39582.41859994" })
+	public void testConvertKnownTebibytesPerSecondToGigaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibytesPerSecond.toGigaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesPerSecondToTeraBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibytesPerSecond.toTeraBitsPerSecond(value);
+		final double convertBack = DataTransferRate.TeraBitsPerSecond.toTebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.08,44.68415255282","25.0,219.9023255552","7.89,69.40117394522" })
+	public void testConvertKnownTebibytesPerSecondToTeraBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibytesPerSecond.toTeraBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesPerSecondToPetaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibytesPerSecond.toPetaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBitsPerSecond.toTebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "987.6,8.687021468733","670.0,5.893382324879","120.0,1.055531162665" })
+	public void testConvertKnownTebibytesPerSecondToPetaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibytesPerSecond.toPetaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesPerSecondToKiloBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibytesPerSecond.toKiloBytesPerSecond(value);
+		final double convertBack = DataTransferRate.KiloBytesPerSecond.toTebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00045,494780.2324992","0.00011,120946.2790554","0.00081,890604.4184986" })
+	public void testConvertKnownTebibytesPerSecondToKiloBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibytesPerSecond.toKiloBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesPerSecondToMegaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibytesPerSecond.toMegaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.MegaBytesPerSecond.toTebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.366,402421.255766","0.81,890604.4184986","0.45,494780.2324992" })
+	public void testConvertKnownTebibytesPerSecondToMegaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibytesPerSecond.toMegaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesPerSecondToGigaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibytesPerSecond.toGigaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.GigaBytesPerSecond.toTebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "90.9,99945.60696484","8.1,8906.044184986","150.0,164926.7441664" })
+	public void testConvertKnownTebibytesPerSecondToGigaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibytesPerSecond.toGigaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesPerSecondToTeraBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibytesPerSecond.toTeraBytesPerSecond(value);
+		final double convertBack = DataTransferRate.TeraBytesPerSecond.toTebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5,2.74877906944","71.3,78.39517906043","7.0,7.696581394432" })
+	public void testConvertKnownTebibytesPerSecondToTeraBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibytesPerSecond.toTeraBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesPerSecondToPetaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibytesPerSecond.toPetaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBytesPerSecond.toTebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1500.0,1.649267441664","8100.0,8.906044184986","2500.0,2.74877906944" })
+	public void testConvertKnownTebibytesPerSecondToPetaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibytesPerSecond.toPetaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesPerSecondToKibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibytesPerSecond.toKibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.KibibitsPerSecond.toTebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0000713,612462.3364096","0.000045,386547.05664","0.000025,214748.3648" })
+	public void testConvertKnownTebibytesPerSecondToKibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibytesPerSecond.toKibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesPerSecondToMebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibytesPerSecond.toMebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.MebibitsPerSecond.toTebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0333,279340.6464","0.042195,353957.31456","0.05555,465987.1744" })
+	public void testConvertKnownTebibytesPerSecondToMebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibytesPerSecond.toMebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesPerSecondToGibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibytesPerSecond.toGibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.GibibitsPerSecond.toTebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "71.3,584089.6","12.34,101089.28","6.7,54886.4" })
+	public void testConvertKnownTebibytesPerSecondToGibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibytesPerSecond.toGibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesPerSecondToTebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibytesPerSecond.toTebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.TebibitsPerSecond.toTebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "333.0,2664.0","7.89,63.12","0.7,5.6" })
+	public void testConvertKnownTebibytesPerSecondToTebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibytesPerSecond.toTebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesPerSecondToPebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibytesPerSecond.toPebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.PebibitsPerSecond.toTebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "250.0,1.953125","330.0,2.578125","199.9,1.56171875" })
+	public void testConvertKnownTebibytesPerSecondToPebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibytesPerSecond.toPebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesPerSecondToKibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibytesPerSecond.toKibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.KibibytesPerSecond.toTebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00067,719407.02208","0.00015,161061.2736","0.0007,751619.2768" })
+	public void testConvertKnownTebibytesPerSecondToKibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibytesPerSecond.toKibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesPerSecondToMebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibytesPerSecond.toMebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.MebibytesPerSecond.toTebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.45,471859.2","0.1999,209610.3424","0.42195,442446.6432" })
+	public void testConvertKnownTebibytesPerSecondToMebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibytesPerSecond.toMebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesPerSecondToGibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibytesPerSecond.toGibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.GibibytesPerSecond.toTebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "17.0,17408.0","64.0,65536.0","2.5,2560.0" })
+	public void testConvertKnownTebibytesPerSecondToGibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibytesPerSecond.toGibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTebibytesPerSecondToPebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TebibytesPerSecond.toPebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.PebibytesPerSecond.toTebibytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1999.0,1.9521484375","1100.0,1.07421875","3660.0,3.57421875" })
+	public void testConvertKnownTebibytesPerSecondToPebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TebibytesPerSecond.toPebibytesPerSecond(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -1331,6 +5391,20 @@ public class DataTransferRateTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromTeraBitsPerSecondToPetaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TeraBitsPerSecond.toPetaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBitsPerSecond.toTeraBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1999.0,1.999","7890.0,7.89","9876.0,9.876" })
+	public void testConvertKnownTeraBitsPerSecondToPetaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TeraBitsPerSecond.toPetaBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromTeraBitsPerSecondToKiloBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataTransferRate.TeraBitsPerSecond.toKiloBytesPerSecond(value);
 		final double convertBack = DataTransferRate.KiloBytesPerSecond.toTeraBitsPerSecond(convertTo);
@@ -1387,6 +5461,20 @@ public class DataTransferRateTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromTeraBitsPerSecondToPetaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TeraBitsPerSecond.toPetaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBytesPerSecond.toTeraBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "15000.0,1.875","17000.0,2.125","64000.0,8.0" })
+	public void testConvertKnownTeraBitsPerSecondToPetaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TeraBitsPerSecond.toPetaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromTeraBitsPerSecondToKibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = DataTransferRate.TeraBitsPerSecond.toKibibitsPerSecond(value);
 		final double convertBack = DataTransferRate.KibibitsPerSecond.toTeraBitsPerSecond(convertTo);
@@ -1394,7 +5482,7 @@ public class DataTransferRateTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.0009,878906.25","6.1e-6,5957.031","12e-9,11.71875" })
+	@CsvSource({ "0.0009,878906.25","6.1e-6,5957.031","12.0e-9,11.71875" })
 	public void testConvertKnownTeraBitsPerSecondToKibibitsPerSecond(double input, double expectation) {
 		final double result = DataTransferRate.TeraBitsPerSecond.toKibibitsPerSecond(input);
 		assertEquals(expectation, result, 0.01);
@@ -1408,9 +5496,121 @@ public class DataTransferRateTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.9,858306.59999","4.6e-3,4386.9","0.00123,1173.0194092" })
+	@CsvSource({ "4.6e-3,4386.9","0.00123,1173.0194092","0.7,667572.0214844" })
 	public void testConvertKnownTeraBitsPerSecondToMebibitsPerSecond(double input, double expectation) {
 		final double result = DataTransferRate.TeraBitsPerSecond.toMebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTeraBitsPerSecondToGibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TeraBitsPerSecond.toGibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.GibibitsPerSecond.toTeraBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "71.3,66403.29957008","55.55,51734.96901989","333.0,310130.417347" })
+	public void testConvertKnownTeraBitsPerSecondToGibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TeraBitsPerSecond.toGibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTeraBitsPerSecondToTebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TeraBitsPerSecond.toTebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.TebibitsPerSecond.toTeraBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.89,7.175913196988","25.0,22.73736754432","333.0,302.8617356904" })
+	public void testConvertKnownTeraBitsPerSecondToTebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TeraBitsPerSecond.toTebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTeraBitsPerSecondToPebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TeraBitsPerSecond.toPebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.PebibitsPerSecond.toTeraBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5080.0,4.511946372077","9876.0,8.771650072958","1200.0,1.06581410364" })
+	public void testConvertKnownTeraBitsPerSecondToPebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TeraBitsPerSecond.toPebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTeraBitsPerSecondToKibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TeraBitsPerSecond.toKibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.KibibytesPerSecond.toTeraBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0081,988769.53125","0.007,854492.1875","0.0017,207519.53125" })
+	public void testConvertKnownTeraBitsPerSecondToKibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TeraBitsPerSecond.toKibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTeraBitsPerSecondToMebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TeraBitsPerSecond.toMebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.MebibytesPerSecond.toTeraBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.9876,117731.0943604","1.999,238299.369812","0.7,83446.50268555" })
+	public void testConvertKnownTeraBitsPerSecondToMebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TeraBitsPerSecond.toMebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTeraBitsPerSecondToGibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TeraBitsPerSecond.toGibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.GibibytesPerSecond.toTeraBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "90.9,10582.15275407","150.0,17462.29827404","7.89,918.5168892145" })
+	public void testConvertKnownTeraBitsPerSecondToGibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TeraBitsPerSecond.toGibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTeraBitsPerSecondToTebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TeraBitsPerSecond.toTebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.TebibytesPerSecond.toTeraBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "33.0,3.751665644813","98.76,11.22771209339","17.0,1.932676241267" })
+	public void testConvertKnownTeraBitsPerSecondToTebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TeraBitsPerSecond.toTebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTeraBitsPerSecondToPebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TeraBitsPerSecond.toPebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.PebibytesPerSecond.toTeraBitsPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "81250.0,9.020562075079","33000.0,3.663735981263","17000.0,1.887379141863" })
+	public void testConvertKnownTeraBitsPerSecondToPebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TeraBitsPerSecond.toPebibytesPerSecond(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -1464,7 +5664,7 @@ public class DataTransferRateTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.008,64.0","3e-7,0.0024","0.00023,1.84" })
+	@CsvSource({ "0.008,64.0","3.0e-7,0.0024","0.00023,1.84" })
 	public void testConvertKnownTeraBytesPerSecondToGigaBitsPerSecond(double input, double expectation) {
 		final double result = DataTransferRate.TeraBytesPerSecond.toGigaBitsPerSecond(input);
 		assertEquals(expectation, result, 0.01);
@@ -1481,6 +5681,20 @@ public class DataTransferRateTests {
 	@CsvSource({ "5.0,40.0","1.23,9.84","800.0,6400.0" })
 	public void testConvertKnownTeraBytesPerSecondToTeraBitsPerSecond(double input, double expectation) {
 		final double result = DataTransferRate.TeraBytesPerSecond.toTeraBitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTeraBytesPerSecondToPetaBitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TeraBytesPerSecond.toPetaBitsPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBitsPerSecond.toTeraBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "700.0,5.6","1234.0,9.872","199.9,1.5992" })
+	public void testConvertKnownTeraBytesPerSecondToPetaBitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TeraBytesPerSecond.toPetaBitsPerSecond(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -1506,7 +5720,7 @@ public class DataTransferRateTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.009,9000.0","0.234,234000.0","2.0,2e+6" })
+	@CsvSource({ "0.009,9000.0","0.234,234000.0","2.0,2.0e+6" })
 	public void testConvertKnownTeraBytesPerSecondToMegaBytesPerSecond(double input, double expectation) {
 		final double result = DataTransferRate.TeraBytesPerSecond.toMegaBytesPerSecond(input);
 		assertEquals(expectation, result, 0.01);
@@ -1523,6 +5737,20 @@ public class DataTransferRateTests {
 	@CsvSource({ "2.7,2700.0","0.9,900.0","0.0123,12.3" })
 	public void testConvertKnownTeraBytesPerSecondToGigaBytesPerSecond(double input, double expectation) {
 		final double result = DataTransferRate.TeraBytesPerSecond.toGigaBytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTeraBytesPerSecondToPetaBytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TeraBytesPerSecond.toPetaBytesPerSecond(value);
+		final double convertBack = DataTransferRate.PetaBytesPerSecond.toTeraBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4500.0,4.5","1700.0,1.7","8125.0,8.125" })
+	public void testConvertKnownTeraBytesPerSecondToPetaBytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TeraBytesPerSecond.toPetaBytesPerSecond(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -1548,9 +5776,121 @@ public class DataTransferRateTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.01,76293.95","0.008,61035.156","2.0,15258789.0625" })
+	@CsvSource({ "0.008,61035.156","2.0,15258789.0625","0.0508,387573.2421875" })
 	public void testConvertKnownTeraBytesPerSecondToMebibitsPerSecond(double input, double expectation) {
 		final double result = DataTransferRate.TeraBytesPerSecond.toMebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTeraBytesPerSecondToGibibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TeraBytesPerSecond.toGibibitsPerSecond(value);
+		final double convertBack = DataTransferRate.GibibitsPerSecond.toTeraBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "19.99,148937.1061325","3.3,24586.91596985","90.9,677257.7762604" })
+	public void testConvertKnownTeraBytesPerSecondToGibibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TeraBytesPerSecond.toGibibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTeraBytesPerSecondToTebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TeraBytesPerSecond.toTebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.TebibitsPerSecond.toTeraBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "812.5,5911.715561524","3.3,24.01066012681","4.5,32.74180926383" })
+	public void testConvertKnownTeraBytesPerSecondToTebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TeraBytesPerSecond.toTebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTeraBytesPerSecondToPebibitsPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TeraBytesPerSecond.toPebibitsPerSecond(value);
+		final double convertBack = DataTransferRate.PebibitsPerSecond.toTeraBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "508.0,3.609557097661","199.9,1.420374928784","250.0,1.7763568394" })
+	public void testConvertKnownTeraBytesPerSecondToPebibitsPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TeraBytesPerSecond.toPebibitsPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTeraBytesPerSecondToKibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TeraBytesPerSecond.toKibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.KibibytesPerSecond.toTeraBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00064,625000.0","0.000366,357421.875","0.00025,244140.625" })
+	public void testConvertKnownTeraBytesPerSecondToKibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TeraBytesPerSecond.toKibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTeraBytesPerSecondToMebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TeraBytesPerSecond.toMebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.MebibytesPerSecond.toTeraBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.15,143051.1474609","0.8125,774860.3820801","0.25,238418.5791016" })
+	public void testConvertKnownTeraBytesPerSecondToMebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TeraBytesPerSecond.toMebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTeraBytesPerSecondToGibibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TeraBytesPerSecond.toGibibytesPerSecond(value);
+		final double convertBack = DataTransferRate.GibibytesPerSecond.toTeraBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.89,7348.135113716","25.0,23283.06436539","0.7,651.9258022308" })
+	public void testConvertKnownTeraBytesPerSecondToGibibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TeraBytesPerSecond.toGibibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTeraBytesPerSecondToTebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TeraBytesPerSecond.toTebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.TebibytesPerSecond.toTeraBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "19.99,18.18079908844","55.55,50.52243068349","25.0,22.73736754432" })
+	public void testConvertKnownTeraBytesPerSecondToTebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TeraBytesPerSecond.toTebibytesPerSecond(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTeraBytesPerSecondToPebibytesPerSecondAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = DataTransferRate.TeraBytesPerSecond.toPebibytesPerSecond(value);
+		final double convertBack = DataTransferRate.PebibytesPerSecond.toTeraBytesPerSecond(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3300.0,2.93098878501","5555.0,4.933831121434","8125.0,7.216449660064" })
+	public void testConvertKnownTeraBytesPerSecondToPebibytesPerSecond(double input, double expectation) {
+		final double result = DataTransferRate.TeraBytesPerSecond.toPebibytesPerSecond(input);
 		assertEquals(expectation, result, 0.01);
 	}
 

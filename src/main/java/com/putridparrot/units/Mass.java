@@ -11,6 +11,91 @@ package com.putridparrot.units;
  */
 public final class Mass {
 	/**
+	 * Atomic Mass Units conversion functions
+	 */
+	public static class AtomicMassUnits {
+		/**
+		 * Converts the supplied Atomic Mass Units value to Milligrams
+		 * @param value The Atomic Mass Units input value
+		 * @return The value in Milligrams
+		 */
+		public static double toMilligrams(double value) {
+			return value * 1.66053906892e-21;
+		}
+		/**
+		 * Converts the supplied Atomic Mass Units value to Grams
+		 * @param value The Atomic Mass Units input value
+		 * @return The value in Grams
+		 */
+		public static double toGrams(double value) {
+			return value * 1.66053906892e-24;
+		}
+		/**
+		 * Converts the supplied Atomic Mass Units value to Kilograms
+		 * @param value The Atomic Mass Units input value
+		 * @return The value in Kilograms
+		 */
+		public static double toKilograms(double value) {
+			return value * 1.66053906892e-27;
+		}
+		/**
+		 * Converts the supplied Atomic Mass Units value to Tonnes
+		 * @param value The Atomic Mass Units input value
+		 * @return The value in Tonnes
+		 */
+		public static double toTonnes(double value) {
+			return value * 1.66053906892e-30;
+		}
+		/**
+		 * Converts the supplied Atomic Mass Units value to Ounces
+		 * @param value The Atomic Mass Units input value
+		 * @return The value in Ounces
+		 */
+		public static double toOunces(double value) {
+			return value / 1.7072481855809801e+25;
+		}
+		/**
+		 * Converts the supplied Atomic Mass Units value to Pounds
+		 * @param value The Atomic Mass Units input value
+		 * @return The value in Pounds
+		 */
+		public static double toPounds(double value) {
+			return value / 2.7315970969295681e+26;
+		}
+		/**
+		 * Converts the supplied Atomic Mass Units value to Stones
+		 * @param value The Atomic Mass Units input value
+		 * @return The value in Stones
+		 */
+		public static double toStones(double value) {
+			return value * 2.614901425574811e-28;
+		}
+		/**
+		 * Converts the supplied Atomic Mass Units value to Carats
+		 * @param value The Atomic Mass Units input value
+		 * @return The value in Carats
+		 */
+		public static double toCarats(double value) {
+			return value * 8.3026953446e-24;
+		}
+		/**
+		 * Converts the supplied Atomic Mass Units value to US Tons
+		 * @param value The Atomic Mass Units input value
+		 * @return The value in US Tons
+		 */
+		public static double toUSTons(double value) {
+			return value / 5.4631941938591362e+29;
+		}
+		/**
+		 * Converts the supplied Atomic Mass Units value to Imperial Tons
+		 * @param value The Atomic Mass Units input value
+		 * @return The value in Imperial Tons
+		 */
+		public static double toImperialTons(double value) {
+			return value / 6.1187774971222325e+29;
+		}
+	}
+	/**
 	 * Carats conversion functions
 	 */
 	public static class Carats {
@@ -44,7 +129,7 @@ public final class Mass {
 		 * @return The value in Tonnes
 		 */
 		public static double toTonnes(double value) {
-			return value / 5e+6;
+			return value / 5.0e+6;
 		}
 		/**
 		 * Converts the supplied Carats value to Ounces
@@ -69,6 +154,30 @@ public final class Mass {
 		 */
 		public static double toStones(double value) {
 			return value * 3.1495e-5;
+		}
+		/**
+		 * Converts the supplied Carats value to US Tons
+		 * @param value The Carats input value
+		 * @return The value in US Tons
+		 */
+		public static double toUSTons(double value) {
+			return value / 4535923.7;
+		}
+		/**
+		 * Converts the supplied Carats value to Imperial Tons
+		 * @param value The Carats input value
+		 * @return The value in Imperial Tons
+		 */
+		public static double toImperialTons(double value) {
+			return value / 5080234.544;
+		}
+		/**
+		 * Converts the supplied Carats value to Atomic Mass Units
+		 * @param value The Carats input value
+		 * @return The value in Atomic Mass Units
+		 */
+		public static double toAtomicMassUnits(double value) {
+			return value / 8.3026953446e-24;
 		}
 	}
 	/**
@@ -97,7 +206,7 @@ public final class Mass {
 		 * @return The value in Tonnes
 		 */
 		public static double toTonnes(double value) {
-			return value * 1e-6;
+			return value * 1.0e-6;
 		}
 		/**
 		 * Converts the supplied Grams value to Ounces
@@ -131,6 +240,115 @@ public final class Mass {
 		public static double toCarats(double value) {
 			return value * 5.0;
 		}
+		/**
+		 * Converts the supplied Grams value to US Tons
+		 * @param value The Grams input value
+		 * @return The value in US Tons
+		 */
+		public static double toUSTons(double value) {
+			return value / 907184.74;
+		}
+		/**
+		 * Converts the supplied Grams value to Imperial Tons
+		 * @param value The Grams input value
+		 * @return The value in Imperial Tons
+		 */
+		public static double toImperialTons(double value) {
+			return value / 1016046.9088;
+		}
+		/**
+		 * Converts the supplied Grams value to Atomic Mass Units
+		 * @param value The Grams input value
+		 * @return The value in Atomic Mass Units
+		 */
+		public static double toAtomicMassUnits(double value) {
+			return value / 1.66053906892e-24;
+		}
+	}
+	/**
+	 * Imperial Tons conversion functions
+	 */
+	public static class ImperialTons {
+		/**
+		 * Converts the supplied Imperial Tons value to Milligrams
+		 * @param value The Imperial Tons input value
+		 * @return The value in Milligrams
+		 */
+		public static double toMilligrams(double value) {
+			return value * 1016046908.8;
+		}
+		/**
+		 * Converts the supplied Imperial Tons value to Grams
+		 * @param value The Imperial Tons input value
+		 * @return The value in Grams
+		 */
+		public static double toGrams(double value) {
+			return value * 1016046.9088;
+		}
+		/**
+		 * Converts the supplied Imperial Tons value to Kilograms
+		 * @param value The Imperial Tons input value
+		 * @return The value in Kilograms
+		 */
+		public static double toKilograms(double value) {
+			return value * 1016.0469088;
+		}
+		/**
+		 * Converts the supplied Imperial Tons value to Tonnes
+		 * @param value The Imperial Tons input value
+		 * @return The value in Tonnes
+		 */
+		public static double toTonnes(double value) {
+			return value * 1.0160469088;
+		}
+		/**
+		 * Converts the supplied Imperial Tons value to Ounces
+		 * @param value The Imperial Tons input value
+		 * @return The value in Ounces
+		 */
+		public static double toOunces(double value) {
+			return value * 35840.0;
+		}
+		/**
+		 * Converts the supplied Imperial Tons value to Pounds
+		 * @param value The Imperial Tons input value
+		 * @return The value in Pounds
+		 */
+		public static double toPounds(double value) {
+			return value * 2240.0;
+		}
+		/**
+		 * Converts the supplied Imperial Tons value to Stones
+		 * @param value The Imperial Tons input value
+		 * @return The value in Stones
+		 */
+		public static double toStones(double value) {
+			return value * 160.0;
+		}
+		/**
+		 * Converts the supplied Imperial Tons value to Carats
+		 * @param value The Imperial Tons input value
+		 * @return The value in Carats
+		 */
+		public static double toCarats(double value) {
+			return value * 5080234.544;
+		}
+		/**
+		 * Converts the supplied Imperial Tons value to US Tons
+		 * @param value The Imperial Tons input value
+		 * @return The value in US Tons
+		 */
+		public static double toUSTons(double value) {
+			return value * 1.12;
+		}
+		/**
+		 * Converts the supplied Imperial Tons value to Atomic Mass Units
+		 * @param value The Imperial Tons input value
+		 * @return The value in Atomic Mass Units
+		 */
+		public static double toAtomicMassUnits(double value) {
+			return value * 6.1187774971222325e+29;
+		}
 	}
 	/**
 	 * Kilograms conversion functions
@@ -142,7 +360,7 @@ public final class Mass {
 		 * @return The value in Milligrams
 		 */
 		public static double toMilligrams(double value) {
-			return value * 1e+6;
+			return value * 1.0e+6;
 		}
 		/**
 		 * Converts the supplied Kilograms value to Grams
@@ -192,6 +410,30 @@ public final class Mass {
 		public static double toCarats(double value) {
 			return value * 5000.0;
 		}
+		/**
+		 * Converts the supplied Kilograms value to US Tons
+		 * @param value The Kilograms input value
+		 * @return The value in US Tons
+		 */
+		public static double toUSTons(double value) {
+			return value / 907.18474;
+		}
+		/**
+		 * Converts the supplied Kilograms value to Imperial Tons
+		 * @param value The Kilograms input value
+		 * @return The value in Imperial Tons
+		 */
+		public static double toImperialTons(double value) {
+			return value / 1016.0469088;
+		}
+		/**
+		 * Converts the supplied Kilograms value to Atomic Mass Units
+		 * @param value The Kilograms input value
+		 * @return The value in Atomic Mass Units
+		 */
+		public static double toAtomicMassUnits(double value) {
+			return value / 1.66053906892e-27;
+		}
 	}
 	/**
 	 * Milligrams conversion functions
@@ -211,7 +453,7 @@ public final class Mass {
 		 * @return The value in Kilograms
 		 */
 		public static double toKilograms(double value) {
-			return value / 1e+6;
+			return value / 1.0e+6;
 		}
 		/**
 		 * Converts the supplied Milligrams value to Tonnes
@@ -219,7 +461,7 @@ public final class Mass {
 		 * @return The value in Tonnes
 		 */
 		public static double toTonnes(double value) {
-			return value / 1e+9;
+			return value / 1.0e+9;
 		}
 		/**
 		 * Converts the supplied Milligrams value to Ounces
@@ -252,6 +494,30 @@ public final class Mass {
 		 */
 		public static double toCarats(double value) {
 			return value / 200.0;
+		}
+		/**
+		 * Converts the supplied Milligrams value to US Tons
+		 * @param value The Milligrams input value
+		 * @return The value in US Tons
+		 */
+		public static double toUSTons(double value) {
+			return value / 907184740.0;
+		}
+		/**
+		 * Converts the supplied Milligrams value to Imperial Tons
+		 * @param value The Milligrams input value
+		 * @return The value in Imperial Tons
+		 */
+		public static double toImperialTons(double value) {
+			return value / 1016046908.8;
+		}
+		/**
+		 * Converts the supplied Milligrams value to Atomic Mass Units
+		 * @param value The Milligrams input value
+		 * @return The value in Atomic Mass Units
+		 */
+		public static double toAtomicMassUnits(double value) {
+			return value / 1.66053906892e-21;
 		}
 	}
 	/**
@@ -314,6 +580,30 @@ public final class Mass {
 		public static double toCarats(double value) {
 			return value / 0.00705479;
 		}
+		/**
+		 * Converts the supplied Ounces value to US Tons
+		 * @param value The Ounces input value
+		 * @return The value in US Tons
+		 */
+		public static double toUSTons(double value) {
+			return value / 32000.0;
+		}
+		/**
+		 * Converts the supplied Ounces value to Imperial Tons
+		 * @param value The Ounces input value
+		 * @return The value in Imperial Tons
+		 */
+		public static double toImperialTons(double value) {
+			return value / 35840.0;
+		}
+		/**
+		 * Converts the supplied Ounces value to Atomic Mass Units
+		 * @param value The Ounces input value
+		 * @return The value in Atomic Mass Units
+		 */
+		public static double toAtomicMassUnits(double value) {
+			return value * 1.7072481855809801e+25;
+		}
 	}
 	/**
 	 * Pounds conversion functions
@@ -374,6 +664,30 @@ public final class Mass {
 		 */
 		public static double toCarats(double value) {
 			return value / 0.000440925;
+		}
+		/**
+		 * Converts the supplied Pounds value to US Tons
+		 * @param value The Pounds input value
+		 * @return The value in US Tons
+		 */
+		public static double toUSTons(double value) {
+			return value / 2000.0;
+		}
+		/**
+		 * Converts the supplied Pounds value to Imperial Tons
+		 * @param value The Pounds input value
+		 * @return The value in Imperial Tons
+		 */
+		public static double toImperialTons(double value) {
+			return value / 2240.0;
+		}
+		/**
+		 * Converts the supplied Pounds value to Atomic Mass Units
+		 * @param value The Pounds input value
+		 * @return The value in Atomic Mass Units
+		 */
+		public static double toAtomicMassUnits(double value) {
+			return value * 2.7315970969295681e+26;
 		}
 	}
 	/**
@@ -436,6 +750,30 @@ public final class Mass {
 		public static double toCarats(double value) {
 			return value / 3.1495e-5;
 		}
+		/**
+		 * Converts the supplied Stones value to US Tons
+		 * @param value The Stones input value
+		 * @return The value in US Tons
+		 */
+		public static double toUSTons(double value) {
+			return value * 0.007;
+		}
+		/**
+		 * Converts the supplied Stones value to Imperial Tons
+		 * @param value The Stones input value
+		 * @return The value in Imperial Tons
+		 */
+		public static double toImperialTons(double value) {
+			return value / 160.0;
+		}
+		/**
+		 * Converts the supplied Stones value to Atomic Mass Units
+		 * @param value The Stones input value
+		 * @return The value in Atomic Mass Units
+		 */
+		public static double toAtomicMassUnits(double value) {
+			return value / 2.614901425574811e-28;
+		}
 	}
 	/**
 	 * Tonnes conversion functions
@@ -447,7 +785,7 @@ public final class Mass {
 		 * @return The value in Milligrams
 		 */
 		public static double toMilligrams(double value) {
-			return value * 1e+9;
+			return value * 1.0e+9;
 		}
 		/**
 		 * Converts the supplied Tonnes value to Grams
@@ -455,7 +793,7 @@ public final class Mass {
 		 * @return The value in Grams
 		 */
 		public static double toGrams(double value) {
-			return value * 1e+6;
+			return value * 1.0e+6;
 		}
 		/**
 		 * Converts the supplied Tonnes value to Kilograms
@@ -495,7 +833,116 @@ public final class Mass {
 		 * @return The value in Carats
 		 */
 		public static double toCarats(double value) {
-			return value * 5e+6;
+			return value * 5.0e+6;
+		}
+		/**
+		 * Converts the supplied Tonnes value to US Tons
+		 * @param value The Tonnes input value
+		 * @return The value in US Tons
+		 */
+		public static double toUSTons(double value) {
+			return value / 0.90718474;
+		}
+		/**
+		 * Converts the supplied Tonnes value to Imperial Tons
+		 * @param value The Tonnes input value
+		 * @return The value in Imperial Tons
+		 */
+		public static double toImperialTons(double value) {
+			return value / 1.0160469088;
+		}
+		/**
+		 * Converts the supplied Tonnes value to Atomic Mass Units
+		 * @param value The Tonnes input value
+		 * @return The value in Atomic Mass Units
+		 */
+		public static double toAtomicMassUnits(double value) {
+			return value / 1.66053906892e-30;
+		}
+	}
+	/**
+	 * US Tons conversion functions
+	 */
+	public static class USTons {
+		/**
+		 * Converts the supplied US Tons value to Milligrams
+		 * @param value The US Tons input value
+		 * @return The value in Milligrams
+		 */
+		public static double toMilligrams(double value) {
+			return value * 907184740.0;
+		}
+		/**
+		 * Converts the supplied US Tons value to Grams
+		 * @param value The US Tons input value
+		 * @return The value in Grams
+		 */
+		public static double toGrams(double value) {
+			return value * 907184.74;
+		}
+		/**
+		 * Converts the supplied US Tons value to Kilograms
+		 * @param value The US Tons input value
+		 * @return The value in Kilograms
+		 */
+		public static double toKilograms(double value) {
+			return value * 907.18474;
+		}
+		/**
+		 * Converts the supplied US Tons value to Tonnes
+		 * @param value The US Tons input value
+		 * @return The value in Tonnes
+		 */
+		public static double toTonnes(double value) {
+			return value * 0.90718474;
+		}
+		/**
+		 * Converts the supplied US Tons value to Ounces
+		 * @param value The US Tons input value
+		 * @return The value in Ounces
+		 */
+		public static double toOunces(double value) {
+			return value * 32000.0;
+		}
+		/**
+		 * Converts the supplied US Tons value to Pounds
+		 * @param value The US Tons input value
+		 * @return The value in Pounds
+		 */
+		public static double toPounds(double value) {
+			return value * 2000.0;
+		}
+		/**
+		 * Converts the supplied US Tons value to Stones
+		 * @param value The US Tons input value
+		 * @return The value in Stones
+		 */
+		public static double toStones(double value) {
+			return value / 0.007;
+		}
+		/**
+		 * Converts the supplied US Tons value to Carats
+		 * @param value The US Tons input value
+		 * @return The value in Carats
+		 */
+		public static double toCarats(double value) {
+			return value * 4535923.7;
+		}
+		/**
+		 * Converts the supplied US Tons value to Imperial Tons
+		 * @param value The US Tons input value
+		 * @return The value in Imperial Tons
+		 */
+		public static double toImperialTons(double value) {
+			return value / 1.12;
+		}
+		/**
+		 * Converts the supplied US Tons value to Atomic Mass Units
+		 * @param value The US Tons input value
+		 * @return The value in Atomic Mass Units
+		 */
+		public static double toAtomicMassUnits(double value) {
+			return value * 5.4631941938591362e+29;
 		}
 	}
 }

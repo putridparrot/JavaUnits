@@ -46,6 +46,46 @@ public final class Pressure {
 		public static double toPsi(double value) {
 			return value * 14.69596432068;
 		}
+		/**
+		 * Converts the supplied Atmospheres value to Kilopascals
+		 * @param value The Atmospheres input value
+		 * @return The value in Kilopascals
+		 */
+		public static double toKilopascals(double value) {
+			return value * 101.325;
+		}
+		/**
+		 * Converts the supplied Atmospheres value to Hectopascals
+		 * @param value The Atmospheres input value
+		 * @return The value in Hectopascals
+		 */
+		public static double toHectopascals(double value) {
+			return value * 1013.25;
+		}
+		/**
+		 * Converts the supplied Atmospheres value to Megapascals
+		 * @param value The Atmospheres input value
+		 * @return The value in Megapascals
+		 */
+		public static double toMegapascals(double value) {
+			return value * 0.101325;
+		}
+		/**
+		 * Converts the supplied Atmospheres value to Millimetres Of Mercury
+		 * @param value The Atmospheres input value
+		 * @return The value in Millimetres Of Mercury
+		 */
+		public static double toMillimetresOfMercury(double value) {
+			return value * 759.99989172561128;
+		}
+		/**
+		 * Converts the supplied Atmospheres value to Inches Of Mercury
+		 * @param value The Atmospheres input value
+		 * @return The value in Inches Of Mercury
+		 */
+		public static double toInchesOfMercury(double value) {
+			return value * 29.921255579748476;
+		}
 	}
 	/**
 	 * Bars conversion functions
@@ -82,6 +122,431 @@ public final class Pressure {
 		 */
 		public static double toPsi(double value) {
 			return value * 14.50378911491;
+		}
+		/**
+		 * Converts the supplied Bars value to Kilopascals
+		 * @param value The Bars input value
+		 * @return The value in Kilopascals
+		 */
+		public static double toKilopascals(double value) {
+			return value * 100.0;
+		}
+		/**
+		 * Converts the supplied Bars value to Hectopascals
+		 * @param value The Bars input value
+		 * @return The value in Hectopascals
+		 */
+		public static double toHectopascals(double value) {
+			return value * 1000.0;
+		}
+		/**
+		 * Converts the supplied Bars value to Megapascals
+		 * @param value The Bars input value
+		 * @return The value in Megapascals
+		 */
+		public static double toMegapascals(double value) {
+			return value / 10.0;
+		}
+		/**
+		 * Converts the supplied Bars value to Millimetres Of Mercury
+		 * @param value The Bars input value
+		 * @return The value in Millimetres Of Mercury
+		 */
+		public static double toMillimetresOfMercury(double value) {
+			return value / 0.00133322387415;
+		}
+		/**
+		 * Converts the supplied Bars value to Inches Of Mercury
+		 * @param value The Bars input value
+		 * @return The value in Inches Of Mercury
+		 */
+		public static double toInchesOfMercury(double value) {
+			return value / 0.03386388640341;
+		}
+	}
+	/**
+	 * Hectopascals conversion functions
+	 */
+	public static class Hectopascals {
+		/**
+		 * Converts the supplied Hectopascals value to Pascals
+		 * @param value The Hectopascals input value
+		 * @return The value in Pascals
+		 */
+		public static double toPascals(double value) {
+			return value * 100.0;
+		}
+		/**
+		 * Converts the supplied Hectopascals value to Bars
+		 * @param value The Hectopascals input value
+		 * @return The value in Bars
+		 */
+		public static double toBars(double value) {
+			return value / 1000.0;
+		}
+		/**
+		 * Converts the supplied Hectopascals value to Atmospheres
+		 * @param value The Hectopascals input value
+		 * @return The value in Atmospheres
+		 */
+		public static double toAtmospheres(double value) {
+			return value / 1013.25;
+		}
+		/**
+		 * Converts the supplied Hectopascals value to Torrs
+		 * @param value The Hectopascals input value
+		 * @return The value in Torrs
+		 */
+		public static double toTorrs(double value) {
+			return value / 1.3332236842105263;
+		}
+		/**
+		 * Converts the supplied Hectopascals value to Psi
+		 * @param value The Hectopascals input value
+		 * @return The value in Psi
+		 */
+		public static double toPsi(double value) {
+			return value / 68.947572931683613;
+		}
+		/**
+		 * Converts the supplied Hectopascals value to Kilopascals
+		 * @param value The Hectopascals input value
+		 * @return The value in Kilopascals
+		 */
+		public static double toKilopascals(double value) {
+			return value / 10.0;
+		}
+		/**
+		 * Converts the supplied Hectopascals value to Megapascals
+		 * @param value The Hectopascals input value
+		 * @return The value in Megapascals
+		 */
+		public static double toMegapascals(double value) {
+			return value / 10000.0;
+		}
+		/**
+		 * Converts the supplied Hectopascals value to Millimetres Of Mercury
+		 * @param value The Hectopascals input value
+		 * @return The value in Millimetres Of Mercury
+		 */
+		public static double toMillimetresOfMercury(double value) {
+			return value / 1.33322387415;
+		}
+		/**
+		 * Converts the supplied Hectopascals value to Inches Of Mercury
+		 * @param value The Hectopascals input value
+		 * @return The value in Inches Of Mercury
+		 */
+		public static double toInchesOfMercury(double value) {
+			return value / 33.86388640341;
+		}
+	}
+	/**
+	 * Inches Of Mercury conversion functions
+	 */
+	public static class InchesOfMercury {
+		/**
+		 * Converts the supplied Inches Of Mercury value to Pascals
+		 * @param value The Inches Of Mercury input value
+		 * @return The value in Pascals
+		 */
+		public static double toPascals(double value) {
+			return value * 3386.388640341;
+		}
+		/**
+		 * Converts the supplied Inches Of Mercury value to Bars
+		 * @param value The Inches Of Mercury input value
+		 * @return The value in Bars
+		 */
+		public static double toBars(double value) {
+			return value * 0.03386388640341;
+		}
+		/**
+		 * Converts the supplied Inches Of Mercury value to Atmospheres
+		 * @param value The Inches Of Mercury input value
+		 * @return The value in Atmospheres
+		 */
+		public static double toAtmospheres(double value) {
+			return value / 29.921255579748476;
+		}
+		/**
+		 * Converts the supplied Inches Of Mercury value to Torrs
+		 * @param value The Inches Of Mercury input value
+		 * @return The value in Torrs
+		 */
+		public static double toTorrs(double value) {
+			return value * 25.40000361864456;
+		}
+		/**
+		 * Converts the supplied Inches Of Mercury value to Psi
+		 * @param value The Inches Of Mercury input value
+		 * @return The value in Psi
+		 */
+		public static double toPsi(double value) {
+			return value / 2.0360206773177925;
+		}
+		/**
+		 * Converts the supplied Inches Of Mercury value to Kilopascals
+		 * @param value The Inches Of Mercury input value
+		 * @return The value in Kilopascals
+		 */
+		public static double toKilopascals(double value) {
+			return value * 3.386388640341;
+		}
+		/**
+		 * Converts the supplied Inches Of Mercury value to Hectopascals
+		 * @param value The Inches Of Mercury input value
+		 * @return The value in Hectopascals
+		 */
+		public static double toHectopascals(double value) {
+			return value * 33.86388640341;
+		}
+		/**
+		 * Converts the supplied Inches Of Mercury value to Megapascals
+		 * @param value The Inches Of Mercury input value
+		 * @return The value in Megapascals
+		 */
+		public static double toMegapascals(double value) {
+			return value * 0.003386388640341;
+		}
+		/**
+		 * Converts the supplied Inches Of Mercury value to Millimetres Of Mercury
+		 * @param value The Inches Of Mercury input value
+		 * @return The value in Millimetres Of Mercury
+		 */
+		public static double toMillimetresOfMercury(double value) {
+			return value * 25.4;
+		}
+	}
+	/**
+	 * Kilopascals conversion functions
+	 */
+	public static class Kilopascals {
+		/**
+		 * Converts the supplied Kilopascals value to Pascals
+		 * @param value The Kilopascals input value
+		 * @return The value in Pascals
+		 */
+		public static double toPascals(double value) {
+			return value * 1000.0;
+		}
+		/**
+		 * Converts the supplied Kilopascals value to Bars
+		 * @param value The Kilopascals input value
+		 * @return The value in Bars
+		 */
+		public static double toBars(double value) {
+			return value / 100.0;
+		}
+		/**
+		 * Converts the supplied Kilopascals value to Atmospheres
+		 * @param value The Kilopascals input value
+		 * @return The value in Atmospheres
+		 */
+		public static double toAtmospheres(double value) {
+			return value / 101.325;
+		}
+		/**
+		 * Converts the supplied Kilopascals value to Torrs
+		 * @param value The Kilopascals input value
+		 * @return The value in Torrs
+		 */
+		public static double toTorrs(double value) {
+			return value * 7.5006168270416975;
+		}
+		/**
+		 * Converts the supplied Kilopascals value to Psi
+		 * @param value The Kilopascals input value
+		 * @return The value in Psi
+		 */
+		public static double toPsi(double value) {
+			return value / 6.8947572931683613;
+		}
+		/**
+		 * Converts the supplied Kilopascals value to Hectopascals
+		 * @param value The Kilopascals input value
+		 * @return The value in Hectopascals
+		 */
+		public static double toHectopascals(double value) {
+			return value * 10.0;
+		}
+		/**
+		 * Converts the supplied Kilopascals value to Megapascals
+		 * @param value The Kilopascals input value
+		 * @return The value in Megapascals
+		 */
+		public static double toMegapascals(double value) {
+			return value / 1000.0;
+		}
+		/**
+		 * Converts the supplied Kilopascals value to Millimetres Of Mercury
+		 * @param value The Kilopascals input value
+		 * @return The value in Millimetres Of Mercury
+		 */
+		public static double toMillimetresOfMercury(double value) {
+			return value / 0.133322387415;
+		}
+		/**
+		 * Converts the supplied Kilopascals value to Inches Of Mercury
+		 * @param value The Kilopascals input value
+		 * @return The value in Inches Of Mercury
+		 */
+		public static double toInchesOfMercury(double value) {
+			return value / 3.386388640341;
+		}
+	}
+	/**
+	 * Megapascals conversion functions
+	 */
+	public static class Megapascals {
+		/**
+		 * Converts the supplied Megapascals value to Pascals
+		 * @param value The Megapascals input value
+		 * @return The value in Pascals
+		 */
+		public static double toPascals(double value) {
+			return value * 1.0e+6;
+		}
+		/**
+		 * Converts the supplied Megapascals value to Bars
+		 * @param value The Megapascals input value
+		 * @return The value in Bars
+		 */
+		public static double toBars(double value) {
+			return value * 10.0;
+		}
+		/**
+		 * Converts the supplied Megapascals value to Atmospheres
+		 * @param value The Megapascals input value
+		 * @return The value in Atmospheres
+		 */
+		public static double toAtmospheres(double value) {
+			return value / 0.101325;
+		}
+		/**
+		 * Converts the supplied Megapascals value to Torrs
+		 * @param value The Megapascals input value
+		 * @return The value in Torrs
+		 */
+		public static double toTorrs(double value) {
+			return value * 7500.6168270416975;
+		}
+		/**
+		 * Converts the supplied Megapascals value to Psi
+		 * @param value The Megapascals input value
+		 * @return The value in Psi
+		 */
+		public static double toPsi(double value) {
+			return value * 145.03773773020922;
+		}
+		/**
+		 * Converts the supplied Megapascals value to Kilopascals
+		 * @param value The Megapascals input value
+		 * @return The value in Kilopascals
+		 */
+		public static double toKilopascals(double value) {
+			return value * 1000.0;
+		}
+		/**
+		 * Converts the supplied Megapascals value to Hectopascals
+		 * @param value The Megapascals input value
+		 * @return The value in Hectopascals
+		 */
+		public static double toHectopascals(double value) {
+			return value * 10000.0;
+		}
+		/**
+		 * Converts the supplied Megapascals value to Millimetres Of Mercury
+		 * @param value The Megapascals input value
+		 * @return The value in Millimetres Of Mercury
+		 */
+		public static double toMillimetresOfMercury(double value) {
+			return value / 0.000133322387415;
+		}
+		/**
+		 * Converts the supplied Megapascals value to Inches Of Mercury
+		 * @param value The Megapascals input value
+		 * @return The value in Inches Of Mercury
+		 */
+		public static double toInchesOfMercury(double value) {
+			return value / 0.003386388640341;
+		}
+	}
+	/**
+	 * Millimetres Of Mercury conversion functions
+	 */
+	public static class MillimetresOfMercury {
+		/**
+		 * Converts the supplied Millimetres Of Mercury value to Pascals
+		 * @param value The Millimetres Of Mercury input value
+		 * @return The value in Pascals
+		 */
+		public static double toPascals(double value) {
+			return value * 133.322387415;
+		}
+		/**
+		 * Converts the supplied Millimetres Of Mercury value to Bars
+		 * @param value The Millimetres Of Mercury input value
+		 * @return The value in Bars
+		 */
+		public static double toBars(double value) {
+			return value * 0.00133322387415;
+		}
+		/**
+		 * Converts the supplied Millimetres Of Mercury value to Atmospheres
+		 * @param value The Millimetres Of Mercury input value
+		 * @return The value in Atmospheres
+		 */
+		public static double toAtmospheres(double value) {
+			return value / 759.99989172561128;
+		}
+		/**
+		 * Converts the supplied Millimetres Of Mercury value to Torrs
+		 * @param value The Millimetres Of Mercury input value
+		 * @return The value in Torrs
+		 */
+		public static double toTorrs(double value) {
+			return value * 1.0000001424663212;
+		}
+		/**
+		 * Converts the supplied Millimetres Of Mercury value to Psi
+		 * @param value The Millimetres Of Mercury input value
+		 * @return The value in Psi
+		 */
+		public static double toPsi(double value) {
+			return value / 51.71492520387193;
+		}
+		/**
+		 * Converts the supplied Millimetres Of Mercury value to Kilopascals
+		 * @param value The Millimetres Of Mercury input value
+		 * @return The value in Kilopascals
+		 */
+		public static double toKilopascals(double value) {
+			return value * 0.133322387415;
+		}
+		/**
+		 * Converts the supplied Millimetres Of Mercury value to Hectopascals
+		 * @param value The Millimetres Of Mercury input value
+		 * @return The value in Hectopascals
+		 */
+		public static double toHectopascals(double value) {
+			return value * 1.33322387415;
+		}
+		/**
+		 * Converts the supplied Millimetres Of Mercury value to Megapascals
+		 * @param value The Millimetres Of Mercury input value
+		 * @return The value in Megapascals
+		 */
+		public static double toMegapascals(double value) {
+			return value * 0.000133322387415;
+		}
+		/**
+		 * Converts the supplied Millimetres Of Mercury value to Inches Of Mercury
+		 * @param value The Millimetres Of Mercury input value
+		 * @return The value in Inches Of Mercury
+		 */
+		public static double toInchesOfMercury(double value) {
+			return value / 25.4;
 		}
 	}
 	/**
@@ -120,6 +585,46 @@ public final class Pressure {
 		public static double toPsi(double value) {
 			return value * 0.0001450378911491;
 		}
+		/**
+		 * Converts the supplied Pascals value to Kilopascals
+		 * @param value The Pascals input value
+		 * @return The value in Kilopascals
+		 */
+		public static double toKilopascals(double value) {
+			return value / 1000.0;
+		}
+		/**
+		 * Converts the supplied Pascals value to Hectopascals
+		 * @param value The Pascals input value
+		 * @return The value in Hectopascals
+		 */
+		public static double toHectopascals(double value) {
+			return value / 100.0;
+		}
+		/**
+		 * Converts the supplied Pascals value to Megapascals
+		 * @param value The Pascals input value
+		 * @return The value in Megapascals
+		 */
+		public static double toMegapascals(double value) {
+			return value / 1.0e+6;
+		}
+		/**
+		 * Converts the supplied Pascals value to Millimetres Of Mercury
+		 * @param value The Pascals input value
+		 * @return The value in Millimetres Of Mercury
+		 */
+		public static double toMillimetresOfMercury(double value) {
+			return value / 133.322387415;
+		}
+		/**
+		 * Converts the supplied Pascals value to Inches Of Mercury
+		 * @param value The Pascals input value
+		 * @return The value in Inches Of Mercury
+		 */
+		public static double toInchesOfMercury(double value) {
+			return value / 3386.388640341;
+		}
 	}
 	/**
 	 * Psi conversion functions
@@ -157,6 +662,46 @@ public final class Pressure {
 		public static double toTorrs(double value) {
 			return value / 0.01933679515879;
 		}
+		/**
+		 * Converts the supplied Psi value to Kilopascals
+		 * @param value The Psi input value
+		 * @return The value in Kilopascals
+		 */
+		public static double toKilopascals(double value) {
+			return value * 6.8947572931683613;
+		}
+		/**
+		 * Converts the supplied Psi value to Hectopascals
+		 * @param value The Psi input value
+		 * @return The value in Hectopascals
+		 */
+		public static double toHectopascals(double value) {
+			return value * 68.947572931683613;
+		}
+		/**
+		 * Converts the supplied Psi value to Megapascals
+		 * @param value The Psi input value
+		 * @return The value in Megapascals
+		 */
+		public static double toMegapascals(double value) {
+			return value / 145.03773773020922;
+		}
+		/**
+		 * Converts the supplied Psi value to Millimetres Of Mercury
+		 * @param value The Psi input value
+		 * @return The value in Millimetres Of Mercury
+		 */
+		public static double toMillimetresOfMercury(double value) {
+			return value * 51.71492520387193;
+		}
+		/**
+		 * Converts the supplied Psi value to Inches Of Mercury
+		 * @param value The Psi input value
+		 * @return The value in Inches Of Mercury
+		 */
+		public static double toInchesOfMercury(double value) {
+			return value * 2.0360206773177925;
+		}
 	}
 	/**
 	 * Torrs conversion functions
@@ -193,6 +738,46 @@ public final class Pressure {
 		 */
 		public static double toPsi(double value) {
 			return value * 0.01933679515879;
+		}
+		/**
+		 * Converts the supplied Torrs value to Kilopascals
+		 * @param value The Torrs input value
+		 * @return The value in Kilopascals
+		 */
+		public static double toKilopascals(double value) {
+			return value / 7.5006168270416975;
+		}
+		/**
+		 * Converts the supplied Torrs value to Hectopascals
+		 * @param value The Torrs input value
+		 * @return The value in Hectopascals
+		 */
+		public static double toHectopascals(double value) {
+			return value * 1.3332236842105263;
+		}
+		/**
+		 * Converts the supplied Torrs value to Megapascals
+		 * @param value The Torrs input value
+		 * @return The value in Megapascals
+		 */
+		public static double toMegapascals(double value) {
+			return value / 7500.6168270416975;
+		}
+		/**
+		 * Converts the supplied Torrs value to Millimetres Of Mercury
+		 * @param value The Torrs input value
+		 * @return The value in Millimetres Of Mercury
+		 */
+		public static double toMillimetresOfMercury(double value) {
+			return value / 1.0000001424663212;
+		}
+		/**
+		 * Converts the supplied Torrs value to Inches Of Mercury
+		 * @param value The Torrs input value
+		 * @return The value in Inches Of Mercury
+		 */
+		public static double toInchesOfMercury(double value) {
+			return value / 25.40000361864456;
 		}
 	}
 }

@@ -15,6 +15,146 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class MassTests {
 	@Property(tries = 100)
+	public void testFromAtomicMassUnitsToMilligramsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.AtomicMassUnits.toMilligrams(value);
+		final double convertBack = Mass.Milligrams.toAtomicMassUnits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.125e+20,1.349187993498","7.13e+20,1.18396435614","2.5e+21,4.1513476723" })
+	public void testConvertKnownAtomicMassUnitsToMilligrams(double input, double expectation) {
+		final double result = Mass.AtomicMassUnits.toMilligrams(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromAtomicMassUnitsToGramsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.AtomicMassUnits.toGrams(value);
+		final double convertBack = Mass.Grams.toAtomicMassUnits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9.09e+23,1.509430013648","2.5e+24,4.1513476723","4.5e+24,7.47242581014" })
+	public void testConvertKnownAtomicMassUnitsToGrams(double input, double expectation) {
+		final double result = Mass.AtomicMassUnits.toGrams(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromAtomicMassUnitsToKilogramsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.AtomicMassUnits.toKilograms(value);
+		final double convertBack = Mass.Kilograms.toAtomicMassUnits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.0e+26,1.162377348244","5.08e+27,8.435538470114","1.1e+27,1.826592975812" })
+	public void testConvertKnownAtomicMassUnitsToKilograms(double input, double expectation) {
+		final double result = Mass.AtomicMassUnits.toKilograms(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromAtomicMassUnitsToTonnesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.AtomicMassUnits.toTonnes(value);
+		final double convertBack = Mass.Tonnes.toAtomicMassUnits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.3e+30,5.479778927436","7.0e+29,1.162377348244","3.66e+30,6.077572992247" })
+	public void testConvertKnownAtomicMassUnitsToTonnes(double input, double expectation) {
+		final double result = Mass.AtomicMassUnits.toTonnes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromAtomicMassUnitsToOuncesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.AtomicMassUnits.toOunces(value);
+		final double convertBack = Mass.Ounces.toAtomicMassUnits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4.2195e+25,2.471521150608","5.555e+25,3.253774141871","5.08e+25,2.97554863019" })
+	public void testConvertKnownAtomicMassUnitsToOunces(double input, double expectation) {
+		final double result = Mass.AtomicMassUnits.toOunces(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromAtomicMassUnitsToPoundsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.AtomicMassUnits.toPounds(value);
+		final double convertBack = Mass.Pounds.toAtomicMassUnits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.1e+26,2.965298216602","3.66e+26,1.339875490465","4.5e+26,1.647387898112" })
+	public void testConvertKnownAtomicMassUnitsToPounds(double input, double expectation) {
+		final double result = Mass.AtomicMassUnits.toPounds(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromAtomicMassUnitsToStonesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.AtomicMassUnits.toStones(value);
+		final double convertBack = Mass.Stones.toAtomicMassUnits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.999e+28,5.227187949724","5.08e+27,1.328369924192","2.5e+28,6.537253563937" })
+	public void testConvertKnownAtomicMassUnitsToStones(double input, double expectation) {
+		final double result = Mass.AtomicMassUnits.toStones(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromAtomicMassUnitsToCaratsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.AtomicMassUnits.toCarats(value);
+		final double convertBack = Mass.Carats.toAtomicMassUnits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5e+23,2.07567383615","9.876e+23,8.199741922327","1.2e+24,9.96323441352" })
+	public void testConvertKnownAtomicMassUnitsToCarats(double input, double expectation) {
+		final double result = Mass.AtomicMassUnits.toCarats(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromAtomicMassUnitsToUSTonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.AtomicMassUnits.toUSTons(value);
+		final double convertBack = Mass.USTons.toAtomicMassUnits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.13e+29,1.305097301504","2.5e+30,4.576077494756","3.33e+30,6.095335223015" })
+	public void testConvertKnownAtomicMassUnitsToUSTons(double input, double expectation) {
+		final double result = Mass.AtomicMassUnits.toUSTons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromAtomicMassUnitsToImperialTonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.AtomicMassUnits.toImperialTons(value);
+		final double convertBack = Mass.ImperialTons.toAtomicMassUnits(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9.876e+29,1.614047904936","9.09e+29,1.485590872405","5.555e+30,9.078610886918" })
+	public void testConvertKnownAtomicMassUnitsToImperialTons(double input, double expectation) {
+		final double result = Mass.AtomicMassUnits.toImperialTons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromCaratsToMilligramsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Mass.Carats.toMilligrams(value);
 		final double convertBack = Mass.Milligrams.toCarats(convertTo);
@@ -109,6 +249,48 @@ public class MassTests {
 	@CsvSource({ "9000.0,0.2834515","123456.0,3.88819843","80000.8,2.519593906" })
 	public void testConvertKnownCaratsToStones(double input, double expectation) {
 		final double result = Mass.Carats.toStones(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromCaratsToUSTonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.Carats.toUSTons(value);
+		final double convertBack = Mass.USTons.toCarats(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "9.876e+6,2.177285301338","3.3e+7,7.275254652101","5.08e+6,1.119948291899" })
+	public void testConvertKnownCaratsToUSTons(double input, double expectation) {
+		final double result = Mass.Carats.toUSTons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromCaratsToImperialTonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.Carats.toImperialTons(value);
+		final double convertBack = Mass.ImperialTons.toCarats(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.2e+7,2.362095666267","5.08e+7,9.999538320528","8.1e+6,1.59441457473" })
+	public void testConvertKnownCaratsToImperialTons(double input, double expectation) {
+		final double result = Mass.Carats.toImperialTons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromCaratsToAtomicMassUnitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.Carats.toAtomicMassUnits(value);
+		final double convertBack = Mass.AtomicMassUnits.toCarats(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4.2195e-18,508208.458202","1.5e-18,180664.22261","8.1e-18,975586.8020941" })
+	public void testConvertKnownCaratsToAtomicMassUnits(double input, double expectation) {
+		final double result = Mass.Carats.toAtomicMassUnits(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -211,6 +393,188 @@ public class MassTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromGramsToUSTonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.Grams.toUSTons(value);
+		final double convertBack = Mass.USTons.toGrams(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.89e+6,8.697236243193","1.5e+6,1.653466966387","4219500.0,4.651202576445" })
+	public void testConvertKnownGramsToUSTons(double input, double expectation) {
+		final double result = Mass.Grams.toUSTons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGramsToImperialTonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.Grams.toImperialTons(value);
+		final double convertBack = Mass.ImperialTons.toGrams(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.13e+6,7.017392541867","1.234e+6,1.214510855072","1.999e+6,1.967428848695" })
+	public void testConvertKnownGramsToImperialTons(double input, double expectation) {
+		final double result = Mass.Grams.toImperialTons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromGramsToAtomicMassUnitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.Grams.toAtomicMassUnits(value);
+		final double convertBack = Mass.AtomicMassUnits.toGrams(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.4e-19,385417.0082347","3.33e-19,200537.2870971","5.555e-19,334529.9188662" })
+	public void testConvertKnownGramsToAtomicMassUnits(double input, double expectation) {
+		final double result = Mass.Grams.toAtomicMassUnits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromImperialTonsToMilligramsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.ImperialTons.toMilligrams(value);
+		final double convertBack = Mass.Milligrams.toImperialTons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.00017,172727.974496","0.00025,254011.7272","0.000333,338343.6206304" })
+	public void testConvertKnownImperialTonsToMilligrams(double input, double expectation) {
+		final double result = Mass.ImperialTons.toMilligrams(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromImperialTonsToGramsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.ImperialTons.toGrams(value);
+		final double convertBack = Mass.Grams.toImperialTons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.64,650270.021632","0.713,724441.4459744","0.333,338343.6206304" })
+	public void testConvertKnownImperialTonsToGrams(double input, double expectation) {
+		final double result = Mass.ImperialTons.toGrams(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromImperialTonsToKilogramsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.ImperialTons.toKilograms(value);
+		final double convertBack = Mass.Kilograms.toImperialTons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "42.195,42872.09931682","12.0,12192.5629056","25.0,25401.17272" })
+	public void testConvertKnownImperialTonsToKilograms(double input, double expectation) {
+		final double result = Mass.ImperialTons.toKilograms(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromImperialTonsToTonnesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.ImperialTons.toTonnes(value);
+		final double convertBack = Mass.Tonnes.toImperialTons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "90.9,92.35866400992","36.6,37.18731686208","2.5,2.540117272" })
+	public void testConvertKnownImperialTonsToTonnes(double input, double expectation) {
+		final double result = Mass.ImperialTons.toTonnes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromImperialTonsToOuncesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.ImperialTons.toOunces(value);
+		final double convertBack = Mass.Ounces.toImperialTons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.555,199091.2","9.09,325785.6","2.5,89600.0" })
+	public void testConvertKnownImperialTonsToOunces(double input, double expectation) {
+		final double result = Mass.ImperialTons.toOunces(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromImperialTonsToPoundsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.ImperialTons.toPounds(value);
+		final double convertBack = Mass.Pounds.toImperialTons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7,15008.0","36.6,81984.0","123.4,276416.0" })
+	public void testConvertKnownImperialTonsToPounds(double input, double expectation) {
+		final double result = Mass.ImperialTons.toPounds(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromImperialTonsToStonesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.ImperialTons.toStones(value);
+		final double convertBack = Mass.Stones.toImperialTons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "333.0,53280.0","98.76,15801.6","2.5,400.0" })
+	public void testConvertKnownImperialTonsToStones(double input, double expectation) {
+		final double result = Mass.ImperialTons.toStones(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromImperialTonsToCaratsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.ImperialTons.toCarats(value);
+		final double convertBack = Mass.Carats.toImperialTons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.045,228610.55448","0.033,167647.739952","0.0713,362220.7229872" })
+	public void testConvertKnownImperialTonsToCarats(double input, double expectation) {
+		final double result = Mass.ImperialTons.toCarats(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromImperialTonsToUSTonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.ImperialTons.toUSTons(value);
+		final double convertBack = Mass.USTons.toImperialTons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "123.4,138.208","2.5,2.8","1.1,1.232" })
+	public void testConvertKnownImperialTonsToUSTons(double input, double expectation) {
+		final double result = Mass.ImperialTons.toUSTons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromImperialTonsToAtomicMassUnitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.ImperialTons.toAtomicMassUnits(value);
+		final double convertBack = Mass.AtomicMassUnits.toImperialTons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.1e-25,495620.9772669","6.7e-25,409958.0923072","3.33e-25,203755.2906542" })
+	public void testConvertKnownImperialTonsToAtomicMassUnits(double input, double expectation) {
+		final double result = Mass.ImperialTons.toAtomicMassUnits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromKilogramsToMilligramsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Mass.Kilograms.toMilligrams(value);
 		final double convertBack = Mass.Milligrams.toKilograms(convertTo);
@@ -305,6 +669,48 @@ public class MassTests {
 	@CsvSource({ "0.1,500.0","0.08,400.0","2.0,10000.0" })
 	public void testConvertKnownKilogramsToCarats(double input, double expectation) {
 		final double result = Mass.Kilograms.toCarats(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilogramsToUSTonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.Kilograms.toUSTons(value);
+		final double convertBack = Mass.USTons.toKilograms(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1700.0,1.873929228571","6700.0,7.385485783193","8125.0,8.956279401261" })
+	public void testConvertKnownKilogramsToUSTons(double input, double expectation) {
+		final double result = Mass.Kilograms.toUSTons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilogramsToImperialTonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.Kilograms.toImperialTons(value);
+		final double convertBack = Mass.ImperialTons.toKilograms(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4219.5,4.152859443255","1700.0,1.673151096939","1999.0,1.967428848695" })
+	public void testConvertKnownKilogramsToImperialTons(double input, double expectation) {
+		final double result = Mass.Kilograms.toImperialTons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilogramsToAtomicMassUnitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.Kilograms.toAtomicMassUnits(value);
+		final double convertBack = Mass.AtomicMassUnits.toKilograms(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7e-22,403483.4304957","1.5e-21,903321.1130501","9.876e-22,594746.6208322" })
+	public void testConvertKnownKilogramsToAtomicMassUnits(double input, double expectation) {
+		final double result = Mass.Kilograms.toAtomicMassUnits(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -407,6 +813,48 @@ public class MassTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromMilligramsToUSTonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.Milligrams.toUSTons(value);
+		final double convertBack = Mass.USTons.toMilligrams(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.2e+9,1.322773573109","7.0e+9,7.716179176471","5.555e+9,6.123339332185" })
+	public void testConvertKnownMilligramsToUSTons(double input, double expectation) {
+		final double result = Mass.Milligrams.toUSTons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMilligramsToImperialTonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.Milligrams.toImperialTons(value);
+		final double convertBack = Mass.ImperialTons.toMilligrams(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7e+9,6.594183734994","5.08e+9,4.999769160264","1.5e+9,1.476309791417" })
+	public void testConvertKnownMilligramsToImperialTons(double input, double expectation) {
+		final double result = Mass.Milligrams.toImperialTons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMilligramsToAtomicMassUnitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.Milligrams.toAtomicMassUnits(value);
+		final double convertBack = Mass.AtomicMassUnits.toMilligrams(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.999e-16,120382.5936658","3.33e-16,200537.2870971","9.09e-16,547412.5945084" })
+	public void testConvertKnownMilligramsToAtomicMassUnits(double input, double expectation) {
+		final double result = Mass.Milligrams.toAtomicMassUnits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromOuncesToMilligramsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Mass.Ounces.toMilligrams(value);
 		final double convertBack = Mass.Milligrams.toOunces(convertTo);
@@ -501,6 +949,48 @@ public class MassTests {
 	@CsvSource({ "0.0012,0.170097139","4.0,566.99","1.4,198.447" })
 	public void testConvertKnownOuncesToCarats(double input, double expectation) {
 		final double result = Mass.Ounces.toCarats(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromOuncesToUSTonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.Ounces.toUSTons(value);
+		final double convertBack = Mass.USTons.toOunces(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "67000.0,2.09375","78900.0,2.465625","123400.0,3.85625" })
+	public void testConvertKnownOuncesToUSTons(double input, double expectation) {
+		final double result = Mass.Ounces.toUSTons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromOuncesToImperialTonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.Ounces.toImperialTons(value);
+		final double convertBack = Mass.ImperialTons.toOunces(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "98760.0,2.755580357143","67000.0,1.869419642857","81250.0,2.267020089286" })
+	public void testConvertKnownOuncesToImperialTons(double input, double expectation) {
+		final double result = Mass.Ounces.toImperialTons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromOuncesToAtomicMassUnitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.Ounces.toAtomicMassUnits(value);
+		final double convertBack = Mass.AtomicMassUnits.toOunces(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.125e-21,138713.9150785","7.89e-21,134701.8818423","4.5e-20,768261.6835114" })
+	public void testConvertKnownOuncesToAtomicMassUnits(double input, double expectation) {
+		final double result = Mass.Ounces.toAtomicMassUnits(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -603,6 +1093,48 @@ public class MassTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromPoundsToUSTonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.Pounds.toUSTons(value);
+		final double convertBack = Mass.USTons.toPounds(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7130.0,3.565","4219.5,2.10975","3300.0,1.65" })
+	public void testConvertKnownPoundsToUSTons(double input, double expectation) {
+		final double result = Mass.Pounds.toUSTons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPoundsToImperialTonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.Pounds.toImperialTons(value);
+		final double convertBack = Mass.ImperialTons.toPounds(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2500.0,1.116071428571","19990.0,8.924107142857","9876.0,4.408928571429" })
+	public void testConvertKnownPoundsToImperialTons(double input, double expectation) {
+		final double result = Mass.Pounds.toImperialTons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPoundsToAtomicMassUnitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.Pounds.toAtomicMassUnits(value);
+		final double convertBack = Mass.AtomicMassUnits.toPounds(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5e-21,682899.2742324","4.2195e-22,115259.7395049","1.5e-21,409739.5645394" })
+	public void testConvertKnownPoundsToAtomicMassUnits(double input, double expectation) {
+		final double result = Mass.Pounds.toAtomicMassUnits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromStonesToMilligramsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Mass.Stones.toMilligrams(value);
 		final double convertBack = Mass.Milligrams.toStones(convertTo);
@@ -701,6 +1233,48 @@ public class MassTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromStonesToUSTonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.Stones.toUSTons(value);
+		final double convertBack = Mass.USTons.toStones(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1200.0,8.4","330.0,2.31","150.0,1.05" })
+	public void testConvertKnownStonesToUSTons(double input, double expectation) {
+		final double result = Mass.Stones.toUSTons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromStonesToImperialTonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.Stones.toImperialTons(value);
+		final double convertBack = Mass.ImperialTons.toStones(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1500.0,9.375","250.0,1.5625","713.0,4.45625" })
+	public void testConvertKnownStonesToImperialTons(double input, double expectation) {
+		final double result = Mass.Stones.toImperialTons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromStonesToAtomicMassUnitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.Stones.toAtomicMassUnits(value);
+		final double convertBack = Mass.AtomicMassUnits.toStones(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.7e-22,650120.1090692","6.7e-23,256223.807692","5.555e-23,212436.3062282" })
+	public void testConvertKnownStonesToAtomicMassUnits(double input, double expectation) {
+		final double result = Mass.Stones.toAtomicMassUnits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromTonnesToMilligramsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Mass.Tonnes.toMilligrams(value);
 		final double convertBack = Mass.Milligrams.toTonnes(convertTo);
@@ -795,6 +1369,188 @@ public class MassTests {
 	@CsvSource({ "0.003,15000.0","0.09,450000.0","0.0012,6000.0" })
 	public void testConvertKnownTonnesToCarats(double input, double expectation) {
 		final double result = Mass.Tonnes.toCarats(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTonnesToUSTonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.Tonnes.toUSTons(value);
+		final double convertBack = Mass.USTons.toTonnes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "71.3,78.59479646891","19.99,22.03520310538","123.4,136.0252157681" })
+	public void testConvertKnownTonnesToUSTons(double input, double expectation) {
+		final double result = Mass.Tonnes.toUSTons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTonnesToImperialTonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.Tonnes.toImperialTons(value);
+		final double convertBack = Mass.ImperialTons.toTonnes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "42.195,41.52859443255","55.55,54.67267260879","12.0,11.81047833133" })
+	public void testConvertKnownTonnesToImperialTons(double input, double expectation) {
+		final double result = Mass.Tonnes.toImperialTons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTonnesToAtomicMassUnitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.Tonnes.toAtomicMassUnits(value);
+		final double convertBack = Mass.AtomicMassUnits.toTonnes(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.08e-25,305924.7502863","3.3e-25,198730.644871","7.0e-25,421549.8527567" })
+	public void testConvertKnownTonnesToAtomicMassUnits(double input, double expectation) {
+		final double result = Mass.Tonnes.toAtomicMassUnits(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromUSTonsToMilligramsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.USTons.toMilligrams(value);
+		final double convertBack = Mass.Milligrams.toUSTons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.0008125,737087.60125","0.0007,635029.318","0.00012,108862.1688" })
+	public void testConvertKnownUSTonsToMilligrams(double input, double expectation) {
+		final double result = Mass.USTons.toMilligrams(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromUSTonsToGramsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.USTons.toGrams(value);
+		final double convertBack = Mass.Grams.toUSTons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.7,635029.318","0.42195,382786.601043","0.366,332029.61484" })
+	public void testConvertKnownUSTonsToGrams(double input, double expectation) {
+		final double result = Mass.USTons.toGrams(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromUSTonsToKilogramsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.USTons.toKilograms(value);
+		final double convertBack = Mass.Kilograms.toUSTons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5,2267.96185","25.0,22679.6185","7.89,7157.6875986" })
+	public void testConvertKnownUSTonsToKilograms(double input, double expectation) {
+		final double result = Mass.USTons.toKilograms(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromUSTonsToTonnesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.USTons.toTonnes(value);
+		final double convertBack = Mass.Tonnes.toUSTons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7,6.078137758","36.6,33.202961484","19.99,18.1346229526" })
+	public void testConvertKnownUSTonsToTonnes(double input, double expectation) {
+		final double result = Mass.USTons.toTonnes(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromUSTonsToOuncesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.USTons.toOunces(value);
+		final double convertBack = Mass.Ounces.toUSTons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "12.0,384000.0","15.0,480000.0","8.1,259200.0" })
+	public void testConvertKnownUSTonsToOunces(double input, double expectation) {
+		final double result = Mass.USTons.toOunces(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromUSTonsToPoundsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.USTons.toPounds(value);
+		final double convertBack = Mass.Pounds.toUSTons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7,13400.0","36.6,73200.0","71.3,142600.0" })
+	public void testConvertKnownUSTonsToPounds(double input, double expectation) {
+		final double result = Mass.USTons.toPounds(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromUSTonsToStonesAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.USTons.toStones(value);
+		final double convertBack = Mass.Stones.toUSTons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.1,1157.142857143","0.7,100.0","19.99,2855.714285714" })
+	public void testConvertKnownUSTonsToStones(double input, double expectation) {
+		final double result = Mass.USTons.toStones(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromUSTonsToCaratsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.USTons.toCarats(value);
+		final double convertBack = Mass.Carats.toUSTons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.15,680388.555","0.1999,906731.14763","0.0508,230424.92396" })
+	public void testConvertKnownUSTonsToCarats(double input, double expectation) {
+		final double result = Mass.USTons.toCarats(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromUSTonsToImperialTonsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.USTons.toImperialTons(value);
+		final double convertBack = Mass.ImperialTons.toUSTons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7,5.982142857143","812.5,725.4464285714","55.55,49.59821428571" })
+	public void testConvertKnownUSTonsToImperialTons(double input, double expectation) {
+		final double result = Mass.USTons.toImperialTons(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromUSTonsToAtomicMassUnitsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Mass.USTons.toAtomicMassUnits(value);
+		final double convertBack = Mass.AtomicMassUnits.toUSTons(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.1e-24,600951.3613245","4.5e-25,245843.7387237","2.5e-25,136579.8548465" })
+	public void testConvertKnownUSTonsToAtomicMassUnits(double input, double expectation) {
+		final double result = Mass.USTons.toAtomicMassUnits(input);
 		assertEquals(expectation, result, 0.01);
 	}
 

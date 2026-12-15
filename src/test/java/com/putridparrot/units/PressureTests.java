@@ -71,6 +71,76 @@ public class PressureTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromAtmospheresToKilopascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Atmospheres.toKilopascals(value);
+		final double convertBack = Pressure.Kilopascals.toAtmospheres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "25.0,2533.125","1.1,111.4575","12.0,1215.9" })
+	public void testConvertKnownAtmospheresToKilopascals(double input, double expectation) {
+		final double result = Pressure.Atmospheres.toKilopascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromAtmospheresToHectopascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Atmospheres.toHectopascals(value);
+		final double convertBack = Pressure.Hectopascals.toAtmospheres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4.5,4559.625","812.5,823265.625","2.5,2533.125" })
+	public void testConvertKnownAtmospheresToHectopascals(double input, double expectation) {
+		final double result = Pressure.Atmospheres.toHectopascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromAtmospheresToMegapascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Atmospheres.toMegapascals(value);
+		final double convertBack = Pressure.Megapascals.toAtmospheres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "17.0,1.722525","36.6,3.708495","25.0,2.533125" })
+	public void testConvertKnownAtmospheresToMegapascals(double input, double expectation) {
+		final double result = Pressure.Atmospheres.toMegapascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromAtmospheresToMillimetresOfMercuryAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Atmospheres.toMillimetresOfMercury(value);
+		final double convertBack = Pressure.MillimetresOfMercury.toAtmospheres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7.89,5996.399145715","17.0,12919.99815934","812.5,617499.9120271" })
+	public void testConvertKnownAtmospheresToMillimetresOfMercury(double input, double expectation) {
+		final double result = Pressure.Atmospheres.toMillimetresOfMercury(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromAtmospheresToInchesOfMercuryAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Atmospheres.toInchesOfMercury(value);
+		final double convertBack = Pressure.InchesOfMercury.toAtmospheres(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6.7,200.4724123843","71.3,2133.385522836","1.1,32.91338113772" })
+	public void testConvertKnownAtmospheresToInchesOfMercury(double input, double expectation) {
+		final double result = Pressure.Atmospheres.toInchesOfMercury(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromBarsToAtmospheresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Pressure.Bars.toAtmospheres(value);
 		final double convertBack = Pressure.Atmospheres.toBars(convertTo);
@@ -123,6 +193,706 @@ public class PressureTests {
 	@CsvSource({ "8.1,117.481","1001.0,14518.29290","6.0,87.0226" })
 	public void testConvertKnownBarsToPsi(double input, double expectation) {
 		final double result = Pressure.Bars.toPsi(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBarsToKilopascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Bars.toKilopascals(value);
+		final double convertBack = Pressure.Kilopascals.toBars(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "36.6,3660.0","5.08,508.0","6.7,670.0" })
+	public void testConvertKnownBarsToKilopascals(double input, double expectation) {
+		final double result = Pressure.Bars.toKilopascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBarsToHectopascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Bars.toHectopascals(value);
+		final double convertBack = Pressure.Hectopascals.toBars(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "55.55,55550.0","6.7,6700.0","98.76,98760.0" })
+	public void testConvertKnownBarsToHectopascals(double input, double expectation) {
+		final double result = Pressure.Bars.toHectopascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBarsToMegapascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Bars.toMegapascals(value);
+		final double convertBack = Pressure.Megapascals.toBars(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "19.99,1.999","70.0,7.0","45.0,4.5" })
+	public void testConvertKnownBarsToMegapascals(double input, double expectation) {
+		final double result = Pressure.Bars.toMegapascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBarsToMillimetresOfMercuryAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Bars.toMillimetresOfMercury(value);
+		final double convertBack = Pressure.MillimetresOfMercury.toBars(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4.5,3375.277091305","90.9,68180.59724437","17.0,12751.04678938" })
+	public void testConvertKnownBarsToMillimetresOfMercury(double input, double expectation) {
+		final double result = Pressure.Bars.toMillimetresOfMercury(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromBarsToInchesOfMercuryAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Bars.toInchesOfMercury(value);
+		final double convertBack = Pressure.InchesOfMercury.toBars(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.1,32.48298163111","42.195,1246.017645386","333.0,9833.484439236" })
+	public void testConvertKnownBarsToInchesOfMercury(double input, double expectation) {
+		final double result = Pressure.Bars.toInchesOfMercury(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromHectopascalsToPascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Hectopascals.toPascals(value);
+		final double convertBack = Pressure.Pascals.toHectopascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "98.76,9876.0","19.99,1999.0","36.6,3660.0" })
+	public void testConvertKnownHectopascalsToPascals(double input, double expectation) {
+		final double result = Pressure.Hectopascals.toPascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromHectopascalsToBarsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Hectopascals.toBars(value);
+		final double convertBack = Pressure.Bars.toHectopascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "6400.0,6.4","8125.0,8.125","4500.0,4.5" })
+	public void testConvertKnownHectopascalsToBars(double input, double expectation) {
+		final double result = Pressure.Hectopascals.toBars(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromHectopascalsToAtmospheresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Hectopascals.toAtmospheres(value);
+		final double convertBack = Pressure.Atmospheres.toHectopascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3660.0,3.612139156181","6700.0,6.612385886997","1200.0,1.184307920059" })
+	public void testConvertKnownHectopascalsToAtmospheres(double input, double expectation) {
+		final double result = Pressure.Hectopascals.toAtmospheres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromHectopascalsToTorrsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Hectopascals.toTorrs(value);
+		final double convertBack = Pressure.Torrs.toHectopascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "333.0,249.7705403405","98.76,74.07609178386","36.6,27.45225758697" })
+	public void testConvertKnownHectopascalsToTorrs(double input, double expectation) {
+		final double result = Pressure.Hectopascals.toTorrs(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromHectopascalsToPsiAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Hectopascals.toPsi(value);
+		final double convertBack = Pressure.Psi.toHectopascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "150.0,2.175566065953","250.0,3.625943443255","123.4,1.789765683591" })
+	public void testConvertKnownHectopascalsToPsi(double input, double expectation) {
+		final double result = Pressure.Hectopascals.toPsi(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromHectopascalsToKilopascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Hectopascals.toKilopascals(value);
+		final double convertBack = Pressure.Kilopascals.toHectopascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "25.0,2.5","70.0,7.0","333.0,33.3" })
+	public void testConvertKnownHectopascalsToKilopascals(double input, double expectation) {
+		final double result = Pressure.Hectopascals.toKilopascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromHectopascalsToMegapascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Hectopascals.toMegapascals(value);
+		final double convertBack = Pressure.Megapascals.toHectopascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "71300.0,7.13","78900.0,7.89","33300.0,3.33" })
+	public void testConvertKnownHectopascalsToMegapascals(double input, double expectation) {
+		final double result = Pressure.Hectopascals.toMegapascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromHectopascalsToMillimetresOfMercuryAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Hectopascals.toMillimetresOfMercury(value);
+		final double convertBack = Pressure.MillimetresOfMercury.toHectopascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "12.0,9.000738910148","333.0,249.7705047566","98.76,74.07608123052" })
+	public void testConvertKnownHectopascalsToMillimetresOfMercury(double input, double expectation) {
+		final double result = Pressure.Hectopascals.toMillimetresOfMercury(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromHectopascalsToInchesOfMercuryAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Hectopascals.toInchesOfMercury(value);
+		final double convertBack = Pressure.InchesOfMercury.toHectopascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "199.9,5.903043661872","42.195,1.246017645386","50.8,1.500123151691" })
+	public void testConvertKnownHectopascalsToInchesOfMercury(double input, double expectation) {
+		final double result = Pressure.Hectopascals.toInchesOfMercury(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromInchesOfMercuryToPascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.InchesOfMercury.toPascals(value);
+		final double convertBack = Pressure.Pascals.toInchesOfMercury(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "25.0,84659.71600853","3.3,11175.08251313","17.0,57568.6068858" })
+	public void testConvertKnownInchesOfMercuryToPascals(double input, double expectation) {
+		final double result = Pressure.InchesOfMercury.toPascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromInchesOfMercuryToBarsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.InchesOfMercury.toBars(value);
+		final double convertBack = Pressure.Bars.toInchesOfMercury(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "170.0,5.75686068858","42.195,1.428886686792","199.9,6.769390892042" })
+	public void testConvertKnownInchesOfMercuryToBars(double input, double expectation) {
+		final double result = Pressure.InchesOfMercury.toBars(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromInchesOfMercuryToAtmospheresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.InchesOfMercury.toAtmospheres(value);
+		final double convertBack = Pressure.Atmospheres.toInchesOfMercury(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "78.9,2.636921428304","45.0,1.503947582683","55.55,1.856539738179" })
+	public void testConvertKnownInchesOfMercuryToAtmospheres(double input, double expectation) {
+		final double result = Pressure.InchesOfMercury.toAtmospheres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromInchesOfMercuryToTorrsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.InchesOfMercury.toTorrs(value);
+		final double convertBack = Pressure.Torrs.toInchesOfMercury(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "4.5,114.3000162839","90.9,2308.860328935","812.5,20637.50294015" })
+	public void testConvertKnownInchesOfMercuryToTorrs(double input, double expectation) {
+		final double result = Pressure.InchesOfMercury.toTorrs(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromInchesOfMercuryToPsiAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.InchesOfMercury.toPsi(value);
+		final double convertBack = Pressure.Psi.toInchesOfMercury(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "36.6,17.97624179741","42.195,20.72424925251","55.55,27.28361289198" })
+	public void testConvertKnownInchesOfMercuryToPsi(double input, double expectation) {
+		final double result = Pressure.InchesOfMercury.toPsi(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromInchesOfMercuryToKilopascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.InchesOfMercury.toKilopascals(value);
+		final double convertBack = Pressure.Kilopascals.toInchesOfMercury(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5,8.465971600853","150.0,507.9582960512","98.76,334.4397421201" })
+	public void testConvertKnownInchesOfMercuryToKilopascals(double input, double expectation) {
+		final double result = Pressure.InchesOfMercury.toKilopascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromInchesOfMercuryToHectopascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.InchesOfMercury.toHectopascals(value);
+		final double convertBack = Pressure.Hectopascals.toInchesOfMercury(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "42.195,1428.886686792","71.3,2414.495100563","25.0,846.5971600853" })
+	public void testConvertKnownInchesOfMercuryToHectopascals(double input, double expectation) {
+		final double result = Pressure.InchesOfMercury.toHectopascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromInchesOfMercuryToMegapascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.InchesOfMercury.toMegapascals(value);
+		final double convertBack = Pressure.Megapascals.toInchesOfMercury(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "366.0,1.239418242365","555.5,1.881138889709","987.6,3.344397421201" })
+	public void testConvertKnownInchesOfMercuryToMegapascals(double input, double expectation) {
+		final double result = Pressure.InchesOfMercury.toMegapascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromInchesOfMercuryToMillimetresOfMercuryAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.InchesOfMercury.toMillimetresOfMercury(value);
+		final double convertBack = Pressure.MillimetresOfMercury.toInchesOfMercury(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "64.0,1625.6","0.7,17.78","25.0,635.0" })
+	public void testConvertKnownInchesOfMercuryToMillimetresOfMercury(double input, double expectation) {
+		final double result = Pressure.InchesOfMercury.toMillimetresOfMercury(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilopascalsToPascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Kilopascals.toPascals(value);
+		final double convertBack = Pressure.Pascals.toKilopascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "98.76,98760.0","8.1,8100.0","90.9,90900.0" })
+	public void testConvertKnownKilopascalsToPascals(double input, double expectation) {
+		final double result = Pressure.Kilopascals.toPascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilopascalsToBarsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Kilopascals.toBars(value);
+		final double convertBack = Pressure.Bars.toKilopascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "333.0,3.33","640.0,6.4","150.0,1.5" })
+	public void testConvertKnownKilopascalsToBars(double input, double expectation) {
+		final double result = Pressure.Kilopascals.toBars(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilopascalsToAtmospheresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Kilopascals.toAtmospheres(value);
+		final double convertBack = Pressure.Atmospheres.toKilopascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "700.0,6.908462867012","120.0,1.184307920059","150.0,1.480384900074" })
+	public void testConvertKnownKilopascalsToAtmospheres(double input, double expectation) {
+		final double result = Pressure.Kilopascals.toAtmospheres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilopascalsToTorrsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Kilopascals.toTorrs(value);
+		final double convertBack = Pressure.Torrs.toKilopascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.3,24.75203552924","98.76,740.7609178386","55.55,416.6592647422" })
+	public void testConvertKnownKilopascalsToTorrs(double input, double expectation) {
+		final double result = Pressure.Kilopascals.toTorrs(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilopascalsToPsiAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Kilopascals.toPsi(value);
+		final double convertBack = Pressure.Psi.toKilopascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "71.3,10.34119070016","25.0,3.625943443255","150.0,21.75566065953" })
+	public void testConvertKnownKilopascalsToPsi(double input, double expectation) {
+		final double result = Pressure.Kilopascals.toPsi(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilopascalsToHectopascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Kilopascals.toHectopascals(value);
+		final double convertBack = Pressure.Hectopascals.toKilopascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "36.6,366.0","7.89,78.9","123.4,1234.0" })
+	public void testConvertKnownKilopascalsToHectopascals(double input, double expectation) {
+		final double result = Pressure.Kilopascals.toHectopascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilopascalsToMegapascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Kilopascals.toMegapascals(value);
+		final double convertBack = Pressure.Megapascals.toKilopascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3300.0,3.3","6400.0,6.4","7000.0,7.0" })
+	public void testConvertKnownKilopascalsToMegapascals(double input, double expectation) {
+		final double result = Pressure.Kilopascals.toMegapascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilopascalsToMillimetresOfMercuryAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Kilopascals.toMillimetresOfMercury(value);
+		final double convertBack = Pressure.MillimetresOfMercury.toKilopascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "55.55,416.6592053823","19.99,149.9373090115","812.5,6094.250303746" })
+	public void testConvertKnownKilopascalsToMillimetresOfMercury(double input, double expectation) {
+		final double result = Pressure.Kilopascals.toMillimetresOfMercury(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromKilopascalsToInchesOfMercuryAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Kilopascals.toInchesOfMercury(value);
+		final double convertBack = Pressure.InchesOfMercury.toKilopascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "12.0,3.543597996121","333.0,98.33484439236","25.0,7.382495825253" })
+	public void testConvertKnownKilopascalsToInchesOfMercury(double input, double expectation) {
+		final double result = Pressure.Kilopascals.toInchesOfMercury(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegapascalsToPascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Megapascals.toPascals(value);
+		final double convertBack = Pressure.Pascals.toMegapascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "0.67,670000.0","0.8125,812500.0","0.9876,987600.0" })
+	public void testConvertKnownMegapascalsToPascals(double input, double expectation) {
+		final double result = Pressure.Megapascals.toPascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegapascalsToBarsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Megapascals.toBars(value);
+		final double convertBack = Pressure.Bars.toMegapascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "123.4,1234.0","333.0,3330.0","64.0,640.0" })
+	public void testConvertKnownMegapascalsToBars(double input, double expectation) {
+		final double result = Pressure.Megapascals.toBars(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegapascalsToAtmospheresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Megapascals.toAtmospheres(value);
+		final double convertBack = Pressure.Atmospheres.toMegapascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "64.0,631.6308906982","6.7,66.12385886997","12.0,118.4307920059" })
+	public void testConvertKnownMegapascalsToAtmospheres(double input, double expectation) {
+		final double result = Pressure.Megapascals.toAtmospheres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegapascalsToTorrsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Megapascals.toTorrs(value);
+		final double convertBack = Pressure.Torrs.toMegapascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "123.4,925576.1164569","4.5,33752.77572169","3.3,24752.03552924" })
+	public void testConvertKnownMegapascalsToTorrs(double input, double expectation) {
+		final double result = Pressure.Megapascals.toTorrs(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegapascalsToPsiAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Megapascals.toPsi(value);
+		final double convertBack = Pressure.Psi.toMegapascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1.1,159.5415115032","17.0,2465.641541414","98.76,14323.92697824" })
+	public void testConvertKnownMegapascalsToPsi(double input, double expectation) {
+		final double result = Pressure.Megapascals.toPsi(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegapascalsToKilopascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Megapascals.toKilopascals(value);
+		final double convertBack = Pressure.Kilopascals.toMegapascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "64.0,64000.0","333.0,333000.0","8.1,8100.0" })
+	public void testConvertKnownMegapascalsToKilopascals(double input, double expectation) {
+		final double result = Pressure.Megapascals.toKilopascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegapascalsToHectopascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Megapascals.toHectopascals(value);
+		final double convertBack = Pressure.Hectopascals.toMegapascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "12.34,123400.0","90.9,909000.0","3.3,33000.0" })
+	public void testConvertKnownMegapascalsToHectopascals(double input, double expectation) {
+		final double result = Pressure.Megapascals.toHectopascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegapascalsToMillimetresOfMercuryAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Megapascals.toMillimetresOfMercury(value);
+		final double convertBack = Pressure.MillimetresOfMercury.toMegapascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "123.4,925575.9845935","17.0,127510.4678938","8.1,60754.9876435" })
+	public void testConvertKnownMegapascalsToMillimetresOfMercury(double input, double expectation) {
+		final double result = Pressure.Megapascals.toMillimetresOfMercury(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMegapascalsToInchesOfMercuryAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Megapascals.toInchesOfMercury(value);
+		final double convertBack = Pressure.InchesOfMercury.toMegapascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5.08,1500.123151691","8.1,2391.928647382","123.4,36439.99939345" })
+	public void testConvertKnownMegapascalsToInchesOfMercury(double input, double expectation) {
+		final double result = Pressure.Megapascals.toInchesOfMercury(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMillimetresOfMercuryToPascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.MillimetresOfMercury.toPascals(value);
+		final double convertBack = Pressure.Pascals.toMillimetresOfMercury(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "42.195,5625.538136976","123.4,16451.98260701","19.99,2665.114524426" })
+	public void testConvertKnownMillimetresOfMercuryToPascals(double input, double expectation) {
+		final double result = Pressure.MillimetresOfMercury.toPascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMillimetresOfMercuryToBarsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.MillimetresOfMercury.toBars(value);
+		final double convertBack = Pressure.Bars.toMillimetresOfMercury(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5555.0,7.406058620903","1999.0,2.665114524426","3330.0,4.43963550092" })
+	public void testConvertKnownMillimetresOfMercuryToBars(double input, double expectation) {
+		final double result = Pressure.MillimetresOfMercury.toBars(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMillimetresOfMercuryToAtmospheresAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.MillimetresOfMercury.toAtmospheres(value);
+		final double convertBack = Pressure.Atmospheres.toMillimetresOfMercury(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "5555.0,7.309211567632","2500.0,3.28947415285","6700.0,8.815790729637" })
+	public void testConvertKnownMillimetresOfMercuryToAtmospheres(double input, double expectation) {
+		final double result = Pressure.MillimetresOfMercury.toAtmospheres(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMillimetresOfMercuryToTorrsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.MillimetresOfMercury.toTorrs(value);
+		final double convertBack = Pressure.Torrs.toMillimetresOfMercury(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "90.9,90.90001295019","333.0,333.0000474413","25.0,25.00000356166" })
+	public void testConvertKnownMillimetresOfMercuryToTorrs(double input, double expectation) {
+		final double result = Pressure.MillimetresOfMercury.toTorrs(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMillimetresOfMercuryToPsiAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.MillimetresOfMercury.toPsi(value);
+		final double convertBack = Pressure.Psi.toMillimetresOfMercury(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "123.4,2.386158338498","250.0,4.834194364866","70.0,1.353574422162" })
+	public void testConvertKnownMillimetresOfMercuryToPsi(double input, double expectation) {
+		final double result = Pressure.MillimetresOfMercury.toPsi(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMillimetresOfMercuryToKilopascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.MillimetresOfMercury.toKilopascals(value);
+		final double convertBack = Pressure.Kilopascals.toMillimetresOfMercury(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "150.0,19.99835811225","8.1,1.079911338062","812.5,108.3244397747" })
+	public void testConvertKnownMillimetresOfMercuryToKilopascals(double input, double expectation) {
+		final double result = Pressure.MillimetresOfMercury.toKilopascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMillimetresOfMercuryToHectopascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.MillimetresOfMercury.toHectopascals(value);
+		final double convertBack = Pressure.Hectopascals.toMillimetresOfMercury(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "19.99,26.65114524426","55.55,74.06058620903","3.3,4.399638784695" })
+	public void testConvertKnownMillimetresOfMercuryToHectopascals(double input, double expectation) {
+		final double result = Pressure.MillimetresOfMercury.toHectopascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMillimetresOfMercuryToMegapascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.MillimetresOfMercury.toMegapascals(value);
+		final double convertBack = Pressure.Megapascals.toMillimetresOfMercury(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "33000.0,4.399638784695","25000.0,3.333059685375","19990.0,2.665114524426" })
+	public void testConvertKnownMillimetresOfMercuryToMegapascals(double input, double expectation) {
+		final double result = Pressure.MillimetresOfMercury.toMegapascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromMillimetresOfMercuryToInchesOfMercuryAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.MillimetresOfMercury.toInchesOfMercury(value);
+		final double convertBack = Pressure.InchesOfMercury.toMillimetresOfMercury(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "250.0,9.842519685039","81.0,3.188976377953","78.9,3.106299212598" })
+	public void testConvertKnownMillimetresOfMercuryToInchesOfMercury(double input, double expectation) {
+		final double result = Pressure.MillimetresOfMercury.toInchesOfMercury(input);
 		assertEquals(expectation, result, 0.01);
 	}
 
@@ -183,6 +953,76 @@ public class PressureTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromPascalsToKilopascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Pascals.toKilopascals(value);
+		final double convertBack = Pressure.Kilopascals.toPascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "7130.0,7.13","1100.0,1.1","1999.0,1.999" })
+	public void testConvertKnownPascalsToKilopascals(double input, double expectation) {
+		final double result = Pressure.Pascals.toKilopascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPascalsToHectopascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Pascals.toHectopascals(value);
+		final double convertBack = Pressure.Hectopascals.toPascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "250.0,2.5","508.0,5.08","812.5,8.125" })
+	public void testConvertKnownPascalsToHectopascals(double input, double expectation) {
+		final double result = Pressure.Pascals.toHectopascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPascalsToMegapascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Pascals.toMegapascals(value);
+		final double convertBack = Pressure.Megapascals.toPascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5e+6,2.5","5.08e+6,5.08","3.66e+6,3.66" })
+	public void testConvertKnownPascalsToMegapascals(double input, double expectation) {
+		final double result = Pressure.Pascals.toMegapascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPascalsToMillimetresOfMercuryAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Pascals.toMillimetresOfMercury(value);
+		final double convertBack = Pressure.MillimetresOfMercury.toPascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "909.0,6.818059724437","366.0,2.745225367595","333.0,2.497705047566" })
+	public void testConvertKnownPascalsToMillimetresOfMercury(double input, double expectation) {
+		final double result = Pressure.Pascals.toMillimetresOfMercury(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPascalsToInchesOfMercuryAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Pascals.toInchesOfMercury(value);
+		final double convertBack = Pressure.InchesOfMercury.toPascals(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3660.0,1.080797388817","5555.0,1.640390572371","15000.0,4.429497495152" })
+	public void testConvertKnownPascalsToInchesOfMercury(double input, double expectation) {
+		final double result = Pressure.Pascals.toInchesOfMercury(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromPsiToBarsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Pressure.Psi.toBars(value);
 		final double convertBack = Pressure.Bars.toPsi(convertTo);
@@ -239,6 +1079,76 @@ public class PressureTests {
 	}
 
 	@Property(tries = 100)
+	public void testFromPsiToKilopascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Psi.toKilopascals(value);
+		final double convertBack = Pressure.Kilopascals.toPsi(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "3.3,22.75269906746","17.0,117.2108739839","25.0,172.3689323292" })
+	public void testConvertKnownPsiToKilopascals(double input, double expectation) {
+		final double result = Pressure.Psi.toKilopascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPsiToHectopascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Psi.toHectopascals(value);
+		final double convertBack = Pressure.Hectopascals.toPsi(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "2.5,172.3689323292","19.99,1378.261982904","17.0,1172.108739839" })
+	public void testConvertKnownPsiToHectopascals(double input, double expectation) {
+		final double result = Pressure.Psi.toHectopascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPsiToMegapascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Psi.toMegapascals(value);
+		final double convertBack = Pressure.Megapascals.toPsi(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "1234.0,8.50813049977","670.0,4.619487386423","555.5,3.830037676355" })
+	public void testConvertKnownPsiToMegapascals(double input, double expectation) {
+		final double result = Pressure.Psi.toMegapascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPsiToMillimetresOfMercuryAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Psi.toMillimetresOfMercury(value);
+		final double convertBack = Pressure.MillimetresOfMercury.toPsi(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "812.5,42018.37672815","36.6,1892.766262462","17.0,879.1537284658" })
+	public void testConvertKnownPsiToMillimetresOfMercury(double input, double expectation) {
+		final double result = Pressure.Psi.toMillimetresOfMercury(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromPsiToInchesOfMercuryAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Psi.toInchesOfMercury(value);
+		final double convertBack = Pressure.InchesOfMercury.toPsi(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "55.55,113.100948625","98.76,201.0774020919","17.0,34.6123515144" })
+	public void testConvertKnownPsiToInchesOfMercury(double input, double expectation) {
+		final double result = Pressure.Psi.toInchesOfMercury(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
 	public void testFromTorrsToBarsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
 		final double convertTo = Pressure.Torrs.toBars(value);
 		final double convertBack = Pressure.Bars.toTorrs(convertTo);
@@ -291,6 +1201,76 @@ public class PressureTests {
 	@CsvSource({ "4500.0,87.01549","1234.0,23.86158","900.0,17.4031" })
 	public void testConvertKnownTorrsToPsi(double input, double expectation) {
 		final double result = Pressure.Torrs.toPsi(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTorrsToKilopascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Torrs.toKilopascals(value);
+		final double convertBack = Pressure.Kilopascals.toTorrs(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "71.3,9.505884868421","98.76,13.16691710526","50.8,6.772776315789" })
+	public void testConvertKnownTorrsToKilopascals(double input, double expectation) {
+		final double result = Pressure.Torrs.toKilopascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTorrsToHectopascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Torrs.toHectopascals(value);
+		final double convertBack = Pressure.Hectopascals.toTorrs(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "98.76,131.6691710526","3.3,4.399638157895","7.89,10.51913486842" })
+	public void testConvertKnownTorrsToHectopascals(double input, double expectation) {
+		final double result = Pressure.Torrs.toHectopascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTorrsToMegapascalsAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Torrs.toMegapascals(value);
+		final double convertBack = Pressure.Megapascals.toTorrs(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "70000.0,9.332565789474","12340.0,1.645198026316","11000.0,1.466546052632" })
+	public void testConvertKnownTorrsToMegapascals(double input, double expectation) {
+		final double result = Pressure.Torrs.toMegapascals(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTorrsToMillimetresOfMercuryAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Torrs.toMillimetresOfMercury(value);
+		final double convertBack = Pressure.MillimetresOfMercury.toTorrs(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "8.1,8.099998846023","7.0,6.999999002736","4.5,4.499999358902" })
+	public void testConvertKnownTorrsToMillimetresOfMercury(double input, double expectation) {
+		final double result = Pressure.Torrs.toMillimetresOfMercury(input);
+		assertEquals(expectation, result, 0.01);
+	}
+
+	@Property(tries = 100)
+	public void testFromTorrsToInchesOfMercuryAndBack(@ForAll @DoubleRange(min = -1E12, max = 1E12) double value) {
+		final double convertTo = Pressure.Torrs.toInchesOfMercury(value);
+		final double convertBack = Pressure.InchesOfMercury.toTorrs(convertTo);
+		assertEquals(value, convertBack, 0.01);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "250.0,9.842518282812","812.5,31.98818441914","45.0,1.771653290906" })
+	public void testConvertKnownTorrsToInchesOfMercury(double input, double expectation) {
+		final double result = Pressure.Torrs.toInchesOfMercury(input);
 		assertEquals(expectation, result, 0.01);
 	}
 

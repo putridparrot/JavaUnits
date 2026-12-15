@@ -204,7 +204,7 @@ public class EnergyTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "9000000.0,0.356995242","12e6,0.475993657","100200300.0,3.974558932" })
+	@CsvSource({ "9000000.0,0.356995242","12.0e6,0.475993657","100200300.0,3.974558932" })
 	public void testConvertKnownCaloriesToUSTherms(double input, double expectation) {
 		final double result = Energy.Calories.toUSTherms(input);
 		assertEquals(expectation, result, 0.01);
@@ -260,7 +260,7 @@ public class EnergyTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.0000091,237800626261534.66","0.0008,20905549561453600.0","0.00123,32142282450734908.0" })
+	@CsvSource({ "7.89e-15,206043.1996039","4.5e-15,117515.1328539","1.999e-14,522028.3346112" })
 	public void testConvertKnownCaloriesToElectronvolts(double input, double expectation) {
 		final double result = Energy.Calories.toElectronvolts(input);
 		assertEquals(expectation, result, 0.01);
@@ -288,7 +288,7 @@ public class EnergyTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "100200300400.0,1.6053857310684e-11","123456789.0,1.9779957413e-14","900800700600.0,1.4432417722369e-10" })
+	@CsvSource({ "1.5e+23,5.743941087476","1.7e+23,6.50979989914","9.09e+22,3.480828299011" })
 	public void testConvertKnownElectronvoltsToKilocalories(double input, double expectation) {
 		final double result = Energy.Electronvolts.toKilocalories(input);
 		assertEquals(expectation, result, 0.01);
@@ -344,7 +344,7 @@ public class EnergyTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "666333111999.0,1.0118737258101e-10","999888777666555.0,1.5184014791308327e-7","12345678901234.0,1.874778227659974e-9" })
+	@CsvSource({ "2.5e+27,3.79733257079","1.7e+27,2.582186148137","6.4e+27,9.721171381223" })
 	public void testConvertKnownElectronvoltsToUSTherms(double input, double expectation) {
 		final double result = Energy.Electronvolts.toUSTherms(input);
 		assertEquals(expectation, result, 0.01);
@@ -764,7 +764,7 @@ public class EnergyTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.0000000666,1740388069688132.2","0.000002,52263905996640608.0","0.000000999,26105821045321988.0" })
+	@CsvSource({ "8.1e-18,211527.2391371","3.33e-17,869611.9831192","6.7e-18,174966.9755825" })
 	public void testConvertKnownKilocaloriesToElectronvolts(double input, double expectation) {
 		final double result = Energy.Kilocalories.toElectronvolts(input);
 		assertEquals(expectation, result, 0.01);
@@ -1030,7 +1030,7 @@ public class EnergyTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.009,949.3236","3.0,316440.12","1.9,200412.075" })
+	@CsvSource({ "0.009,949.3236","4.2195,445074.5478","1.1,116028.44" })
 	public void testConvertKnownUSThermsToKilojoules(double input, double expectation) {
 		final double result = Energy.USTherms.toKilojoules(input);
 		assertEquals(expectation, result, 0.01);
@@ -1128,7 +1128,7 @@ public class EnergyTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.009,700352.43389267","0.02,1556338.74198","0.0003,23345.081129" })
+	@CsvSource({ "0.0081,630166.6392981","0.0025,194495.8763266","0.0015,116697.5257959" })
 	public void testConvertKnownUSThermsToFootPounds(double input, double expectation) {
 		final double result = Energy.USTherms.toFootPounds(input);
 		assertEquals(expectation, result, 0.01);
@@ -1142,7 +1142,7 @@ public class EnergyTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({ "0.0000009,592520940098199000000.0","0.000000001339,8.815394875460983E+17","0.0000000000666,43846549567266728.0" })
+	@CsvSource({ "1.999e-22,131605.5390682","9.09e-22,598446.398264","1.1e-21,724192.5611555" })
 	public void testConvertKnownUSThermsToElectronvolts(double input, double expectation) {
 		final double result = Energy.USTherms.toElectronvolts(input);
 		assertEquals(expectation, result, 0.01);

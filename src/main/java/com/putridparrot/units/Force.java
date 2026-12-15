@@ -38,6 +38,22 @@ public final class Force {
 		public static double toKilogramforce(double value) {
 			return value / 980665.0;
 		}
+		/**
+		 * Converts the supplied Dynes value to Pounds Force
+		 * @param value The Dynes input value
+		 * @return The value in Pounds Force
+		 */
+		public static double toPoundsForce(double value) {
+			return value / 444822.16152605;
+		}
+		/**
+		 * Converts the supplied Dynes value to Kilonewtons
+		 * @param value The Dynes input value
+		 * @return The value in Kilonewtons
+		 */
+		public static double toKilonewtons(double value) {
+			return value / 1.0e+8;
+		}
 	}
 	/**
 	 * Kilogram-force conversion functions
@@ -66,6 +82,67 @@ public final class Force {
 		 */
 		public static double toPoundals(double value) {
 			return value * 70.93163528397;
+		}
+		/**
+		 * Converts the supplied Kilogram-force value to Pounds Force
+		 * @param value The Kilogram-force input value
+		 * @return The value in Pounds Force
+		 */
+		public static double toPoundsForce(double value) {
+			return value / 0.45359237;
+		}
+		/**
+		 * Converts the supplied Kilogram-force value to Kilonewtons
+		 * @param value The Kilogram-force input value
+		 * @return The value in Kilonewtons
+		 */
+		public static double toKilonewtons(double value) {
+			return value * 0.00980665;
+		}
+	}
+	/**
+	 * Kilonewtons conversion functions
+	 */
+	public static class Kilonewtons {
+		/**
+		 * Converts the supplied Kilonewtons value to Newtons
+		 * @param value The Kilonewtons input value
+		 * @return The value in Newtons
+		 */
+		public static double toNewtons(double value) {
+			return value * 1000.0;
+		}
+		/**
+		 * Converts the supplied Kilonewtons value to Dynes
+		 * @param value The Kilonewtons input value
+		 * @return The value in Dynes
+		 */
+		public static double toDynes(double value) {
+			return value * 1.0e+8;
+		}
+		/**
+		 * Converts the supplied Kilonewtons value to Poundals
+		 * @param value The Kilonewtons input value
+		 * @return The value in Poundals
+		 */
+		public static double toPoundals(double value) {
+			return value / 0.000138254954376;
+		}
+		/**
+		 * Converts the supplied Kilonewtons value to Kilogram-force
+		 * @param value The Kilonewtons input value
+		 * @return The value in Kilogram-force
+		 */
+		public static double toKilogramforce(double value) {
+			return value / 0.00980665;
+		}
+		/**
+		 * Converts the supplied Kilonewtons value to Pounds Force
+		 * @param value The Kilonewtons input value
+		 * @return The value in Pounds Force
+		 */
+		public static double toPoundsForce(double value) {
+			return value / 0.0044482216152605;
 		}
 	}
 	/**
@@ -96,6 +173,22 @@ public final class Force {
 		public static double toKilogramforce(double value) {
 			return value / 9.80665;
 		}
+		/**
+		 * Converts the supplied Newtons value to Pounds Force
+		 * @param value The Newtons input value
+		 * @return The value in Pounds Force
+		 */
+		public static double toPoundsForce(double value) {
+			return value / 4.4482216152605;
+		}
+		/**
+		 * Converts the supplied Newtons value to Kilonewtons
+		 * @param value The Newtons input value
+		 * @return The value in Kilonewtons
+		 */
+		public static double toKilonewtons(double value) {
+			return value / 1000.0;
+		}
 	}
 	/**
 	 * Poundals conversion functions
@@ -124,6 +217,67 @@ public final class Force {
 		 */
 		public static double toKilogramforce(double value) {
 			return value / 70.93163528397;
+		}
+		/**
+		 * Converts the supplied Poundals value to Pounds Force
+		 * @param value The Poundals input value
+		 * @return The value in Pounds Force
+		 */
+		public static double toPoundsForce(double value) {
+			return value / 32.174048556430446;
+		}
+		/**
+		 * Converts the supplied Poundals value to Kilonewtons
+		 * @param value The Poundals input value
+		 * @return The value in Kilonewtons
+		 */
+		public static double toKilonewtons(double value) {
+			return value * 0.000138254954376;
+		}
+	}
+	/**
+	 * Pounds Force conversion functions
+	 */
+	public static class PoundsForce {
+		/**
+		 * Converts the supplied Pounds Force value to Newtons
+		 * @param value The Pounds Force input value
+		 * @return The value in Newtons
+		 */
+		public static double toNewtons(double value) {
+			return value * 4.4482216152605;
+		}
+		/**
+		 * Converts the supplied Pounds Force value to Dynes
+		 * @param value The Pounds Force input value
+		 * @return The value in Dynes
+		 */
+		public static double toDynes(double value) {
+			return value * 444822.16152605;
+		}
+		/**
+		 * Converts the supplied Pounds Force value to Poundals
+		 * @param value The Pounds Force input value
+		 * @return The value in Poundals
+		 */
+		public static double toPoundals(double value) {
+			return value * 32.174048556430446;
+		}
+		/**
+		 * Converts the supplied Pounds Force value to Kilogram-force
+		 * @param value The Pounds Force input value
+		 * @return The value in Kilogram-force
+		 */
+		public static double toKilogramforce(double value) {
+			return value * 0.45359237;
+		}
+		/**
+		 * Converts the supplied Pounds Force value to Kilonewtons
+		 * @param value The Pounds Force input value
+		 * @return The value in Kilonewtons
+		 */
+		public static double toKilonewtons(double value) {
+			return value * 0.0044482216152605;
 		}
 	}
 }
